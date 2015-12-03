@@ -1,0 +1,33 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 2013
+VisualStudioVersion = 12.0.40629.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SanktPetersburg.Core", "SanktPetersburg.Core\SanktPetersburg.Core.csproj", "{B1C2DFAE-55C4-4984-B2A2-02F5A4EDB2E2}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{DD6BD16F-4EA7-46E9-B27A-B5A05A27185D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SanktPetersburg.UnitTests", "SanktPetersburg.UnitTests\SanktPetersburg.UnitTests.csproj", "{01E9157D-0F82-4698-B5EC-815A0190283B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B1C2DFAE-55C4-4984-B2A2-02F5A4EDB2E2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B1C2DFAE-55C4-4984-B2A2-02F5A4EDB2E2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B1C2DFAE-55C4-4984-B2A2-02F5A4EDB2E2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B1C2DFAE-55C4-4984-B2A2-02F5A4EDB2E2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{01E9157D-0F82-4698-B5EC-815A0190283B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{01E9157D-0F82-4698-B5EC-815A0190283B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{01E9157D-0F82-4698-B5EC-815A0190283B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{01E9157D-0F82-4698-B5EC-815A0190283B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{01E9157D-0F82-4698-B5EC-815A0190283B} = {DD6BD16F-4EA7-46E9-B27A-B5A05A27185D}
+	EndGlobalSection
+EndGlobal
