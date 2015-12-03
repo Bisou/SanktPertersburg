@@ -98,104 +98,233 @@ namespace SanktPetersburg.Core
         #region Buildings
         public Card CreateMarket()
         {
-            throw new NotImplementedException();
+            return new Building
+            {
+                Price = 5,
+                Points = 1,
+                Coins = 0,
+                Name = CardNames.Market
+            };
         }
 
         public Card CreateCustoms()
         {
-            throw new NotImplementedException();
+            return new Building
+            {
+                Price = 8,
+                Points = 2,
+                Coins = 0,
+                Name = CardNames.Customs
+            };
         }
 
         public Card CreateFirehouse()
         {
-            throw new NotImplementedException();
+            return new Building
+            {
+                Price = 11,
+                Points = 3,
+                Coins = 0,
+                Name = CardNames.Firehouse
+            };
         }
 
         public Card CreateHospital()
         {
-            throw new NotImplementedException();
+            return new Building
+            {
+                Price = 14,
+                Points = 4,
+                Coins = 0,
+                Name = CardNames.Hospital
+            };
         }
 
         public Card CreateLibrary()
         {
-            throw new NotImplementedException();
+            return new Building
+            {
+                Price = 17,
+                Points = 5,
+                Coins = 0,
+                Name = CardNames.Library
+            };
         }
 
         public Card CreateTheater()
         {
-            throw new NotImplementedException();
+            return new Building
+            {
+                Price = 20,
+                Points = 6,
+                Coins = 0,
+                Name = CardNames.Theater
+            };
         }
 
         public Card CreateAcademy()
         {
-            throw new NotImplementedException();
+            return new Building
+            {
+                Price = 23,
+                Points = 7,
+                Coins = 0,
+                Name = CardNames.Academy
+            };
         }
 
         public Card CreatePotjemkinVillage()
         {
-            throw new NotImplementedException();
+            return new Building
+            {
+                Price = 2,
+                Points = 0,
+                Coins = 0,
+                Name = CardNames.PotjemkinVillage
+            };
         }
 
         public Card CreateInn()
         {
-            throw new NotImplementedException();
+            return new Building
+            {
+                Price = 2,
+                Points = 0,
+                Coins = 0,
+                Name = CardNames.Inn
+            };
         }
 
         public Card CreateWarehouse()
         {
-            throw new NotImplementedException();
+            return new Building
+            {
+                Price = 1,
+                Points = 0,
+                Coins = 0,
+                Name = CardNames.Warehouse
+            };
         }
 
         public Card CreateObservatory()
         {
-            throw new NotImplementedException();
+            return new Building
+            {
+                Price = 6,
+                Points = 1,
+                Coins = 0,
+                Name = CardNames.Observatory
+            };
         }
 
         public DrawPile CreateBuildingsDrawPile()
         {
-            throw new NotImplementedException();
+            var drawPile = new DrawPile();
+            drawPile.AddCards(CreateMarket(), 5);
+            drawPile.AddCards(CreateCustoms(), 5);
+            drawPile.AddCards(CreateFirehouse(), 3);
+            drawPile.AddCards(CreateHospital(), 3);
+            drawPile.AddCards(CreateLibrary(), 3);
+            drawPile.AddCards(CreateTheater(), 2);
+            drawPile.AddCard(CreateAcademy());
+            drawPile.AddCard(CreatePotjemkinVillage());
+            drawPile.AddCards(CreateWarehouse(), 2);
+            drawPile.AddCard(CreateInn());
+            drawPile.AddCards(CreateObservatory(), 2);
+            return drawPile;
         }
         #endregion
 
         #region Nobles
         public Card CreateWriter()
         {
-            throw new NotImplementedException();
+            return new Noble
+            {
+                Price = 4,
+                Points = 0,
+                Coins = 1,
+                Name = CardNames.Writer
+            };
         }
 
         public Card CreateAdministrator()
         {
-            throw new NotImplementedException();
+            return new Noble
+            {
+                Price = 7,
+                Points = 0,
+                Coins = 2,
+                Name = CardNames.Administrator
+            };
         }
 
         public Card CreateWarehouseManager()
         {
-            throw new NotImplementedException();
+            return new Noble
+            {
+                Price = 10,
+                Points = 0,
+                Coins = 3,
+                Name = CardNames.WarehouseManager
+            };
         }
 
         public Card CreateSecretary()
         {
-            throw new NotImplementedException();
+            return new Noble
+            {
+                Price = 12,
+                Points = 0,
+                Coins = 4,
+                Name = CardNames.Secretary
+            };
         }
 
         public Card CreateControler()
         {
-            throw new NotImplementedException();
+            return new Noble
+            {
+                Price = 14,
+                Points = 1,
+                Coins = 4,
+                Name = CardNames.Controller
+            };
         }
+
         public Card CreateJudge()
         {
-            throw new NotImplementedException();
+            return new Noble
+            {
+                Price = 16,
+                Points = 2,
+                Coins = 5,
+                Name = CardNames.Judge
+            };
         }
 
         public Card CreateMistressOfCeremonies()
         {
-            throw new NotImplementedException();
+            return new Noble
+            {
+                Price = 18,
+                Points = 3,
+                Coins = 6,
+                Name = CardNames.MistressOfCeremonies
+            };
         }
-        #endregion
 
         public DrawPile CreateNoblesDrawPile()
         {
-            throw new NotImplementedException();
+            var drawPile = new DrawPile();
+            drawPile.AddCards(CreateWriter(), 6);
+            drawPile.AddCards(CreateAdministrator(), 5);
+            drawPile.AddCards(CreateWarehouseManager(), 5);
+            drawPile.AddCards(CreateSecretary(), 4);
+            drawPile.AddCards(CreateControler(), 3);
+            drawPile.AddCards(CreateJudge(), 2);
+            drawPile.AddCards(CreateMistressOfCeremonies(), 2);
+            return drawPile;
         }
+        #endregion
     }
 }

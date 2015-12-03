@@ -49,5 +49,18 @@ namespace SanktPetersburg.UnitTests
             //Check.That(game.UpgradeDrawPile).IsNotNull();
             Check.That(game.CardsToBuy).HasSize(4);
         }
+
+        [TestMethod]
+        public void We_can_create_a_1_player_game()
+        {
+            var game = gameFactory.CreateGame(1);
+            Check.That(game.Players).HasSize(1);
+            Check.That(game.CraftsmenDrawPile).IsNotNull();
+            Check.That(game.BuildingsDrawPile).IsNotNull();
+            Check.That(game.NoblesDrawPile).IsNotNull();
+            //Check.That(game.UpgradeDrawPile).IsNotNull();
+            Check.That(game.CardsToBuy).HasSize(2);
+            //TODO: check the right value
+        }
     }
 }

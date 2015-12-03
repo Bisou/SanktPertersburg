@@ -17,6 +17,48 @@ namespace SanktPetersburg.UnitTests
             cardFactory = new CardFactory();
         }
 
+        [TestMethod, Ignore]
+        public void Once_all_players_have_passed_we_end_the_craftsmen_phase()
+        {
+            throw new NotImplementedException();
+        }
+
+        [TestMethod, Ignore]
+        public void Once_all_players_have_passed_we_end_the_buildings_phase()
+        {
+            throw new NotImplementedException();
+        }
+
+        [TestMethod, Ignore]
+        public void Once_all_players_have_passed_we_end_the_nobles_phase()
+        {
+            throw new NotImplementedException();
+        }
+
+        [TestMethod, Ignore]
+        public void Once_all_players_have_passed_we_end_the_upgrade_phase()
+        {
+            throw new NotImplementedException();
+        }
+
+        [TestMethod, Ignore]
+        public void Craftmen_scoring_happens_at_the_end_of_the_craftsmen_phase()
+        {
+            throw new NotImplementedException();
+        }
+
+        [TestMethod, Ignore]
+        public void Buildings_scoring_happens_at_the_end_of_the_buildings_phase()
+        {
+            throw new NotImplementedException();
+        }
+
+        [TestMethod, Ignore]
+        public void Nobles_scoring_happens_at_the_end_of_the_nobles_phase()
+        {
+            throw new NotImplementedException();
+        }
+
         #region Craftsmen Scoring
         [TestMethod, Ignore]
         public void Craftsmen_scoring_earns_nothing_when_we_have_no_card()
@@ -161,6 +203,8 @@ namespace SanktPetersburg.UnitTests
         }
         
         #endregion
+
+
 
         //TODO: buildings scoring
         //TODO: nobles scoring
