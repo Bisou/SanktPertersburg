@@ -11,10 +11,12 @@ namespace SanktPetersburg.UnitTests
     public class GameTests
     {
         private CardFactory cardFactory;
+        private Game game;
 
         public GameTests()
         {
             cardFactory = new CardFactory();
+            game = new Game();
         }
 
         [TestMethod, Ignore]
@@ -58,158 +60,75 @@ namespace SanktPetersburg.UnitTests
         {
             throw new NotImplementedException();
         }
-
-        #region Craftsmen Scoring
-        [TestMethod, Ignore]
-        public void Craftsmen_scoring_earns_nothing_when_we_have_no_card()
+        
+        [TestMethod]
+        public void After_the_craftmen_phase_we_have_the_buildings_phase()
         {
-            var game = new Game();
-            var playerWithNoCard = new Player
-            {
-                Coins = 4,
-                VictoryPoints = 6,
-                Cards = new List<Card>(),
-                CardsInHand = new List<Card>()                
-            };
-            game.Players = new List<Player>{ playerWithNoCard };
+            game.CurrentPhase = GamePhases.Craftmen;            
 
-            game.CraftsmenScoring();
+            game.EndCurrentPhase();
 
-            Check.That(game.Players.Single().Coins).IsEqualTo(4);
-            Check.That(game.Players.Single().VictoryPoints).IsEqualTo(6);
-        }
-
-        [TestMethod, Ignore]
-        public void Craftsmen_scoring_earns_nothing_for_cards_in_hand()
-        {
-            var game = new Game();
-            var playerWithOnlyCardsInHand = new Player
-            {
-                Coins = 4,
-                VictoryPoints = 6,
-                Cards = new List<Card>(),
-                CardsInHand = new List<Card>{ cardFactory.CreateLumberjack(), cardFactory.CreateShepherd() }
-            };
-            game.Players = new List<Player> { playerWithOnlyCardsInHand };
-
-            game.CraftsmenScoring();
-
-            Check.That(game.Players.Single().Coins).IsEqualTo(4);
-            Check.That(game.Players.Single().VictoryPoints).IsEqualTo(6);
-        }
-
-        [TestMethod, Ignore]
-        public void Craftsmen_scoring_earns_nothing_for_building_cards()
-        {
-            var game = new Game();
-            var playerWithBuildings = new Player
-            {
-                Coins = 4,
-                VictoryPoints = 6,
-                Cards = new List<Card> { cardFactory.CreateTheater(), cardFactory.CreateLibrary() },
-                CardsInHand = new List<Card>()
-            };
-            game.Players = new List<Player> { playerWithBuildings };
-
-            game.CraftsmenScoring();
-
-            Check.That(game.Players.Single().Coins).IsEqualTo(4);
-            Check.That(game.Players.Single().VictoryPoints).IsEqualTo(6);
-        }
-
-        [TestMethod, Ignore]
-        public void Craftsmen_scoring_earns_nothing_for_noble_cards()
-        {
-            var game = new Game();
-            var playerWithNobles = new Player
-            {
-                Coins = 4,
-                VictoryPoints = 6,
-                Cards = new List<Card> { cardFactory.CreateJudge(), cardFactory.CreateWriter() },
-                CardsInHand = new List<Card>()
-            };
-            game.Players = new List<Player> { playerWithNobles };
-
-            game.CraftsmenScoring();
-
-            Check.That(game.Players.Single().Coins).IsEqualTo(4);
-            Check.That(game.Players.Single().VictoryPoints).IsEqualTo(6);
-        }
-
-        [TestMethod, Ignore]
-        public void Craftsmen_scoring_earns_coins_for_craftsmen_cards()
-        {
-            var game = new Game();
-            var playerWithCraftsmen = new Player
-            {
-                Coins = 4,
-                VictoryPoints = 6,
-                Cards = new List<Card> { cardFactory.CreateLumberjack(), cardFactory.CreateShepherd() },
-                CardsInHand = new List<Card>()
-            };
-            game.Players = new List<Player> { playerWithCraftsmen };
-
-            game.CraftsmenScoring();
-
-            Check.That(game.Players.Single().Coins).IsEqualTo(10);
-            Check.That(game.Players.Single().VictoryPoints).IsEqualTo(6);
-        }
-
-        [TestMethod, Ignore]
-        public void Craftsmen_scoring_earns_points_for_craftsmen_cards()
-        {
-            var game = new Game();
-            var playerWithCraftsmen = new Player
-            {
-                Coins = 4,
-                VictoryPoints = 6,
-                Cards = new List<Card> { cardFactory.CreateNewFarmer(), cardFactory.CreateNewFarmer() },
-                CardsInHand = new List<Card>()
-            };
-            game.Players = new List<Player> { playerWithCraftsmen };
-
-            game.CraftsmenScoring();
-
-            Check.That(game.Players.Single().Coins).IsEqualTo(10);
-            Check.That(game.Players.Single().VictoryPoints).IsEqualTo(8);
-        }
-        #endregion
-
-
-        #region Final Scoring
-
-        [TestMethod, Ignore]
-        public void Final_scoring_earns_points_for_different_noble_cards()
-        {
-            throw  new NotImplementedException();
-        }
-
-        [TestMethod, Ignore]
-        public void Final_scoring_earns_no_more_points_for_same_noble_cards()
-        {
-            throw  new NotImplementedException();
-        }
-
-        [TestMethod, Ignore]
-        public void Final_scoring_removes_5_points_per_card_in_hand()
-        {
-            throw  new NotImplementedException();
-        }
-
-        [TestMethod, Ignore]
-        public void Final_score_cannot_be_negative()
-        {
-            throw  new NotImplementedException();
+            Check.That(game.CurrentPhase).IsEqualTo(GamePhases.Buildings);
         }
         
-        #endregion
+        [TestMethod]
+        public void After_the_buildings_phase_we_have_the_nobles_phase()
+        {
+
+            game.CurrentPhase = GamePhases.Buildings;
+
+            game.EndCurrentPhase();
+
+            Check.That(game.CurrentPhase).IsEqualTo(GamePhases.Nobles);
+        }
+        
+        [TestMethod]
+        public void After_the_nobles_phase_we_have_the_craftmen_phase()
+        {
+
+            game.CurrentPhase = GamePhases.Nobles;
+
+            game.EndCurrentPhase();
+
+            Check.That(game.CurrentPhase).IsEqualTo(GamePhases.Craftmen);
+        }
+
+        [TestMethod]
+        public void After_the_craftmen_phase_we_do_not_begin_a_new_turn()
+        {
+            game.CurrentPhase = GamePhases.Craftmen;
+            game.GameTurn = 3;
+
+            game.EndCurrentPhase();
+
+            Check.That(game.GameTurn).IsEqualTo(3);
+        }
+
+        [TestMethod]
+        public void After_the_buildings_phase_we_do_not_begin_a_new_turn()
+        {
+            game.CurrentPhase = GamePhases.Buildings;
+            game.GameTurn = 3;
+
+            game.EndCurrentPhase();
+
+            Check.That(game.GameTurn).IsEqualTo(3);
+        }
+
+        [TestMethod]
+        public void After_the_nobles_phase_we_begin_a_new_turn()
+        {
+            game.CurrentPhase = GamePhases.Nobles;
+            game.GameTurn = 3;
+
+            game.EndCurrentPhase();
+
+            Check.That(game.GameTurn).IsEqualTo(4);
+        }
 
 
-
-        //TODO: buildings scoring
-        //TODO: nobles scoring
         //TODO: after scoring, we refill the cards to buy
-        //TODO: game ends after one pile is empty
         //TODO: scoring occurs when all players passed
+        //TODO: game ends after one pile is empty
     }
 }

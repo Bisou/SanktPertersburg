@@ -48,6 +48,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="GamePhases.cs" />
     <Compile Include="Noble.cs" />
     <Compile Include="Building.cs" />
     <Compile Include="DrawPile.cs" />
@@ -60,6 +61,7 @@
     <Compile Include="GameFactory.cs" />
     <Compile Include="Player.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Scoring.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="FodyWeavers.xml" />

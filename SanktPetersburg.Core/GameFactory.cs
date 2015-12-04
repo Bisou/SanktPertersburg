@@ -10,7 +10,8 @@ namespace SanktPetersburg.Core
             var game = new Game
             {
                 Players = new List<Player>(),
-                CardsToBuy = new List<Card>()
+                CardsToBuy = new List<Card>(),
+                CurrentPhase = GamePhases.Craftmen
             };
 
             AddPlayers(numberOfPlayers, game);

@@ -9,6 +9,8 @@ namespace SanktPetersburg.Core
         public DrawPile BuildingsDrawPile;
         public DrawPile NoblesDrawPile;
         public List<Card> CardsToBuy;
+        internal GamePhases CurrentPhase;
+        internal int GameTurn = 0;
 
         public void AddCraftsmanToBuy()
         {
@@ -25,6 +27,39 @@ namespace SanktPetersburg.Core
             CardsToBuy.Add(NoblesDrawPile.DrawCard());
         }
 
+        internal void EndCurrentPhase()
+        {
+            switch (CurrentPhase)
+            {
+                    case GamePhases.Craftmen:
+                    EndCraftsmenPhase();
+                    return;
+                    case GamePhases.Buildings:
+                    EndBuildingsPhase();
+                    return;
+                    case GamePhases.Nobles:
+                    EndNoblesPhase();
+                    return;
+            }
+        }
+
+        private void EndCraftsmenPhase()
+        {
+            CurrentPhase = GamePhases.Buildings;
+        }
+
+        private void EndBuildingsPhase()
+        {
+            CurrentPhase = GamePhases.Nobles;
+        }
+
+        private void EndNoblesPhase()
+        {
+            GameTurn++;
+            CurrentPhase = GamePhases.Craftmen;
+        }
+
+        //TODO: extract scoring class
         public void CraftsmenScoring()
         {
             throw new System.NotImplementedException();
