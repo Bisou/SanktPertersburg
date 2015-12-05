@@ -23,7 +23,8 @@ namespace SanktPetersburg.UnitTests
             Check.That(player.Coins).IsEqualTo(25);
             Check.That(player.Cards).HasSize(0);
             Check.That(player.Name).IsEqualTo("Black Jack");
-            Check.That(player.CardsInHand).HasSize(0);            
+            Check.That(player.CardsInHand).HasSize(0);
+            Check.That(player.HasPassed).IsFalse();
         }
     }
 }

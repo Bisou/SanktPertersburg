@@ -14,27 +14,20 @@ namespace SanktPetersburg.Core
         internal GamePhases CurrentPhase;
         internal int GameTurn;
         internal IScoring scoring;
-
-        public void AddCraftsmanToBuy()
-        {
-            CardsToBuy.Add(CraftsmenDrawPile.DrawCard());
-        }
-
-        public void AddBuildingToBuy()
-        {
-            CardsToBuy.Add(BuildingsDrawPile.DrawCard());
-        }
-
-        public void AddNobleToBuy()
-        {
-            CardsToBuy.Add(NoblesDrawPile.DrawCard());
-        }
+        public int CurrentPlayer;
+        internal bool LastTurn;
 
         internal void EndCurrentPhase()
         {
             CalculateScoring();
             SetNextPhase();
             RefillCardsToBuy();
+            NoPlayerHasAlreadyPassedInTheNewPhase();
+        }
+
+        private void NoPlayerHasAlreadyPassedInTheNewPhase()
+        {
+            Players.ForEach(player => player.HasPassed = false);
         }
 
         private void RefillCardsToBuy()
@@ -45,19 +38,28 @@ namespace SanktPetersburg.Core
             }
         }
 
-        private void DrawACardToBuy()
+        public void DrawACardToBuy()
         {
             switch (CurrentPhase)
             {
                 case GamePhases.Craftmen:
                     DrawACraftsmanToBuy();
-                    return;
+                    break;
                 case GamePhases.Buildings:
                     DrawABuildingToBuy();
-                    return;
+                    break;
                 case GamePhases.Nobles:
                     DrawANobleToBuy();
-                    return;
+                    break;
+            }
+            CheckIfOneDrawPileIsEmpty();
+        }
+
+        private void CheckIfOneDrawPileIsEmpty()
+        {
+            if (CardsToBuy.Last() == null)
+            {
+                LastTurn = true;
             }
         }
 
@@ -71,7 +73,7 @@ namespace SanktPetersburg.Core
             CardsToBuy.Add(BuildingsDrawPile.DrawCard());
         }
 
-       private void DrawANobleToBuy()
+        private void DrawANobleToBuy()
         {
             CardsToBuy.Add(NoblesDrawPile.DrawCard());
         }
@@ -97,41 +99,48 @@ namespace SanktPetersburg.Core
             CurrentPhase = GamePhases.Buildings;
         }
 
+        private void EndBuildingsPhase()
+        {
+            CurrentPhase = GamePhases.Nobles;
+        }
+
+        private void EndNoblesPhase()
+        {
+            if (LastTurn)
+            {
+                CalculateFinalScoring();
+                return;
+            }
+            GameTurn++;
+            CurrentPhase = GamePhases.Craftmen;
+        }
+
+        private void CalculateFinalScoring()
+        {
+            Players = Players.Select(player => scoring.ProcessFinalScoringPhase(player)).ToList();
+        }
+
         private void CalculateScoring()
         {
             Players = Players.Select(player => scoring.ProcessScoringPhase(player, CurrentPhase)).ToList();
         }
 
-        private void EndBuildingsPhase()
+        //sortir une classe actions?
+        public void CurrentPlayerPasses()
         {
-            CurrentPhase = GamePhases.Nobles; 
+            Players.ElementAt(CurrentPlayer).HasPassed = true;
+            if (Players.TrueForAll(player => player.HasPassed))
+            {
+                EndCurrentPhase();
+            }
         }
 
-        private void EndNoblesPhase()
+        //to be tested
+        public void CurrentPlayerBuysCard(int cardPosition)
         {
-            GameTurn++;
-            CurrentPhase = GamePhases.Craftmen;
-        }
-
-        //TODO: extract scoring class
-        public void CraftsmenScoring()
-        {
-            throw new System.NotImplementedException();
-        }
-
-        public void BuildingsScoring()
-        {
-            throw new System.NotImplementedException();
-        }
-
-        public void NoblesScoring()
-        {
-            throw new System.NotImplementedException();
-        }
-
-        public void FinalScoring()
-        {
-            throw new System.NotImplementedException();
+            var boughtCard = CardsToBuy.ElementAt(cardPosition);
+            CardsToBuy.RemoveAt(cardPosition);
+            Players.ElementAt(CurrentPlayer).BuyCard(boughtCard);
         }
     }
 }

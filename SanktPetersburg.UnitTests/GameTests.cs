@@ -18,11 +18,13 @@ namespace SanktPetersburg.UnitTests
         private readonly IDrawPile craftmenDrawPile;
         private readonly IDrawPile buildingsDrawPile;
         private readonly IDrawPile noblesDrawPile;
-        private IFixture fixture;
+        private readonly IFixture fixture;
 
         public GameTests()
         {
             scoring = A.Fake<IScoring>();
+            A.CallTo(() => scoring.ProcessScoringPhase(A<Player>.Ignored, A<GamePhases>.Ignored)).ReturnsLazily(
+                (Player player, GamePhases phase) => player);
             craftmenDrawPile = A.Fake<IDrawPile>();
             buildingsDrawPile = A.Fake<IDrawPile>();
             noblesDrawPile = A.Fake<IDrawPile>();
@@ -33,52 +35,37 @@ namespace SanktPetersburg.UnitTests
                 BuildingsDrawPile = buildingsDrawPile,
                 NoblesDrawPile = noblesDrawPile,
                 CardsToBuy = new List<Card>(),
-                Players = new List<Player> { new Player() }
+                Players = new List<Player> { new Player{ Cards = new List<Card>()} },
+                CurrentPlayer = 0
             };
             fixture = new Fixture().Customize(new AutoFakeItEasyCustomization());
         }
-        
-        //TODO: after end of phase, we refill the cards to buy
+
+        //TODO: game ends after one pile is empty
         [TestMethod]
-        public void We_draw_only_buildings_cards_to_get_back_to_8_cards_at_the_end_of_the_craftsmen_phase()
-        {
-            game.CurrentPhase = GamePhases.Craftmen;
-            game.CardsToBuy = new List<Card> {};
-
-            game.EndCurrentPhase();
-
-            A.CallTo(() => craftmenDrawPile.DrawCard()).MustNotHaveHappened();
-            A.CallTo(() => buildingsDrawPile.DrawCard()).MustHaveHappened(Repeated.Exactly.Times(8));
-            A.CallTo(() => noblesDrawPile.DrawCard()).MustNotHaveHappened();
-            Check.That(game.CardsToBuy).HasSize(8);
-        }
-        
-        [TestMethod]
-        public void We_draw_only_nobles_cards_to_get_back_to_8_cards__at_the_end_of_the_buildings_phase()
-        {
-            game.CurrentPhase = GamePhases.Buildings;
-            game.CardsToBuy = fixture.CreateMany<Card>(5).ToList() ;
-
-            game.EndCurrentPhase();
-
-            A.CallTo(() => craftmenDrawPile.DrawCard()).MustNotHaveHappened();
-            A.CallTo(() => buildingsDrawPile.DrawCard()).MustNotHaveHappened();
-            A.CallTo(() => noblesDrawPile.DrawCard()).MustHaveHappened(Repeated.Exactly.Times(3));
-            Check.That(game.CardsToBuy).HasSize(8);
-        }
-        
-        [TestMethod]
-        public void We_draw_only_craftmen_cards_to_get_back_to_8_cards__at_the_end_of_the_nobles_phase()
+        public void The_final_scoring_is_done_after_the_nobles_phase_of_the_last_turn()
         {
             game.CurrentPhase = GamePhases.Nobles;
-            game.CardsToBuy = fixture.CreateMany<Card>(2).ToList();
+            game.GameTurn = 3;
+            game.Players = fixture.CreateMany<Player>(2).ToList();
+            game.LastTurn = true;
 
             game.EndCurrentPhase();
 
-            A.CallTo(() => craftmenDrawPile.DrawCard()).MustHaveHappened(Repeated.Exactly.Times(6));
-            A.CallTo(() => buildingsDrawPile.DrawCard()).MustNotHaveHappened();
-            A.CallTo(() => noblesDrawPile.DrawCard()).MustNotHaveHappened();
-            Check.That(game.CardsToBuy).HasSize(8);
+            Check.That(game.GameTurn).IsEqualTo(3);
+            A.CallTo(() => scoring.ProcessFinalScoringPhase(A<Player>.Ignored)).MustHaveHappened(Repeated.Exactly.Twice);
+        }
+
+        [TestMethod]
+        public void The_last_turn_happens_when_a_draw_pile_is_empty()
+        {
+            game.CurrentPhase = GamePhases.Craftmen;
+            game.LastTurn = false;
+            game.CraftsmenDrawPile = new DrawPile();
+
+            game.DrawACardToBuy();
+
+            Check.That(game.LastTurn).IsTrue();
         }
 
         //needed?
@@ -88,45 +75,24 @@ namespace SanktPetersburg.UnitTests
             throw new NotImplementedException();
         }
         
-        //TODO: end of phase occurs when all players passed
         [TestMethod]
-        public void Once_all_players_have_passed_we_end_the_craftsmen_phase()
+        public void Player_can_buy_a_card()
         {
-            throw new NotImplementedException();
-        }
+            var cardFactory = new CardFactory();
+            game.CardsToBuy.Add(cardFactory.CreateMarket());
+            game.CardsToBuy.Add(cardFactory.CreateWarehouse());
+            game.CardsToBuy.Add(cardFactory.CreateAcademy());
 
-        [TestMethod]
-        public void If_all_players_except_one_have_passed_we_do_not_end_the_craftsmen_phase()
-        {
-            throw new NotImplementedException();
-        }
+            game.CurrentPlayerBuysCard(2);
 
-        [TestMethod]
-        public void If_all_players_except_one_have_passed_we_do_not_end_the_buildings_phase()
-        {
-            throw new NotImplementedException();
+            Check.That(game.CardsToBuy).HasSize(2);
+            Check.That(game.CardsToBuy.Any(card => card.Name.Equals(CardNames.Academy))).IsFalse();
+            Check.That(game.Players.First().Cards).HasSize(1);
+            Check.That(game.Players.First().Cards.First().Name).IsEqualTo(CardNames.Academy);
         }
-
-        [TestMethod]
-        public void If_all_players_except_one_have_passed_we_do_not_end_the_nobles_phase()
-        {
-            throw new NotImplementedException();
-        }
-
+        
         [TestMethod, Ignore]
         public void If_all_players_except_one_have_passed_we_do_not_end_the_upgrade_phase()
-        {
-            throw new NotImplementedException();
-        }
-
-        [TestMethod]
-        public void Once_all_players_have_passed_we_end_the_buildings_phase()
-        {
-            throw new NotImplementedException();
-        }
-
-        [TestMethod]
-        public void Once_all_players_have_passed_we_end_the_nobles_phase()
         {
             throw new NotImplementedException();
         }
@@ -200,6 +166,58 @@ namespace SanktPetersburg.UnitTests
             Check.That(game.GameTurn).IsEqualTo(3);
         }
 
+        [TestMethod]
+        public void We_draw_only_buildings_cards_to_get_back_to_8_cards_at_the_end_of_the_craftsmen_phase()
+        {
+            game.CurrentPhase = GamePhases.Craftmen;
+            game.CardsToBuy = new List<Card> { };
+
+            game.EndCurrentPhase();
+
+            A.CallTo(() => craftmenDrawPile.DrawCard()).MustNotHaveHappened();
+            A.CallTo(() => buildingsDrawPile.DrawCard()).MustHaveHappened(Repeated.Exactly.Times(8));
+            A.CallTo(() => noblesDrawPile.DrawCard()).MustNotHaveHappened();
+            Check.That(game.CardsToBuy).HasSize(8);
+        }
+
+        [TestMethod]
+        public void After_the_end_of_the_craftmen_phase_no_player_has_already_passed()
+        {
+            game.CurrentPhase = GamePhases.Craftmen;
+            game.Players.First().HasPassed = true;
+
+            game.EndCurrentPhase();
+
+            Check.That(game.Players.First().HasPassed).IsFalse();
+        }
+
+        [TestMethod]
+        public void Once_all_players_have_passed_we_end_the_craftsmen_phase()
+        {
+            game.Players = fixture.CreateMany<Player>(3).ToList();
+            game.Players.Take(2).ToList().ForEach(player => player.HasPassed = true);
+            game.CurrentPlayer = 2;
+            game.CurrentPhase = GamePhases.Craftmen;
+
+            game.CurrentPlayerPasses();
+
+            Check.That(game.CurrentPhase).IsEqualTo(GamePhases.Buildings);
+        }
+
+        [TestMethod]
+        public void If_all_players_except_one_have_passed_we_do_not_end_the_craftsmen_phase()
+        {
+            game.Players = fixture.CreateMany<Player>(4).ToList();
+            game.Players.Take(2).ToList().ForEach(player => player.HasPassed = true);
+            game.Players.ElementAt(2).HasPassed = false;
+            game.CurrentPlayer = 3;
+            game.CurrentPhase = GamePhases.Craftmen;
+
+            game.CurrentPlayerPasses();
+
+            Check.That(game.CurrentPhase).IsEqualTo(GamePhases.Craftmen);
+        }
+
         #endregion
 
         #region Buildings Phase
@@ -266,6 +284,58 @@ namespace SanktPetersburg.UnitTests
             Check.That(game.GameTurn).IsEqualTo(3);
         }
 
+        [TestMethod]
+        public void We_draw_only_nobles_cards_to_get_back_to_8_cards__at_the_end_of_the_buildings_phase()
+        {
+            game.CurrentPhase = GamePhases.Buildings;
+            game.CardsToBuy = fixture.CreateMany<Card>(5).ToList();
+
+            game.EndCurrentPhase();
+
+            A.CallTo(() => craftmenDrawPile.DrawCard()).MustNotHaveHappened();
+            A.CallTo(() => buildingsDrawPile.DrawCard()).MustNotHaveHappened();
+            A.CallTo(() => noblesDrawPile.DrawCard()).MustHaveHappened(Repeated.Exactly.Times(3));
+            Check.That(game.CardsToBuy).HasSize(8);
+        }
+
+        [TestMethod]
+        public void After_the_end_of_the_buildings_phase_no_player_has_already_passed()
+        {
+            game.CurrentPhase = GamePhases.Buildings;
+            game.Players.First().HasPassed = true;
+
+            game.EndCurrentPhase();
+
+            Check.That(game.Players.First().HasPassed).IsFalse();
+        }
+
+        [TestMethod]
+        public void Once_all_players_have_passed_we_end_the_buildings_phase()
+        {
+            game.Players = fixture.CreateMany<Player>(3).ToList();
+            game.Players.Take(2).ToList().ForEach(player => player.HasPassed = true);
+            game.CurrentPlayer = 2;
+            game.CurrentPhase = GamePhases.Buildings;
+
+            game.CurrentPlayerPasses();
+
+            Check.That(game.CurrentPhase).IsEqualTo(GamePhases.Nobles);
+        }
+
+        [TestMethod]
+        public void If_all_players_except_one_have_passed_we_do_not_end_the_buildings_phase()
+        {
+            game.Players = fixture.CreateMany<Player>(4).ToList();
+            game.Players.Take(2).ToList().ForEach(player => player.HasPassed = true);
+            game.Players.ElementAt(2).HasPassed = false;
+            game.CurrentPlayer = 3;
+            game.CurrentPhase = GamePhases.Buildings;
+
+            game.CurrentPlayerPasses();
+
+            Check.That(game.CurrentPhase).IsEqualTo(GamePhases.Buildings);
+        }
+
         #endregion
 
         #region Nobles Phase
@@ -313,7 +383,6 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void After_the_nobles_phase_we_have_the_craftmen_phase()
         {
-
             game.CurrentPhase = GamePhases.Nobles;
 
             game.EndCurrentPhase();
@@ -332,12 +401,64 @@ namespace SanktPetersburg.UnitTests
             Check.That(game.GameTurn).IsEqualTo(4);
         }
 
+        [TestMethod]
+        public void We_draw_only_craftmen_cards_to_get_back_to_8_cards__at_the_end_of_the_nobles_phase()
+        {
+            game.CurrentPhase = GamePhases.Nobles;
+            game.CardsToBuy = fixture.CreateMany<Card>(2).ToList();
+
+            game.EndCurrentPhase();
+
+            A.CallTo(() => craftmenDrawPile.DrawCard()).MustHaveHappened(Repeated.Exactly.Times(6));
+            A.CallTo(() => buildingsDrawPile.DrawCard()).MustNotHaveHappened();
+            A.CallTo(() => noblesDrawPile.DrawCard()).MustNotHaveHappened();
+            Check.That(game.CardsToBuy).HasSize(8);
+        }
+
+        [TestMethod]
+        public void After_the_end_of_the_nobles_phase_no_player_has_already_passed()
+        {
+            game.CurrentPhase = GamePhases.Nobles;
+            game.Players.First().HasPassed = true;
+
+            game.EndCurrentPhase();
+
+            Check.That(game.Players.First().HasPassed).IsFalse();
+        }
+
+        [TestMethod]
+        public void Once_all_players_have_passed_we_end_the_nobles_phase()
+        {
+            game.Players = fixture.CreateMany<Player>(3).ToList();
+            game.Players.Take(2).ToList().ForEach(player => player.HasPassed = true);
+            game.CurrentPlayer = 2;
+            game.CurrentPhase = GamePhases.Nobles;
+
+            game.CurrentPlayerPasses();
+
+            Check.That(game.CurrentPhase).IsEqualTo(GamePhases.Craftmen);
+        }
+
+        [TestMethod]
+        public void If_all_players_except_one_have_passed_we_do_not_end_the_nobles_phase()
+        {
+            game.Players = fixture.CreateMany<Player>(4).ToList();
+            game.Players.Take(2).ToList().ForEach(player => player.HasPassed = true);
+            game.Players.ElementAt(2).HasPassed = false;
+            game.CurrentPlayer = 3;
+            game.CurrentPhase = GamePhases.Nobles;
+
+            game.CurrentPlayerPasses();
+
+            Check.That(game.CurrentPhase).IsEqualTo(GamePhases.Nobles);
+        }
+
         #endregion
 
 
         
         
 
-        //TODO: game ends after one pile is empty
+        
     }
 }

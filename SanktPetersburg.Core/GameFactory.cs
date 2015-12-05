@@ -12,7 +12,8 @@ namespace SanktPetersburg.Core
                 Players = new List<Player>(),
                 CardsToBuy = new List<Card>(),
                 CurrentPhase = GamePhases.Craftmen,
-                scoring = new Scoring()
+                scoring = new Scoring(),
+                LastTurn = false
             };
 
             AddPlayers(numberOfPlayers, game);
@@ -28,7 +29,7 @@ namespace SanktPetersburg.Core
         {
             for (var i = 0; i < numberOfPlayers*2; i++)
             {
-                game.AddCraftsmanToBuy();
+                game.DrawACardToBuy();
             }
         }
 

@@ -8,7 +8,7 @@ namespace SanktPetersburg.UnitTests
     [TestClass]
     public class PlayerTests
     {
-        private Player player;
+        private readonly Player player;
         private readonly CardFactory cardFactory;
 
         public PlayerTests()
@@ -76,10 +76,5 @@ namespace SanktPetersburg.UnitTests
             throw new NotImplementedException();
         }
         
-        [TestMethod, Ignore]
-        public void Player_can_pass_when_he_wants_to_do_nothing()
-        {
-            throw new NotImplementedException();
-        }
     }
 }

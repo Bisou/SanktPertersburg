@@ -31,6 +31,7 @@ namespace SanktPetersburg.UnitTests
             //Check.That(game.UpgradeDrawPile).IsNotNull();
             Check.That(game.CurrentPhase).IsEqualTo(GamePhases.Craftmen);
             Check.That(game.scoring).IsInstanceOf<Scoring>();
+            Check.That(game.LastTurn).IsFalse();
         }
 
         [TestMethod]

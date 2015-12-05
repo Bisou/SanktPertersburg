@@ -9,6 +9,7 @@ namespace SanktPetersburg.Core
             return new Player
             {
                 Name = name,
+                HasPassed = false,
                 VictoryPoints = 0,
                 Coins = 25,
                 Cards = new List<Card>(),
