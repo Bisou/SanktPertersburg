@@ -3,12 +3,18 @@ using System.Linq;
 
 namespace SanktPetersburg.Core
 {
-    internal class Scoring
+    public interface IScoring
+    {
+        Player ProcessScoringPhase(Player player, GamePhases currentPhase);
+        Player ProcessFinalScoringPhase(Player player);
+    }
+
+    internal class Scoring : IScoring
     {
         private const int PenaltyPointPerCardInHand = 5;
         private const int NumberOfCoinsNeededForOnePoint = 10;
 
-        internal Player ProcessScoringPhase(Player player, GamePhases currentPhase)
+        public Player ProcessScoringPhase(Player player, GamePhases currentPhase)
         {
             switch (currentPhase)
             {

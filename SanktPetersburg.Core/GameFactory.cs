@@ -11,7 +11,8 @@ namespace SanktPetersburg.Core
             {
                 Players = new List<Player>(),
                 CardsToBuy = new List<Card>(),
-                CurrentPhase = GamePhases.Craftmen
+                CurrentPhase = GamePhases.Craftmen,
+                scoring = new Scoring()
             };
 
             AddPlayers(numberOfPlayers, game);

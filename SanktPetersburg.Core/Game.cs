@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 
 namespace SanktPetersburg.Core
 {
@@ -10,7 +11,8 @@ namespace SanktPetersburg.Core
         public DrawPile NoblesDrawPile;
         public List<Card> CardsToBuy;
         internal GamePhases CurrentPhase;
-        internal int GameTurn = 0;
+        internal int GameTurn;
+        internal IScoring scoring;
 
         public void AddCraftsmanToBuy()
         {
@@ -31,13 +33,13 @@ namespace SanktPetersburg.Core
         {
             switch (CurrentPhase)
             {
-                    case GamePhases.Craftmen:
+                case GamePhases.Craftmen:
                     EndCraftsmenPhase();
                     return;
-                    case GamePhases.Buildings:
+                case GamePhases.Buildings:
                     EndBuildingsPhase();
                     return;
-                    case GamePhases.Nobles:
+                case GamePhases.Nobles:
                     EndNoblesPhase();
                     return;
             }
@@ -45,16 +47,24 @@ namespace SanktPetersburg.Core
 
         private void EndCraftsmenPhase()
         {
+            CalculateScoring();
             CurrentPhase = GamePhases.Buildings;
+        }
+
+        private void CalculateScoring()
+        {
+            Players = Players.Select(player => scoring.ProcessScoringPhase(player, CurrentPhase)).ToList();
         }
 
         private void EndBuildingsPhase()
         {
-            CurrentPhase = GamePhases.Nobles;
+            CalculateScoring();
+            CurrentPhase = GamePhases.Nobles; 
         }
 
         private void EndNoblesPhase()
         {
+            CalculateScoring();
             GameTurn++;
             CurrentPhase = GamePhases.Craftmen;
         }
