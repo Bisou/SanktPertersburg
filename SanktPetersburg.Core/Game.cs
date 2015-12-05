@@ -5,10 +5,11 @@ namespace SanktPetersburg.Core
 {
     public class Game
     {
+        private const int MaxNumberOfCardsToBuy = 8;
         public List<Player> Players;
-        public DrawPile CraftsmenDrawPile;
-        public DrawPile BuildingsDrawPile;
-        public DrawPile NoblesDrawPile;
+        public IDrawPile CraftsmenDrawPile;
+        public IDrawPile BuildingsDrawPile;
+        public IDrawPile NoblesDrawPile;
         public List<Card> CardsToBuy;
         internal GamePhases CurrentPhase;
         internal int GameTurn;
@@ -31,6 +32,52 @@ namespace SanktPetersburg.Core
 
         internal void EndCurrentPhase()
         {
+            CalculateScoring();
+            SetNextPhase();
+            RefillCardsToBuy();
+        }
+
+        private void RefillCardsToBuy()
+        {
+            for (int i = CardsToBuy.Count; i < MaxNumberOfCardsToBuy; i++)
+            {
+                DrawACardToBuy();
+            }
+        }
+
+        private void DrawACardToBuy()
+        {
+            switch (CurrentPhase)
+            {
+                case GamePhases.Craftmen:
+                    DrawACraftsmanToBuy();
+                    return;
+                case GamePhases.Buildings:
+                    DrawABuildingToBuy();
+                    return;
+                case GamePhases.Nobles:
+                    DrawANobleToBuy();
+                    return;
+            }
+        }
+
+        private void DrawACraftsmanToBuy()
+        {
+            CardsToBuy.Add(CraftsmenDrawPile.DrawCard());
+        }
+
+        private void DrawABuildingToBuy()
+        {
+            CardsToBuy.Add(BuildingsDrawPile.DrawCard());
+        }
+
+       private void DrawANobleToBuy()
+        {
+            CardsToBuy.Add(NoblesDrawPile.DrawCard());
+        }
+
+        private void SetNextPhase()
+        {
             switch (CurrentPhase)
             {
                 case GamePhases.Craftmen:
@@ -47,7 +94,6 @@ namespace SanktPetersburg.Core
 
         private void EndCraftsmenPhase()
         {
-            CalculateScoring();
             CurrentPhase = GamePhases.Buildings;
         }
 
@@ -58,13 +104,11 @@ namespace SanktPetersburg.Core
 
         private void EndBuildingsPhase()
         {
-            CalculateScoring();
             CurrentPhase = GamePhases.Nobles; 
         }
 
         private void EndNoblesPhase()
         {
-            CalculateScoring();
             GameTurn++;
             CurrentPhase = GamePhases.Craftmen;
         }

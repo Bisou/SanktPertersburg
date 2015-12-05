@@ -4,7 +4,12 @@ using System.Linq;
 
 namespace SanktPetersburg.Core
 {
-    public class DrawPile
+    public interface IDrawPile
+    {
+        Card DrawCard();
+    }
+
+    public class DrawPile : IDrawPile
     {
         internal readonly List<Card> Cards = new List<Card>();
 
