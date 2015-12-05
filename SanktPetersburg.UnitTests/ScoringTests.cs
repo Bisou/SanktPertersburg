@@ -118,31 +118,452 @@ namespace SanktPetersburg.UnitTests
         }
         #endregion
 
+        #region Buildings Scoring
+        [TestMethod]
+        public void Buildings_scoring_earns_nothing_when_we_have_no_card()
+        {
+            var playerWithNoCard = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card>(),
+                CardsInHand = new List<Card>()
+            };
+
+            playerWithNoCard = scoring.ProcessScoringPhase(playerWithNoCard, GamePhases.Buildings);
+
+            Check.That(playerWithNoCard.Coins).IsEqualTo(4);
+            Check.That(playerWithNoCard.VictoryPoints).IsEqualTo(6);
+        }
+
+        [TestMethod]
+        public void Buildings_scoring_earns_nothing_for_cards_in_hand()
+        {
+            var playerWithOnlyCardsInHand = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card>(),
+                CardsInHand = new List<Card> { cardFactory.CreateMarket(), cardFactory.CreateLibrary() }
+            };
+
+            playerWithOnlyCardsInHand = scoring.ProcessScoringPhase(playerWithOnlyCardsInHand, GamePhases.Buildings);
+
+            Check.That(playerWithOnlyCardsInHand.Coins).IsEqualTo(4);
+            Check.That(playerWithOnlyCardsInHand.VictoryPoints).IsEqualTo(6);
+        }
+
+        [TestMethod]
+        public void Buildings_scoring_earns_nothing_for_craftsmen_cards()
+        {
+            var playerWithCraftsmen = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card> { cardFactory.CreateGoldMiner(), cardFactory.CreateNewFarmer() },
+                CardsInHand = new List<Card>()
+            };
+
+            playerWithCraftsmen = scoring.ProcessScoringPhase(playerWithCraftsmen, GamePhases.Buildings);
+
+            Check.That(playerWithCraftsmen.Coins).IsEqualTo(4);
+            Check.That(playerWithCraftsmen.VictoryPoints).IsEqualTo(6);
+        }
+
+        [TestMethod]
+        public void Buildings_scoring_earns_nothing_for_noble_cards()
+        {
+            var playerWithNobles = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card> { cardFactory.CreateJudge(), cardFactory.CreateWriter() },
+                CardsInHand = new List<Card>()
+            };
+
+            playerWithNobles = scoring.ProcessScoringPhase(playerWithNobles, GamePhases.Buildings);
+
+            Check.That(playerWithNobles.Coins).IsEqualTo(4);
+            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(6);
+        }
+
+        [TestMethod]
+        public void Buildings_scoring_earns_coins_for_buildings_cards()
+        {
+            var playerWithBuildings = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card> { cardFactory.CreateMarket(), new Building{ Coins = 6 } },
+                CardsInHand = new List<Card>()
+            };
+
+            playerWithBuildings = scoring.ProcessScoringPhase(playerWithBuildings, GamePhases.Buildings);
+
+            Check.That(playerWithBuildings.Coins).IsEqualTo(10);
+            Check.That(playerWithBuildings.VictoryPoints).IsEqualTo(7);
+        }
+
+        [TestMethod]
+        public void Buildings_scoring_earns_points_for_Buildings_cards()
+        {
+            var playerWithBuildings = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card> { cardFactory.CreateMarket(), cardFactory.CreateAcademy() },
+                CardsInHand = new List<Card>()
+            };
+
+            playerWithBuildings = scoring.ProcessScoringPhase(playerWithBuildings, GamePhases.Buildings);
+
+            Check.That(playerWithBuildings.Coins).IsEqualTo(4);
+            Check.That(playerWithBuildings.VictoryPoints).IsEqualTo(14);
+        }
+        #endregion
+
+        #region Nobles Scoring
+        [TestMethod]
+        public void Nobles_scoring_earns_nothing_when_we_have_no_card()
+        {
+            var playerWithNoCard = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card>(),
+                CardsInHand = new List<Card>()
+            };
+
+            playerWithNoCard = scoring.ProcessScoringPhase(playerWithNoCard, GamePhases.Nobles);
+
+            Check.That(playerWithNoCard.Coins).IsEqualTo(4);
+            Check.That(playerWithNoCard.VictoryPoints).IsEqualTo(6);
+        }
+
+        [TestMethod]
+        public void Nobles_scoring_earns_nothing_for_cards_in_hand()
+        {
+            var playerWithOnlyCardsInHand = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card>(),
+                CardsInHand = new List<Card> { cardFactory.CreateWriter(), cardFactory.CreateMistressOfCeremonies() }
+            };
+
+            playerWithOnlyCardsInHand = scoring.ProcessScoringPhase(playerWithOnlyCardsInHand, GamePhases.Nobles);
+
+            Check.That(playerWithOnlyCardsInHand.Coins).IsEqualTo(4);
+            Check.That(playerWithOnlyCardsInHand.VictoryPoints).IsEqualTo(6);
+        }
+
+        [TestMethod]
+        public void Nobles_scoring_earns_nothing_for_craftsmen_cards()
+        {
+            var playerWithCraftsmen = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card> { cardFactory.CreateGoldMiner(), cardFactory.CreateNewFarmer() },
+                CardsInHand = new List<Card>()
+            };
+
+            playerWithCraftsmen = scoring.ProcessScoringPhase(playerWithCraftsmen, GamePhases.Nobles);
+
+            Check.That(playerWithCraftsmen.Coins).IsEqualTo(4);
+            Check.That(playerWithCraftsmen.VictoryPoints).IsEqualTo(6);
+        }
+
+        [TestMethod]
+        public void Nobles_scoring_earns_nothing_for_buildings_cards()
+        {
+            var playerWithBuildings = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card> { cardFactory.CreateMarket(), cardFactory.CreateAcademy() },
+                CardsInHand = new List<Card>()
+            };
+
+            playerWithBuildings = scoring.ProcessScoringPhase(playerWithBuildings, GamePhases.Nobles);
+
+            Check.That(playerWithBuildings.Coins).IsEqualTo(4);
+            Check.That(playerWithBuildings.VictoryPoints).IsEqualTo(6);
+        }
+
+        [TestMethod]
+        public void Nobles_scoring_earns_coins_for_nobles_cards()
+        {
+            var playerWithNobles = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card> { cardFactory.CreateWriter(), cardFactory.CreateMistressOfCeremonies() },
+                CardsInHand = new List<Card>()
+            };
+
+            playerWithNobles = scoring.ProcessScoringPhase(playerWithNobles, GamePhases.Nobles);
+
+            Check.That(playerWithNobles.Coins).IsEqualTo(11);
+            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(9);
+        }
+
+        [TestMethod]
+        public void Nobles_scoring_earns_points_for_nobles_cards()
+        {
+            var playerWithNobles = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card> { cardFactory.CreateSecretary(), cardFactory.CreateMistressOfCeremonies() },
+                CardsInHand = new List<Card>()
+            };
+
+            playerWithNobles = scoring.ProcessScoringPhase(playerWithNobles, GamePhases.Nobles);
+
+            Check.That(playerWithNobles.Coins).IsEqualTo(14);
+            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(9);
+        }
+        #endregion
 
         #region Final Scoring
-
-        [TestMethod, Ignore]
-        public void Final_scoring_earns_points_for_different_noble_cards()
+        
+        [TestMethod]
+        public void Final_scoring_earns_nothing_for_craftmen_cards()
         {
-            throw new NotImplementedException();
+            var playerWithCraftmen = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card> { cardFactory.CreateLumberjack(), cardFactory.CreateNewFarmer() },
+                CardsInHand = new List<Card>()
+            };
+
+            playerWithCraftmen = scoring.ProcessFinalScoringPhase(playerWithCraftmen);
+
+            Check.That(playerWithCraftmen.Coins).IsEqualTo(4);
+            Check.That(playerWithCraftmen.VictoryPoints).IsEqualTo(6);
         }
 
-        [TestMethod, Ignore]
-        public void Final_scoring_earns_no_more_points_for_same_noble_cards()
+        [TestMethod]
+        public void Final_scoring_earns_nothing_for_buildings_cards()
         {
-            throw new NotImplementedException();
+            var playerWithBuildings = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card> { cardFactory.CreateAcademy(), cardFactory.CreateMarket() },
+                CardsInHand = new List<Card>()
+            };
+
+            playerWithBuildings = scoring.ProcessFinalScoringPhase(playerWithBuildings);
+
+            Check.That(playerWithBuildings.Coins).IsEqualTo(4);
+            Check.That(playerWithBuildings.VictoryPoints).IsEqualTo(6);
         }
 
-        [TestMethod, Ignore]
+        [TestMethod]
+        public void Final_scoring_earns_1_point_for_1_different_noble_cards()
+        {
+            var playerWithNobles = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card> { cardFactory.CreateWriter() },
+                CardsInHand = new List<Card>()
+            };
+
+            playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
+
+            Check.That(playerWithNobles.Coins).IsEqualTo(4);
+            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(7);
+        }
+
+        [TestMethod]
+        public void Final_scoring_earns_no_more_points_for_having_many_times_the_same_noble_card()
+        {
+            var playerWithNobles = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card> { cardFactory.CreateWriter(), cardFactory.CreateWriter(), cardFactory.CreateWriter() },
+                CardsInHand = new List<Card>()
+            };
+
+            playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
+
+            Check.That(playerWithNobles.Coins).IsEqualTo(4);
+            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(7);
+        }
+        
+        [TestMethod]
+        public void Final_scoring_earns_4_points_for_2_different_noble_cards()
+        {
+            var playerWithNobles = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card> { cardFactory.CreateWriter(), cardFactory.CreateSecretary() },
+                CardsInHand = new List<Card>()
+            };
+
+            playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
+
+            Check.That(playerWithNobles.Coins).IsEqualTo(4);
+            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(10);
+        }
+
+        [TestMethod]
+        public void Final_scoring_earns_9_points_for_3_different_noble_cards()
+        {
+            var playerWithNobles = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card> { cardFactory.CreateWriter(), cardFactory.CreateSecretary(), cardFactory.CreateMistressOfCeremonies() },
+                CardsInHand = new List<Card>()
+            };
+
+            playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
+
+            Check.That(playerWithNobles.Coins).IsEqualTo(4);
+            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(15);
+        }
+
+        [TestMethod]
+        public void Final_scoring_earns_16_points_for_4_different_noble_cards()
+        {
+            var playerWithNobles = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card> { cardFactory.CreateWriter(), cardFactory.CreateAdministrator(), cardFactory.CreateSecretary(), cardFactory.CreateMistressOfCeremonies() },
+                CardsInHand = new List<Card>()
+            };
+
+            playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
+
+            Check.That(playerWithNobles.Coins).IsEqualTo(4);
+            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(22);
+        }
+
+        [TestMethod]
+        public void Final_scoring_earns_25_points_for_5_different_noble_cards()
+        {
+            var playerWithNobles = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card> { cardFactory.CreateWriter(), cardFactory.CreateAdministrator(), cardFactory.CreateSecretary(), cardFactory.CreateWarehouseManager(), cardFactory.CreateMistressOfCeremonies() },
+                CardsInHand = new List<Card>()
+            };
+
+            playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
+
+            Check.That(playerWithNobles.Coins).IsEqualTo(4);
+            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(31);
+        }
+
+        [TestMethod]
+        public void Final_scoring_earns_36_points_for_6_different_noble_cards()
+        {
+            var playerWithNobles = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card> { cardFactory.CreateWriter(), cardFactory.CreateAdministrator(), cardFactory.CreateSecretary(), cardFactory.CreateWarehouseManager(), cardFactory.CreateJudge(), cardFactory.CreateMistressOfCeremonies() },
+                CardsInHand = new List<Card>()
+            };
+
+            playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
+
+            Check.That(playerWithNobles.Coins).IsEqualTo(4);
+            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(42);
+        }
+
+        [TestMethod]
+        public void Final_scoring_earns_49_points_for_7_different_noble_cards()
+        {
+            var playerWithNobles = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card> { cardFactory.CreateWriter(), cardFactory.CreateAdministrator(), cardFactory.CreateSecretary(), cardFactory.CreateWarehouseManager(), cardFactory.CreateControler(), cardFactory.CreateJudge(), cardFactory.CreateMistressOfCeremonies() },
+                CardsInHand = new List<Card>()
+            };
+
+            playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
+
+            Check.That(playerWithNobles.Coins).IsEqualTo(4);
+            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(55);
+        }
+        
+        [TestMethod]
+        public void Final_scoring_earns_no_coins()
+        {
+            var playerWithNobles = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card> { cardFactory.CreateMistressOfCeremonies() },
+                CardsInHand = new List<Card>()
+            };
+
+            playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
+
+            Check.That(playerWithNobles.Coins).IsEqualTo(4);
+            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(7);
+        }
+
+        [TestMethod]
+        public void Final_scoring_earns_1_point_for_every_10_coins()
+        {
+            var playerWithCoins = new Player
+            {
+                Coins = 24,
+                VictoryPoints = 6,
+                Cards = new List<Card>(),
+                CardsInHand = new List<Card>()
+            };
+
+            playerWithCoins = scoring.ProcessFinalScoringPhase(playerWithCoins);
+
+            Check.That(playerWithCoins.Coins).IsEqualTo(4);
+            Check.That(playerWithCoins.VictoryPoints).IsEqualTo(8);
+        }
+
+        [TestMethod]
         public void Final_scoring_removes_5_points_per_card_in_hand()
         {
-            throw new NotImplementedException();
+            var playerWithCardsInHand = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 25,
+                Cards = new List<Card>(),
+                CardsInHand = new List<Card> { cardFactory.CreateLumberjack(), cardFactory.CreateMarket(), cardFactory.CreateSecretary() }
+            };
+
+            playerWithCardsInHand = scoring.ProcessFinalScoringPhase(playerWithCardsInHand);
+
+            Check.That(playerWithCardsInHand.Coins).IsEqualTo(4);
+            Check.That(playerWithCardsInHand.VictoryPoints).IsEqualTo(10);
         }
 
-        [TestMethod, Ignore]
+        [TestMethod]
         public void Final_score_cannot_be_negative()
         {
-            throw new NotImplementedException();
+            var playerWithCardsInHand = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card>(),
+                CardsInHand = new List<Card> { cardFactory.CreateLumberjack(), cardFactory.CreateMarket() }
+            };
+
+            playerWithCardsInHand = scoring.ProcessFinalScoringPhase(playerWithCardsInHand);
+
+            Check.That(playerWithCardsInHand.Coins).IsEqualTo(4);
+            Check.That(playerWithCardsInHand.VictoryPoints).IsEqualTo(0);
         }
 
         #endregion
