@@ -25,6 +25,11 @@ namespace SanktPetersburg.Core
             NoPlayerHasAlreadyPassedInTheNewPhase();
         }
 
+        public string GetPhase()
+        {
+            return CurrentPhase.ToString();
+        }
+
         private void NoPlayerHasAlreadyPassedInTheNewPhase()
         {
             Players.ForEach(player => player.HasPassed = false);

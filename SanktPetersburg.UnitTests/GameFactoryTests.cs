@@ -23,6 +23,14 @@ namespace SanktPetersburg.UnitTests
             Check.That(game.CardsToBuy).HasSize(8);
         }
 
+        [TestMethod]
+        public void We_cannot_create_a_game_with_more_than_4_players()
+        {
+            var game = gameFactory.CreateGame(5);
+
+            Check.That(game).IsNull();
+        }
+
         private static void CheckGameBasicProperties(Game game)
         {
             Check.That(game.CraftsmenDrawPile).IsNotNull();
