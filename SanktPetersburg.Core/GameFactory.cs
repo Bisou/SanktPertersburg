@@ -7,6 +7,11 @@ namespace SanktPetersburg.Core
     {
         public Game CreateGame(int numberOfPlayers)
         {
+            if (NumberOfPlayersIsNotValid(numberOfPlayers))
+            {
+                return null;
+            }
+
             var game = new Game
             {
                 Players = new List<Player>(),
@@ -23,6 +28,11 @@ namespace SanktPetersburg.Core
             DrawFirstCards(numberOfPlayers, game);
 
             return game;
+        }
+
+        private static bool NumberOfPlayersIsNotValid(int numberOfPlayers)
+        {
+            return numberOfPlayers > 4 || numberOfPlayers < 1;
         }
 
         private static void DrawFirstCards(int numberOfPlayers, Game game)

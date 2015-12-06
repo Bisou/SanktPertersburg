@@ -5,20 +5,18 @@ using FakeItEasy;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using NFluent;
 using Ploeh.AutoFixture;
-using Ploeh.AutoFixture.AutoFakeItEasy;
 using SanktPetersburg.Core;
 
 namespace SanktPetersburg.UnitTests
 {
     [TestClass]
-    public class GameTests
+    public class GameTests : TestsBase
     {
         private readonly Game game;
         private readonly IScoring scoring;
         private readonly IDrawPile craftmenDrawPile;
         private readonly IDrawPile buildingsDrawPile;
         private readonly IDrawPile noblesDrawPile;
-        private readonly IFixture fixture;
 
         public GameTests()
         {
@@ -35,38 +33,11 @@ namespace SanktPetersburg.UnitTests
                 BuildingsDrawPile = buildingsDrawPile,
                 NoblesDrawPile = noblesDrawPile,
                 CardsToBuy = new List<Card>(),
-                Players = new List<Player> { new Player{ Cards = new List<Card>()} },
+                Players = new List<Player> { new Player { Cards = new List<Card>() } },
                 CurrentPlayer = 0
             };
-            fixture = new Fixture().Customize(new AutoFakeItEasyCustomization());
         }
 
-        //TODO: game ends after one pile is empty
-        [TestMethod]
-        public void The_final_scoring_is_done_after_the_nobles_phase_of_the_last_turn()
-        {
-            game.CurrentPhase = GamePhases.Nobles;
-            game.GameTurn = 3;
-            game.Players = fixture.CreateMany<Player>(2).ToList();
-            game.LastTurn = true;
-
-            game.EndCurrentPhase();
-
-            Check.That(game.GameTurn).IsEqualTo(3);
-            A.CallTo(() => scoring.ProcessFinalScoringPhase(A<Player>.Ignored)).MustHaveHappened(Repeated.Exactly.Twice);
-        }
-
-        [TestMethod]
-        public void The_last_turn_happens_when_a_draw_pile_is_empty()
-        {
-            game.CurrentPhase = GamePhases.Craftmen;
-            game.LastTurn = false;
-            game.CraftsmenDrawPile = new DrawPile();
-
-            game.DrawACardToBuy();
-
-            Check.That(game.LastTurn).IsTrue();
-        }
 
         //needed?
         [TestMethod, Ignore]
@@ -74,7 +45,7 @@ namespace SanktPetersburg.UnitTests
         {
             throw new NotImplementedException();
         }
-        
+
         [TestMethod]
         public void Player_can_buy_a_card()
         {
@@ -90,7 +61,55 @@ namespace SanktPetersburg.UnitTests
             Check.That(game.Players.First().Cards).HasSize(1);
             Check.That(game.Players.First().Cards.First().Name).IsEqualTo(CardNames.Academy);
         }
-        
+
+        [TestMethod]
+        public void Player_cannot_buy_a_card_that_does_not_exist()
+        {
+            var cardFactory = new CardFactory();
+            game.CardsToBuy.Add(cardFactory.CreateMarket());
+            game.CardsToBuy.Add(cardFactory.CreateWarehouse());
+            game.CardsToBuy.Add(cardFactory.CreateAcademy());
+
+            Check.ThatCode(() => game.CurrentPlayerBuysCard(5)).Throws<ArgumentOutOfRangeException>();
+
+            Check.That(game.CardsToBuy).HasSize(3);
+            Check.That(game.CardsToBuy.Any(card => card.Name.Equals(CardNames.Academy))).IsTrue();
+            Check.That(game.Players.First().Cards).HasSize(0);
+        }
+
+        [TestMethod]
+        public void Player_can_pass()
+        {
+            game.Players = fixture.CreateMany<Player>().ToList();
+            var playerId = game.CurrentPlayer;
+            game.Players.ElementAt(playerId).HasPassed = false;
+
+            game.CurrentPlayerPasses();
+
+            Check.That(game.Players.ElementAt(playerId).HasPassed).IsTrue();
+        }
+
+        [TestMethod]
+        public void Whan_a_player_begins_his_turn_he_has_not_passed_yet()
+        {
+            throw new NotImplementedException();
+        }
+
+        [TestMethod]
+        public void Current_player_changes_after_an_action()
+        {
+            game.Players = new List<Player> { new Player(), new Player { Cards = new List<Card>() } };
+            game.CurrentPlayer = 0;
+            game.CardsToBuy = new List<Card> { new Card() };
+            game.Players.ElementAt(game.CurrentPlayer).HasPassed = false;
+
+            game.CurrentPlayerPasses();
+            Check.That(game.CurrentPlayer).IsEqualTo(1);
+
+            game.CurrentPlayerBuysCard(0);
+            Check.That(game.CurrentPlayer).IsEqualTo(0);
+        }
+
         [TestMethod, Ignore]
         public void If_all_players_except_one_have_passed_we_do_not_end_the_upgrade_phase()
         {
@@ -154,7 +173,7 @@ namespace SanktPetersburg.UnitTests
 
             Check.That(game.CurrentPhase).IsEqualTo(GamePhases.Buildings);
         }
-        
+
         [TestMethod]
         public void After_the_craftmen_phase_we_do_not_begin_a_new_turn()
         {
@@ -455,10 +474,39 @@ namespace SanktPetersburg.UnitTests
 
         #endregion
 
+        #region End of Game
 
-        
-        
+        [TestMethod]
+        public void The_final_scoring_is_done_after_the_nobles_phase_of_the_last_turn()
+        {
+            game.CurrentPhase = GamePhases.Nobles;
+            game.GameTurn = 3;
+            game.Players = fixture.CreateMany<Player>(2).ToList();
+            game.LastTurn = true;
 
-        
+            game.EndCurrentPhase();
+
+            Check.That(game.GameTurn).IsEqualTo(3);
+            A.CallTo(() => scoring.ProcessFinalScoringPhase(A<Player>.Ignored)).MustHaveHappened(Repeated.Exactly.Twice);
+        }
+
+        [TestMethod]
+        public void The_last_turn_happens_when_a_draw_pile_is_empty()
+        {
+            game.CurrentPhase = GamePhases.Craftmen;
+            game.LastTurn = false;
+            game.CraftsmenDrawPile = new DrawPile();
+
+            game.DrawACardToBuy();
+
+            Check.That(game.LastTurn).IsTrue();
+        }
+
+        #endregion
+
+
+
+
+
     }
 }

@@ -1,12 +1,14 @@
 ﻿using System;
+using System.Collections.Generic;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using NFluent;
+using Ploeh.AutoFixture;
 using SanktPetersburg.Core;
 
 namespace SanktPetersburg.UnitTests
 {
     [TestClass]
-    public class PlayerTests
+    public class PlayerTests : TestsBase
     {
         private readonly Player player;
         private readonly CardFactory cardFactory;
@@ -32,6 +34,51 @@ namespace SanktPetersburg.UnitTests
             Check.That(player.Coins).IsEqualTo(playerMoney - card.Price);
             Check.That(player.Cards).HasSize(playerNumberOfCards + 1);
             Check.That(player.Cards).Contains(card);
+        }
+
+        [TestMethod]
+        public void Player_can_be_described()
+        {
+            var tzar = cardFactory.CreateTzar();
+            player.Coins = 5;
+            player.VictoryPoints = 6;
+            player.Cards = new List<Card> {tzar};
+
+            var description = player.ToString();
+
+            Check.That(description).IsEqualTo("Player Black Jack (5 coins, 6 points) has 1 cards:1 Tzar and Carpenter");
+        }
+
+        [TestMethod]
+        public void Player_with_no_card_can_be_described()
+        {
+            player.Name = "Loser";
+            player.Coins = 0;
+            player.VictoryPoints = 0;
+            player.Cards = new List<Card>();
+
+            var description = player.ToString();
+
+            Check.That(description).IsEqualTo("Player Loser (0 coins, 0 points) has 0 cards:");
+        }
+
+        [TestMethod]
+        public void Player_with_many_cards_can_be_described()
+        {
+            player.Name = "Winner";
+            player.Coins = 5;
+            player.VictoryPoints = 6;
+            player.Cards = new List<Card>
+            {
+                cardFactory.CreateWriter(),
+                cardFactory.CreateMarket(),
+                cardFactory.CreateWriter(),
+                cardFactory.CreateFurTrapper()
+            };
+
+            var description = player.ToString();
+
+            Check.That(description).IsEqualTo("Player Winner (5 coins, 6 points) has 4 cards:1 Market, 1 Fur Trapper, 2 Writer");
         }
 
         [TestMethod, Ignore]

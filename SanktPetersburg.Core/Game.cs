@@ -137,15 +137,39 @@ namespace SanktPetersburg.Core
             if (Players.TrueForAll(player => player.HasPassed))
             {
                 EndCurrentPhase();
+                return;
+            }
+            ChangePlayer();
+        }
+
+        private void ChangePlayer()
+        {
+            CurrentPlayer++;
+            if (CurrentPlayer >= Players.Count)
+            {
+                CurrentPlayer = 0;
             }
         }
 
-        //to be tested
         public void CurrentPlayerBuysCard(int cardPosition)
         {
             var boughtCard = CardsToBuy.ElementAt(cardPosition);
             CardsToBuy.RemoveAt(cardPosition);
             Players.ElementAt(CurrentPlayer).BuyCard(boughtCard);
+            ChangePlayer();
         }
+
+        public List<string> Features()
+        {
+            return new List<string>
+            {
+                "Contains only the base game (no extension yet)",
+                "Does not contain the upgrade cards yet",
+                "Does not contain the discounted cards line yet",
+                "Does not allow to take cards in hand yet",
+                "Special buildings are not special yet (observatory...)"
+            };
+        }
+        
     }
 }

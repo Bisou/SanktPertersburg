@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using SanktPetersburg.Core;
 
 namespace SanktPetersburg.ConsoleApplication
@@ -7,8 +8,10 @@ namespace SanktPetersburg.ConsoleApplication
     {
         static void Main(string[] args)
         {
+            Console.ForegroundColor = ConsoleColor.DarkGreen;
             Console.WriteLine("Welcome to Sankt Petersburg Version 1");
             var game = CreateGame();
+            DisplayFeatures(game);
             while (true)
             {
                 DisplayGame(game);
@@ -18,11 +21,20 @@ namespace SanktPetersburg.ConsoleApplication
             }
         }
 
+        private static void DisplayFeatures(Game game)
+        {
+            Console.ForegroundColor = ConsoleColor.DarkRed;
+            Console.WriteLine("Specific rules for this game:");
+            game.Features().ForEach(Console.WriteLine);
+        }
+
         private static void PlayAction(Game game, string action)
         {
             if (action == "Pass")
             {
                 game.CurrentPlayerPasses();
+                Console.ForegroundColor = ConsoleColor.White;
+                Console.WriteLine("You passed");
                 return;
             }
             if (action.StartsWith("Buy"))
@@ -31,38 +43,57 @@ namespace SanktPetersburg.ConsoleApplication
                 int cardId;
                 if (int.TryParse(cardIdText, out cardId))
                 {
-                    game.CurrentPlayerBuysCard(cardId);
+                    try
+                    {
+                        var cardName = game.CardsToBuy.ElementAt(cardId - 1).Name;
+                        game.CurrentPlayerBuysCard(cardId - 1);
+                        Console.ForegroundColor = ConsoleColor.White;
+                        Console.WriteLine("You bought a {0}", cardName);
+
+                    }
+                    catch (Exception)
+                    {
+                        Console.ForegroundColor = ConsoleColor.Red;
+                        Console.WriteLine("I did not understand which card you wanted to buy. Please try again");
+                    }
+
                 }
                 else
                 {
+                    Console.ForegroundColor = ConsoleColor.Red;
                     Console.WriteLine("I did not understand which card you wanted to buy. Please try again");
                 }
                 return;
             }
+            Console.ForegroundColor = ConsoleColor.Red;
             Console.WriteLine("I did not understand what you wanted to do. Please try again");
         }
 
         private static void AskForAction()
         {
+            Console.ForegroundColor = ConsoleColor.White;
             Console.WriteLine("What do you want to do? Type 'Pass' for passing. Type 'Buy #' to buy the card number #");
         }
 
         private static Game CreateGame()
         {
+            var gameFactory = new GameFactory();
             Game game = null;
             while (game == null)
             {
+                Console.ForegroundColor = ConsoleColor.White;
                 Console.WriteLine("How many players will play?");
                 int numberOfPlayers;
                 if (!int.TryParse(Console.ReadLine(), out numberOfPlayers))
                 {
+                    Console.ForegroundColor = ConsoleColor.Red;
                     Console.WriteLine("This is not a number. Please try again");
                     continue;
                 }
-                var gameFactory = new GameFactory();
                 game = gameFactory.CreateGame(numberOfPlayers);
                 if (game == null)
                 {
+                    Console.ForegroundColor = ConsoleColor.Red;
                     Console.WriteLine("We cannot create a game for {0} players", numberOfPlayers);
                 }
             }
@@ -71,16 +102,18 @@ namespace SanktPetersburg.ConsoleApplication
 
         private static void DisplayGame(Game game)
         {
+            Console.ForegroundColor = ConsoleColor.Magenta;
             Console.WriteLine("We have {0} players", game.Players.Count);
             Console.WriteLine("We are in the {0} phase", game.GetPhase());
             Console.WriteLine("We have {0} cards to buy", game.CardsToBuy.Count);
+            Console.WriteLine("CurrentPlayer is {0}", game.Players.ElementAt(game.CurrentPlayer));
             int cardId = 1;
             game.CardsToBuy.ForEach(card => DisplayCard(card, ref cardId));
         }
 
         private static void DisplayCard(Card card, ref int cardId)
         {
-            Console.WriteLine("({4}) - {0}: Price is {1}, Gains are {2} coins and {3} points", card.Name, card.Price, card.Coins, card.Points, cardId);
+            Console.WriteLine("({0}) - {1}", cardId, card.NiceToString());
             cardId++;
         }
     }
