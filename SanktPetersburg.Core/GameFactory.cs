@@ -16,7 +16,7 @@ namespace SanktPetersburg.Core
             {
                 Players = new List<Player>(),
                 CardsToBuy = new List<Card>(),
-                CurrentPhase = GamePhases.Craftmen,
+                CurrentPhase = GamePhases.Craftsmen,
                 scoring = new Scoring(),
                 LastTurn = false
             };
@@ -57,7 +57,7 @@ namespace SanktPetersburg.Core
             var playerFactory = new PlayerFactory();
             for (var i = 0; i < numberOfPlayers; i++)
             {
-                game.Players.Add(playerFactory.CreatePlayer(string.Format("Player {0}", i)));
+                game.Players.Add(playerFactory.CreatePlayer(i.ToString()));
             }
         }
     }

@@ -42,7 +42,7 @@ namespace SanktPetersburg.UnitTests
             var tzar = cardFactory.CreateTzar();
             player.Coins = 5;
             player.VictoryPoints = 6;
-            player.Cards = new List<Card> {tzar};
+            player.Cards = new List<Card> { tzar };
 
             var description = player.ToString();
 
@@ -81,22 +81,43 @@ namespace SanktPetersburg.UnitTests
             Check.That(description).IsEqualTo("Player Winner (5 coins, 6 points) has 4 cards:1 Market, 1 Fur Trapper, 2 Writer");
         }
 
-        [TestMethod, Ignore]
+        [TestMethod]
         public void Player_can_buy_a_card_at_a_cheaper_price_when_he_already_has_similar_cards()
         {
-            throw new NotImplementedException();
+            var card = cardFactory.CreateShepherd();
+            player.Coins = 8;
+            player.Cards = new List<Card> { cardFactory.CreateShepherd(), cardFactory.CreateShepherd() };
+
+            player.BuyCard(card);
+
+            Check.That(player.Coins).IsEqualTo(5);
         }
 
-        [TestMethod, Ignore]
+        [TestMethod]
         public void Player_cannot_buy_a_card_at_a_cheaper_price_than_1()
         {
-            throw new NotImplementedException();
+            var card = cardFactory.CreateLumberjack();
+            player.Coins = 8;
+            player.Cards = new List<Card> 
+            { 
+                cardFactory.CreateLumberjack(),
+                cardFactory.CreateLumberjack(),
+                cardFactory.CreateLumberjack(),
+                cardFactory.CreateLumberjack() 
+            };
+
+            player.BuyCard(card);
+
+            Check.That(player.Coins).IsEqualTo(7);
         }
 
-        [TestMethod, Ignore]
-        public void Player_cannot_buy_a_card_when_he_has_no_money()
+        [TestMethod]
+        public void Player_cannot_buy_a_card_when_he_has_not_enough_money()
         {
-            throw new NotImplementedException();
+            var card = cardFactory.CreateAcademy();
+            player.Coins = 2;
+
+            Check.ThatCode(() => player.BuyCard(card)).Throws<ApplicationException>();
         }
 
         [TestMethod, Ignore]
@@ -122,6 +143,6 @@ namespace SanktPetersburg.UnitTests
         {
             throw new NotImplementedException();
         }
-        
+
     }
 }

@@ -26,7 +26,7 @@ namespace SanktPetersburg.UnitTests
                 CardsInHand = new List<Card>()
             };
 
-            playerWithNoCard = scoring.ProcessScoringPhase(playerWithNoCard, GamePhases.Craftmen);
+            playerWithNoCard = scoring.ProcessScoringPhase(playerWithNoCard, GamePhases.Craftsmen);
 
             Check.That(playerWithNoCard.Coins).IsEqualTo(4);
             Check.That(playerWithNoCard.VictoryPoints).IsEqualTo(6);
@@ -43,7 +43,7 @@ namespace SanktPetersburg.UnitTests
                 CardsInHand = new List<Card> { cardFactory.CreateLumberjack(), cardFactory.CreateShepherd() }
             };
 
-            playerWithOnlyCardsInHand = scoring.ProcessScoringPhase(playerWithOnlyCardsInHand, GamePhases.Craftmen);
+            playerWithOnlyCardsInHand = scoring.ProcessScoringPhase(playerWithOnlyCardsInHand, GamePhases.Craftsmen);
 
             Check.That(playerWithOnlyCardsInHand.Coins).IsEqualTo(4);
             Check.That(playerWithOnlyCardsInHand.VictoryPoints).IsEqualTo(6);
@@ -60,7 +60,7 @@ namespace SanktPetersburg.UnitTests
                 CardsInHand = new List<Card>()
             };
 
-            playerWithBuildings = scoring.ProcessScoringPhase(playerWithBuildings, GamePhases.Craftmen);
+            playerWithBuildings = scoring.ProcessScoringPhase(playerWithBuildings, GamePhases.Craftsmen);
 
             Check.That(playerWithBuildings.Coins).IsEqualTo(4);
             Check.That(playerWithBuildings.VictoryPoints).IsEqualTo(6);
@@ -77,7 +77,7 @@ namespace SanktPetersburg.UnitTests
                 CardsInHand = new List<Card>()
             };
 
-            playerWithNobles = scoring.ProcessScoringPhase(playerWithNobles, GamePhases.Craftmen);
+            playerWithNobles = scoring.ProcessScoringPhase(playerWithNobles, GamePhases.Craftsmen);
 
             Check.That(playerWithNobles.Coins).IsEqualTo(4);
             Check.That(playerWithNobles.VictoryPoints).IsEqualTo(6);
@@ -94,7 +94,7 @@ namespace SanktPetersburg.UnitTests
                 CardsInHand = new List<Card>()
             };
 
-            playerWithCraftsmen = scoring.ProcessScoringPhase(playerWithCraftsmen, GamePhases.Craftmen);
+            playerWithCraftsmen = scoring.ProcessScoringPhase(playerWithCraftsmen, GamePhases.Craftsmen);
 
             Check.That(playerWithCraftsmen.Coins).IsEqualTo(10);
             Check.That(playerWithCraftsmen.VictoryPoints).IsEqualTo(6);
@@ -111,7 +111,7 @@ namespace SanktPetersburg.UnitTests
                 CardsInHand = new List<Card>()
             };
 
-            playerWithCraftsmen = scoring.ProcessScoringPhase(playerWithCraftsmen, GamePhases.Craftmen);
+            playerWithCraftsmen = scoring.ProcessScoringPhase(playerWithCraftsmen, GamePhases.Craftsmen);
 
             Check.That(playerWithCraftsmen.Coins).IsEqualTo(10);
             Check.That(playerWithCraftsmen.VictoryPoints).IsEqualTo(8);

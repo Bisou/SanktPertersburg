@@ -18,7 +18,7 @@ namespace SanktPetersburg.Core
         {
             switch (currentPhase)
             {
-                case GamePhases.Craftmen:
+                case GamePhases.Craftsmen:
                     return ProcessScoringPhase<Craftsman>(player);
                 case GamePhases.Buildings:
                     return ProcessScoringPhase<Building>(player);

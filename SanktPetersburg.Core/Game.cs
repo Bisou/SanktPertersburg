@@ -47,7 +47,7 @@ namespace SanktPetersburg.Core
         {
             switch (CurrentPhase)
             {
-                case GamePhases.Craftmen:
+                case GamePhases.Craftsmen:
                     DrawACraftsmanToBuy();
                     break;
                 case GamePhases.Buildings:
@@ -87,7 +87,7 @@ namespace SanktPetersburg.Core
         {
             switch (CurrentPhase)
             {
-                case GamePhases.Craftmen:
+                case GamePhases.Craftsmen:
                     EndCraftsmenPhase();
                     return;
                 case GamePhases.Buildings:
@@ -117,7 +117,7 @@ namespace SanktPetersburg.Core
                 return;
             }
             GameTurn++;
-            CurrentPhase = GamePhases.Craftmen;
+            CurrentPhase = GamePhases.Craftsmen;
         }
 
         private void CalculateFinalScoring()
@@ -149,6 +149,7 @@ namespace SanktPetersburg.Core
             {
                 CurrentPlayer = 0;
             }
+            Players.ElementAt(CurrentPlayer).HasPassed = false;
         }
 
         public void CurrentPlayerBuysCard(int cardPosition)
@@ -163,11 +164,11 @@ namespace SanktPetersburg.Core
         {
             return new List<string>
             {
-                "Contains only the base game (no extension yet)",
-                "Does not contain the upgrade cards yet",
                 "Does not contain the discounted cards line yet",
+                "Does not contain the upgrade cards yet",
                 "Does not allow to take cards in hand yet",
-                "Special buildings are not special yet (observatory...)"
+                "Special buildings are not special yet (observatory...)",
+                "Contains only the base game (no extension yet)"
             };
         }
         

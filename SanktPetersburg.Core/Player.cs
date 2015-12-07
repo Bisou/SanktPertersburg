@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace SanktPetersburg.Core
@@ -14,8 +15,23 @@ namespace SanktPetersburg.Core
 
         public void BuyCard(Card card)
         {
-            Coins -= card.Price;
+            var price = GetRealPrice(card);
+            if (Coins < price)
+            {
+                throw new ApplicationException("You do not have enough money to buy this card");
+            }
+            Coins -= price;
             Cards.Add(card);
+        }
+
+        private int GetRealPrice(Card cardToBuy)
+        {
+            var discount = Cards.Count(card => card.Name.Equals(cardToBuy.Name));
+            if (discount >= cardToBuy.Price)
+            {
+                return 1;
+            }
+            return cardToBuy.Price - discount;
         }
 
         public override string ToString()

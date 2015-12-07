@@ -4,11 +4,13 @@ using SanktPetersburg.Core;
 
 namespace SanktPetersburg.ConsoleApplication
 {
+    //TODO: replace white with grey for player actions
+    //text color = phase
     class Program
     {
         static void Main(string[] args)
         {
-            Console.ForegroundColor = ConsoleColor.DarkGreen;
+            Console.ForegroundColor = ConsoleColor.Gray;
             Console.WriteLine("Welcome to Sankt Petersburg Version 1");
             var game = CreateGame();
             DisplayFeatures(game);
@@ -23,7 +25,7 @@ namespace SanktPetersburg.ConsoleApplication
 
         private static void DisplayFeatures(Game game)
         {
-            Console.ForegroundColor = ConsoleColor.DarkRed;
+            Console.ForegroundColor = ConsoleColor.Gray;
             Console.WriteLine("Specific rules for this game:");
             game.Features().ForEach(Console.WriteLine);
         }
@@ -33,8 +35,7 @@ namespace SanktPetersburg.ConsoleApplication
             if (action == "Pass")
             {
                 game.CurrentPlayerPasses();
-                Console.ForegroundColor = ConsoleColor.White;
-                Console.WriteLine("You passed");
+                WriteAction("You passed");
                 return;
             }
             if (action.StartsWith("Buy"))
@@ -47,32 +48,39 @@ namespace SanktPetersburg.ConsoleApplication
                     {
                         var cardName = game.CardsToBuy.ElementAt(cardId - 1).Name;
                         game.CurrentPlayerBuysCard(cardId - 1);
-                        Console.ForegroundColor = ConsoleColor.White;
-                        Console.WriteLine("You bought a {0}", cardName);
+                        WriteAction(string.Format("You bought a {0}", cardName));
 
                     }
                     catch (Exception)
                     {
-                        Console.ForegroundColor = ConsoleColor.Red;
-                        Console.WriteLine("I did not understand which card you wanted to buy. Please try again");
+                        WriteError("I did not understand which card you wanted to buy. Please try again");
                     }
 
                 }
                 else
                 {
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    Console.WriteLine("I did not understand which card you wanted to buy. Please try again");
+                    WriteError("I did not understand which card you wanted to buy. Please try again");
                 }
                 return;
             }
+            WriteError("I did not understand what you wanted to do. Please try again");
+        }
+
+        private static void WriteError(string error)
+        {
             Console.ForegroundColor = ConsoleColor.Red;
-            Console.WriteLine("I did not understand what you wanted to do. Please try again");
+            Console.WriteLine(error);
+        }
+
+        private static void WriteAction(string action)
+        {
+            Console.ForegroundColor = ConsoleColor.White;
+            Console.WriteLine(action);
         }
 
         private static void AskForAction()
         {
-            Console.ForegroundColor = ConsoleColor.White;
-            Console.WriteLine("What do you want to do? Type 'Pass' for passing. Type 'Buy #' to buy the card number #");
+            WriteAction("What do you want to do? Type 'Pass' for passing. Type 'Buy #' to buy the card number #");
         }
 
         private static Game CreateGame()
@@ -81,20 +89,17 @@ namespace SanktPetersburg.ConsoleApplication
             Game game = null;
             while (game == null)
             {
-                Console.ForegroundColor = ConsoleColor.White;
-                Console.WriteLine("How many players will play?");
+               WriteAction("How many players will play?");
                 int numberOfPlayers;
                 if (!int.TryParse(Console.ReadLine(), out numberOfPlayers))
                 {
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    Console.WriteLine("This is not a number. Please try again");
+                    WriteError("This is not a number. Please try again");
                     continue;
                 }
                 game = gameFactory.CreateGame(numberOfPlayers);
                 if (game == null)
                 {
-                    Console.ForegroundColor = ConsoleColor.Red;
-                    Console.WriteLine("We cannot create a game for {0} players", numberOfPlayers);
+                    WriteError(string.Format("We cannot create a game for {0} players", numberOfPlayers));
                 }
             }
             return game;
@@ -102,13 +107,28 @@ namespace SanktPetersburg.ConsoleApplication
 
         private static void DisplayGame(Game game)
         {
-            Console.ForegroundColor = ConsoleColor.Magenta;
+            Console.ForegroundColor = GetPhaseColor(game.GetPhase());
             Console.WriteLine("We have {0} players", game.Players.Count);
             Console.WriteLine("We are in the {0} phase", game.GetPhase());
             Console.WriteLine("We have {0} cards to buy", game.CardsToBuy.Count);
             Console.WriteLine("CurrentPlayer is {0}", game.Players.ElementAt(game.CurrentPlayer));
             int cardId = 1;
             game.CardsToBuy.ForEach(card => DisplayCard(card, ref cardId));
+        }
+
+        private static ConsoleColor GetPhaseColor(string phase)
+        {
+            switch (phase)
+            {
+                case "Craftsmen":
+                    return ConsoleColor.DarkGreen;
+                case "Buildings":
+                    return ConsoleColor.DarkCyan;
+                case "Nobles":
+                    return ConsoleColor.DarkYellow;
+                default:
+                    return ConsoleColor.Gray;
+            }
         }
 
         private static void DisplayCard(Card card, ref int cardId)

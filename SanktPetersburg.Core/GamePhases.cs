@@ -2,7 +2,7 @@ namespace SanktPetersburg.Core
 {
     public enum GamePhases
     {
-        Craftmen,
+        Craftsmen,
         Buildings,
         Nobles
     }

@@ -90,9 +90,15 @@ namespace SanktPetersburg.UnitTests
         }
 
         [TestMethod]
-        public void Whan_a_player_begins_his_turn_he_has_not_passed_yet()
+        public void When_a_player_begins_his_turn_he_has_not_passed_yet()
         {
-            throw new NotImplementedException();
+            game.Players = fixture.CreateMany<Player>(3).ToList();
+            game.CurrentPlayer = 2;
+            game.Players.ElementAt(0).HasPassed = true;
+
+            game.CurrentPlayerPasses();
+
+            Check.That(game.Players.ElementAt(0).HasPassed).IsFalse();
         }
 
         [TestMethod]
@@ -127,27 +133,27 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void Craftmen_scoring_happens_at_the_end_of_the_craftsmen_phase()
         {
-            game.CurrentPhase = GamePhases.Craftmen;
+            game.CurrentPhase = GamePhases.Craftsmen;
 
             game.EndCurrentPhase();
 
-            A.CallTo(() => scoring.ProcessScoringPhase(A<Player>.Ignored, GamePhases.Craftmen)).MustHaveHappened();
+            A.CallTo(() => scoring.ProcessScoringPhase(A<Player>.Ignored, GamePhases.Craftsmen)).MustHaveHappened();
         }
 
         [TestMethod]
         public void Craftmen_scoring_happens_once_per_player_at_the_end_of_the_craftsmen_phase()
         {
-            game.CurrentPhase = GamePhases.Craftmen;
+            game.CurrentPhase = GamePhases.Craftsmen;
             game.Players = new List<Player> { new Player(), new Player(), new Player() };
             game.EndCurrentPhase();
 
-            A.CallTo(() => scoring.ProcessScoringPhase(A<Player>.Ignored, GamePhases.Craftmen)).MustHaveHappened(Repeated.Exactly.Times(3));
+            A.CallTo(() => scoring.ProcessScoringPhase(A<Player>.Ignored, GamePhases.Craftsmen)).MustHaveHappened(Repeated.Exactly.Times(3));
         }
 
         [TestMethod]
         public void Buildings_scoring_does_not_happen_at_the_end_of_the_craftsmen_phase()
         {
-            game.CurrentPhase = GamePhases.Craftmen;
+            game.CurrentPhase = GamePhases.Craftsmen;
 
             game.EndCurrentPhase();
 
@@ -157,7 +163,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void Nobles_scoring_does_not_happen_at_the_end_of_the_craftsmen_phase()
         {
-            game.CurrentPhase = GamePhases.Craftmen;
+            game.CurrentPhase = GamePhases.Craftsmen;
 
             game.EndCurrentPhase();
 
@@ -167,7 +173,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void After_the_craftmen_phase_we_have_the_buildings_phase()
         {
-            game.CurrentPhase = GamePhases.Craftmen;
+            game.CurrentPhase = GamePhases.Craftsmen;
 
             game.EndCurrentPhase();
 
@@ -177,7 +183,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void After_the_craftmen_phase_we_do_not_begin_a_new_turn()
         {
-            game.CurrentPhase = GamePhases.Craftmen;
+            game.CurrentPhase = GamePhases.Craftsmen;
             game.GameTurn = 3;
 
             game.EndCurrentPhase();
@@ -188,8 +194,8 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void We_draw_only_buildings_cards_to_get_back_to_8_cards_at_the_end_of_the_craftsmen_phase()
         {
-            game.CurrentPhase = GamePhases.Craftmen;
-            game.CardsToBuy = new List<Card> { };
+            game.CurrentPhase = GamePhases.Craftsmen;
+            game.CardsToBuy = new List<Card>();
 
             game.EndCurrentPhase();
 
@@ -202,7 +208,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void After_the_end_of_the_craftmen_phase_no_player_has_already_passed()
         {
-            game.CurrentPhase = GamePhases.Craftmen;
+            game.CurrentPhase = GamePhases.Craftsmen;
             game.Players.First().HasPassed = true;
 
             game.EndCurrentPhase();
@@ -216,7 +222,7 @@ namespace SanktPetersburg.UnitTests
             game.Players = fixture.CreateMany<Player>(3).ToList();
             game.Players.Take(2).ToList().ForEach(player => player.HasPassed = true);
             game.CurrentPlayer = 2;
-            game.CurrentPhase = GamePhases.Craftmen;
+            game.CurrentPhase = GamePhases.Craftsmen;
 
             game.CurrentPlayerPasses();
 
@@ -230,11 +236,11 @@ namespace SanktPetersburg.UnitTests
             game.Players.Take(2).ToList().ForEach(player => player.HasPassed = true);
             game.Players.ElementAt(2).HasPassed = false;
             game.CurrentPlayer = 3;
-            game.CurrentPhase = GamePhases.Craftmen;
+            game.CurrentPhase = GamePhases.Craftsmen;
 
             game.CurrentPlayerPasses();
 
-            Check.That(game.CurrentPhase).IsEqualTo(GamePhases.Craftmen);
+            Check.That(game.CurrentPhase).IsEqualTo(GamePhases.Craftsmen);
         }
 
         #endregion
@@ -268,7 +274,7 @@ namespace SanktPetersburg.UnitTests
 
             game.EndCurrentPhase();
 
-            A.CallTo(() => scoring.ProcessScoringPhase(A<Player>.Ignored, GamePhases.Craftmen)).MustNotHaveHappened();
+            A.CallTo(() => scoring.ProcessScoringPhase(A<Player>.Ignored, GamePhases.Craftsmen)).MustNotHaveHappened();
         }
 
         [TestMethod]
@@ -386,7 +392,7 @@ namespace SanktPetersburg.UnitTests
 
             game.EndCurrentPhase();
 
-            A.CallTo(() => scoring.ProcessScoringPhase(A<Player>.Ignored, GamePhases.Craftmen)).MustNotHaveHappened();
+            A.CallTo(() => scoring.ProcessScoringPhase(A<Player>.Ignored, GamePhases.Craftsmen)).MustNotHaveHappened();
         }
 
         [TestMethod]
@@ -406,7 +412,7 @@ namespace SanktPetersburg.UnitTests
 
             game.EndCurrentPhase();
 
-            Check.That(game.CurrentPhase).IsEqualTo(GamePhases.Craftmen);
+            Check.That(game.CurrentPhase).IsEqualTo(GamePhases.Craftsmen);
         }
 
         [TestMethod]
@@ -455,7 +461,7 @@ namespace SanktPetersburg.UnitTests
 
             game.CurrentPlayerPasses();
 
-            Check.That(game.CurrentPhase).IsEqualTo(GamePhases.Craftmen);
+            Check.That(game.CurrentPhase).IsEqualTo(GamePhases.Craftsmen);
         }
 
         [TestMethod]
@@ -493,7 +499,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void The_last_turn_happens_when_a_draw_pile_is_empty()
         {
-            game.CurrentPhase = GamePhases.Craftmen;
+            game.CurrentPhase = GamePhases.Craftsmen;
             game.LastTurn = false;
             game.CraftsmenDrawPile = new DrawPile();
 
