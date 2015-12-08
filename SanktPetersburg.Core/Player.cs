@@ -27,6 +27,10 @@ namespace SanktPetersburg.Core
         private int GetRealPrice(Card cardToBuy)
         {
             var discount = Cards.Count(card => card.Name.Equals(cardToBuy.Name));
+            if (cardToBuy.IsDiscounted)
+            {
+                discount++;
+            }
             if (discount >= cardToBuy.Price)
             {
                 return 1;

@@ -26,6 +26,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(lumberjack.Price).IsEqualTo(3);
             Check.That(lumberjack.Points).IsEqualTo(0);
             Check.That(lumberjack.Coins).IsEqualTo(3);
+            Check.That(lumberjack.IsDiscounted).IsFalse();
         }
 
         [TestMethod]
@@ -38,6 +39,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(goldMiner.Price).IsEqualTo(4);
             Check.That(goldMiner.Points).IsEqualTo(0);
             Check.That(goldMiner.Coins).IsEqualTo(3);
+            Check.That(goldMiner.IsDiscounted).IsFalse();
         }
 
         [TestMethod]
@@ -50,6 +52,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(shepherd.Price).IsEqualTo(5);
             Check.That(shepherd.Points).IsEqualTo(0);
             Check.That(shepherd.Coins).IsEqualTo(3);
+            Check.That(shepherd.IsDiscounted).IsFalse();
         }
 
         [TestMethod]
@@ -62,6 +65,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(furTrapper.Price).IsEqualTo(6);
             Check.That(furTrapper.Points).IsEqualTo(0);
             Check.That(furTrapper.Coins).IsEqualTo(3);
+            Check.That(furTrapper.IsDiscounted).IsFalse();
         }
 
         [TestMethod]
@@ -74,6 +78,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(shipBuilder.Price).IsEqualTo(7);
             Check.That(shipBuilder.Points).IsEqualTo(0);
             Check.That(shipBuilder.Coins).IsEqualTo(3);
+            Check.That(shipBuilder.IsDiscounted).IsFalse();
         }
 
         [TestMethod]
@@ -86,6 +91,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(newFarmer.Price).IsEqualTo(9);
             Check.That(newFarmer.Points).IsEqualTo(1);
             Check.That(newFarmer.Coins).IsEqualTo(3);
+            Check.That(newFarmer.IsDiscounted).IsFalse();
         }
 
         [TestMethod]
@@ -98,6 +104,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(tzar.Price).IsEqualTo(8);
             Check.That(tzar.Points).IsEqualTo(0);
             Check.That(tzar.Coins).IsEqualTo(3);
+            Check.That(tzar.IsDiscounted).IsFalse();
         }
 
         [TestMethod]
@@ -127,6 +134,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(market.Price).IsEqualTo(5);
             Check.That(market.Points).IsEqualTo(1);
             Check.That(market.Coins).IsEqualTo(0);
+            Check.That(market.IsDiscounted).IsFalse();
         }
 
         [TestMethod]
@@ -139,6 +147,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(customs.Price).IsEqualTo(8);
             Check.That(customs.Points).IsEqualTo(2);
             Check.That(customs.Coins).IsEqualTo(0);
+            Check.That(customs.IsDiscounted).IsFalse();
         }
 
         [TestMethod]
@@ -151,6 +160,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(firehouse.Price).IsEqualTo(11);
             Check.That(firehouse.Points).IsEqualTo(3);
             Check.That(firehouse.Coins).IsEqualTo(0);
+            Check.That(firehouse.IsDiscounted).IsFalse();
         }
 
         [TestMethod]
@@ -163,6 +173,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(hospital.Price).IsEqualTo(14);
             Check.That(hospital.Points).IsEqualTo(4);
             Check.That(hospital.Coins).IsEqualTo(0);
+            Check.That(hospital.IsDiscounted).IsFalse();
         }
 
         [TestMethod]
@@ -175,6 +186,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(library.Price).IsEqualTo(17);
             Check.That(library.Points).IsEqualTo(5);
             Check.That(library.Coins).IsEqualTo(0);
+            Check.That(library.IsDiscounted).IsFalse();
         }
 
         [TestMethod]
@@ -187,6 +199,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(theater.Price).IsEqualTo(20);
             Check.That(theater.Points).IsEqualTo(6);
             Check.That(theater.Coins).IsEqualTo(0);
+            Check.That(theater.IsDiscounted).IsFalse();
         }
 
         [TestMethod]
@@ -199,6 +212,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(academy.Price).IsEqualTo(23);
             Check.That(academy.Points).IsEqualTo(7);
             Check.That(academy.Coins).IsEqualTo(0);
+            Check.That(academy.IsDiscounted).IsFalse();
         }
 
         [TestMethod]
@@ -211,6 +225,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(potjemkinVillage.Price).IsEqualTo(2);
             Check.That(potjemkinVillage.Points).IsEqualTo(0);
             Check.That(potjemkinVillage.Coins).IsEqualTo(0);
+            Check.That(potjemkinVillage.IsDiscounted).IsFalse();
         }
 
         [TestMethod]
@@ -223,6 +238,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(warehouse.Price).IsEqualTo(1);
             Check.That(warehouse.Points).IsEqualTo(0);
             Check.That(warehouse.Coins).IsEqualTo(0);
+            Check.That(warehouse.IsDiscounted).IsFalse();
         }
 
         [TestMethod]
@@ -235,6 +251,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(inn.Price).IsEqualTo(2);
             Check.That(inn.Points).IsEqualTo(0);
             Check.That(inn.Coins).IsEqualTo(0);
+            Check.That(inn.IsDiscounted).IsFalse();
         }
 
         [TestMethod]
@@ -247,6 +264,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(observatory.Price).IsEqualTo(6);
             Check.That(observatory.Points).IsEqualTo(1);
             Check.That(observatory.Coins).IsEqualTo(0);
+            Check.That(observatory.IsDiscounted).IsFalse();
         }
 
         [TestMethod]
@@ -281,6 +299,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(writer.Price).IsEqualTo(4);
             Check.That(writer.Points).IsEqualTo(0);
             Check.That(writer.Coins).IsEqualTo(1);
+            Check.That(writer.IsDiscounted).IsFalse();
         }
 
         [TestMethod]
@@ -293,6 +312,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(administrator.Price).IsEqualTo(7);
             Check.That(administrator.Points).IsEqualTo(0);
             Check.That(administrator.Coins).IsEqualTo(2);
+            Check.That(administrator.IsDiscounted).IsFalse();
         }
 
         [TestMethod]
@@ -305,6 +325,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(warehouseManager.Price).IsEqualTo(10);
             Check.That(warehouseManager.Points).IsEqualTo(0);
             Check.That(warehouseManager.Coins).IsEqualTo(3);
+            Check.That(warehouseManager.IsDiscounted).IsFalse();
         }
 
         [TestMethod]
@@ -317,6 +338,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(secretary.Price).IsEqualTo(12);
             Check.That(secretary.Points).IsEqualTo(0);
             Check.That(secretary.Coins).IsEqualTo(4);
+            Check.That(secretary.IsDiscounted).IsFalse();
         }
 
         [TestMethod]
@@ -329,6 +351,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(controler.Price).IsEqualTo(14);
             Check.That(controler.Points).IsEqualTo(1);
             Check.That(controler.Coins).IsEqualTo(4);
+            Check.That(controler.IsDiscounted).IsFalse();
         }
 
         [TestMethod]
@@ -341,6 +364,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(judge.Price).IsEqualTo(16);
             Check.That(judge.Points).IsEqualTo(2);
             Check.That(judge.Coins).IsEqualTo(5);
+            Check.That(judge.IsDiscounted).IsFalse();
         }
 
         [TestMethod]
@@ -353,6 +377,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(mistressOfCeremonies.Price).IsEqualTo(18);
             Check.That(mistressOfCeremonies.Points).IsEqualTo(3);
             Check.That(mistressOfCeremonies.Coins).IsEqualTo(6);
+            Check.That(mistressOfCeremonies.IsDiscounted).IsFalse();
         }
 
         [TestMethod]

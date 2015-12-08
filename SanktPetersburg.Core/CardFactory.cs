@@ -85,11 +85,26 @@ namespace SanktPetersburg.Core
         public DrawPile CreateCraftsmenDrawPile()
         {
             var drawPile = new DrawPile();
-            drawPile.AddCards(CreateLumberjack(), 6);
-            drawPile.AddCards(CreateGoldMiner(), 6);
-            drawPile.AddCards(CreateShepherd(), 6);
-            drawPile.AddCards(CreateFurTrapper(), 6);
-            drawPile.AddCards(CreateShipBuilder(), 6);
+            for (var i = 0; i < 6; i++)
+            {
+                drawPile.AddCard(CreateLumberjack());
+            }
+            for (var i = 0; i < 6; i++)
+            {
+                drawPile.AddCard(CreateGoldMiner());
+            }
+            for (var i = 0; i < 6; i++)
+            {
+                drawPile.AddCard(CreateShepherd());
+            }
+            for (var i = 0; i < 6; i++)
+            {
+                drawPile.AddCard(CreateFurTrapper());
+            }
+            for (var i = 0; i < 6; i++)
+            {
+                drawPile.AddCard(CreateShipBuilder());
+            }
             drawPile.AddCard(CreateTzar());
             return drawPile;
         }
@@ -220,17 +235,41 @@ namespace SanktPetersburg.Core
         public DrawPile CreateBuildingsDrawPile()
         {
             var drawPile = new DrawPile();
-            drawPile.AddCards(CreateMarket(), 5);
-            drawPile.AddCards(CreateCustoms(), 5);
-            drawPile.AddCards(CreateFirehouse(), 3);
-            drawPile.AddCards(CreateHospital(), 3);
-            drawPile.AddCards(CreateLibrary(), 3);
-            drawPile.AddCards(CreateTheater(), 2);
+            for (var i = 0; i < 5; i++)
+            {
+                drawPile.AddCard(CreateMarket());
+            }
+            for (var i = 0; i < 5; i++)
+            {
+                drawPile.AddCard(CreateCustoms());
+            }
+            for (var i = 0; i < 3; i++)
+            {
+                drawPile.AddCard(CreateFirehouse());
+            }
+            for (var i = 0; i < 3; i++)
+            {
+                drawPile.AddCard(CreateHospital());
+            }
+            for (var i = 0; i < 3; i++)
+            {
+                drawPile.AddCard(CreateLibrary());
+            }
+            for (var i = 0; i < 2; i++)
+            {
+                drawPile.AddCard(CreateTheater());
+            }
             drawPile.AddCard(CreateAcademy());
             drawPile.AddCard(CreatePotjemkinVillage());
-            drawPile.AddCards(CreateWarehouse(), 2);
+            for (var i = 0; i < 2; i++)
+            {
+                drawPile.AddCard(CreateWarehouse());
+            }
             drawPile.AddCard(CreateInn());
-            drawPile.AddCards(CreateObservatory(), 2);
+            for (var i = 0; i < 2; i++)
+            {
+                drawPile.AddCard(CreateObservatory());
+            }
             return drawPile;
         }
         #endregion
@@ -316,13 +355,34 @@ namespace SanktPetersburg.Core
         public DrawPile CreateNoblesDrawPile()
         {
             var drawPile = new DrawPile();
-            drawPile.AddCards(CreateWriter(), 6);
-            drawPile.AddCards(CreateAdministrator(), 5);
-            drawPile.AddCards(CreateWarehouseManager(), 5);
-            drawPile.AddCards(CreateSecretary(), 4);
-            drawPile.AddCards(CreateControler(), 3);
-            drawPile.AddCards(CreateJudge(), 2);
-            drawPile.AddCards(CreateMistressOfCeremonies(), 2);
+            for (var i = 0; i < 6; i++)
+            {
+                drawPile.AddCard(CreateWriter());
+            }
+            for (var i = 0; i < 5; i++)
+            {
+                drawPile.AddCard(CreateAdministrator());
+            }
+            for (var i = 0; i < 5; i++)
+            {
+                drawPile.AddCard(CreateWarehouseManager());
+            }
+            for (var i = 0; i < 4; i++)
+            {
+                drawPile.AddCard(CreateSecretary());
+            }
+            for (var i = 0; i < 3; i++)
+            {
+                drawPile.AddCard(CreateControler());
+            }
+            for (var i = 0; i < 2; i++)
+            {
+                drawPile.AddCard(CreateJudge());
+            }
+            for (var i = 0; i < 2; i++)
+            {
+                drawPile.AddCard(CreateMistressOfCeremonies());
+            }
             return drawPile;
         }
         #endregion

@@ -40,7 +40,6 @@ namespace SanktPetersburg.UnitTests
             Check.That(game.CurrentPhase).IsEqualTo(GamePhases.Craftsmen);
             Check.That(game.scoring).IsInstanceOf<Scoring>();
             Check.That(game.LastTurn).IsFalse();
-            Check.That(game.DiscountedCardsToBuy).HasSize(0);
         }
 
         [TestMethod]

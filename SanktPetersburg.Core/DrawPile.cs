@@ -19,14 +19,6 @@ namespace SanktPetersburg.Core
         {
             Cards.Add(card);
         }
-
-        public void AddCards(Card card, int numberOfCards)
-        {
-            for (var i = 0; i < numberOfCards; i++)
-            {
-                AddCard(card);   
-            }
-        }
         
         public int Count
         {

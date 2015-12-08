@@ -23,16 +23,16 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void Player_can_buy_a_card()
         {
-            var card = cardFactory.CreateTzar();
-            var playerMoney = player.Coins;
-            var playerPoints = player.VictoryPoints;
-            var playerNumberOfCards = player.Cards.Count;
+            var card = cardFactory.CreateLumberjack();
+            player.Coins = 50;
+            player.VictoryPoints = 10;
+            player.Cards = new List<Card>();
 
             player.BuyCard(card);
 
-            Check.That(player.VictoryPoints).IsEqualTo(playerPoints);
-            Check.That(player.Coins).IsEqualTo(playerMoney - card.Price);
-            Check.That(player.Cards).HasSize(playerNumberOfCards + 1);
+            Check.That(player.VictoryPoints).IsEqualTo(10);
+            Check.That(player.Coins).IsEqualTo(47);
+            Check.That(player.Cards).HasSize(1);
             Check.That(player.Cards).Contains(card);
         }
 
@@ -109,6 +109,38 @@ namespace SanktPetersburg.UnitTests
             player.BuyCard(card);
 
             Check.That(player.Coins).IsEqualTo(7);
+        }
+
+        [TestMethod]
+        public void Player_cannot_buy_a_discounted_card_at_a_cheaper_price_than_1()
+        {
+            var card = cardFactory.CreateLumberjack();
+            card.IsDiscounted = true;
+            player.Coins = 8;
+            player.Cards = new List<Card> 
+            { 
+                cardFactory.CreateLumberjack(),
+                cardFactory.CreateLumberjack(),
+                cardFactory.CreateLumberjack(),
+                cardFactory.CreateLumberjack() 
+            };
+
+            player.BuyCard(card);
+
+            Check.That(player.Coins).IsEqualTo(7);
+        }
+
+        [TestMethod]
+        public void Player_pays_less_to_buy_a_discounted_card()
+        {
+            var card = cardFactory.CreateLumberjack();
+            card.IsDiscounted = true;
+            player.Coins = 8;
+            player.Cards = new List<Card> ();
+
+            player.BuyCard(card);
+
+            Check.That(player.Coins).IsEqualTo(6);
         }
 
         [TestMethod]

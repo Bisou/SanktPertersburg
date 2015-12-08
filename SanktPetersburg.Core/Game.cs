@@ -11,7 +11,6 @@ namespace SanktPetersburg.Core
         public IDrawPile BuildingsDrawPile;
         public IDrawPile NoblesDrawPile;
         public List<Card> CardsToBuy;
-        public List<Card> DiscountedCardsToBuy;
         internal GamePhases CurrentPhase;
         internal int GameTurn;
         internal IScoring scoring;
@@ -117,8 +116,15 @@ namespace SanktPetersburg.Core
                 CalculateFinalScoring();
                 return;
             }
-            GameTurn++;
+            StartNewTurn();
             CurrentPhase = GamePhases.Craftsmen;
+        }
+
+        private void StartNewTurn()
+        {
+            GameTurn++;
+            CardsToBuy.RemoveAll(card => card.IsDiscounted);
+            CardsToBuy.ForEach(card => card.IsDiscounted = true);
         }
 
         private void CalculateFinalScoring()
@@ -165,17 +171,12 @@ namespace SanktPetersburg.Core
         {
             return new List<string>
             {
-                "Does not contain the discounted cards line yet",
+                "Does not contain the tokens for starting players yet",
                 "Does not contain the upgrade cards yet",
                 "Does not allow to take cards in hand yet",
                 "Special buildings are not special yet (observatory...)",
                 "Contains only the base game (no extension yet)"
             };
-        }
-
-        public void CurrentPlayerBuysDiscountedCard(int i)
-        {
-            throw new System.NotImplementedException();
         }
     }
 }
