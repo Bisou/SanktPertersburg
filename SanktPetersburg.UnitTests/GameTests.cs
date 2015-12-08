@@ -17,6 +17,7 @@ namespace SanktPetersburg.UnitTests
         private readonly IDrawPile craftmenDrawPile;
         private readonly IDrawPile buildingsDrawPile;
         private readonly IDrawPile noblesDrawPile;
+        private readonly CardFactory cardFactory;
 
         public GameTests()
         {
@@ -26,6 +27,7 @@ namespace SanktPetersburg.UnitTests
             craftmenDrawPile = A.Fake<IDrawPile>();
             buildingsDrawPile = A.Fake<IDrawPile>();
             noblesDrawPile = A.Fake<IDrawPile>();
+            cardFactory = new CardFactory();
             game = new Game
             {
                 scoring = scoring,
@@ -33,6 +35,7 @@ namespace SanktPetersburg.UnitTests
                 BuildingsDrawPile = buildingsDrawPile,
                 NoblesDrawPile = noblesDrawPile,
                 CardsToBuy = new List<Card>(),
+                DiscountedCardsToBuy = new List<Card>(),
                 Players = new List<Player> { new Player { Cards = new List<Card>() } },
                 CurrentPlayer = 0
             };
@@ -61,6 +64,22 @@ namespace SanktPetersburg.UnitTests
             Check.That(game.Players.First().Cards).HasSize(1);
             Check.That(game.Players.First().Cards.First().Name).IsEqualTo(CardNames.Academy);
         }
+        
+        [TestMethod]
+        public void Player_can_buy_a_discounted_card()
+        {
+            var cardFactory = new CardFactory();
+            game.DiscountedCardsToBuy.Add(cardFactory.CreateMarket());
+            game.DiscountedCardsToBuy.Add(cardFactory.CreateWarehouse());
+            game.DiscountedCardsToBuy.Add(cardFactory.CreateAcademy());
+
+            game.CurrentPlayerBuysDiscountedCard(2);
+
+            Check.That(game.DiscountedCardsToBuy).HasSize(2);
+            Check.That(game.DiscountedCardsToBuy.Any(card => card.Name.Equals(CardNames.Academy))).IsFalse();
+            Check.That(game.Players.First().Cards).HasSize(1);
+            Check.That(game.Players.First().Cards.First().Name).IsEqualTo(CardNames.Academy);
+        }
 
         [TestMethod]
         public void Player_cannot_buy_a_card_that_does_not_exist()
@@ -74,6 +93,21 @@ namespace SanktPetersburg.UnitTests
 
             Check.That(game.CardsToBuy).HasSize(3);
             Check.That(game.CardsToBuy.Any(card => card.Name.Equals(CardNames.Academy))).IsTrue();
+            Check.That(game.Players.First().Cards).HasSize(0);
+        }
+
+        [TestMethod]
+        public void Player_cannot_buy_a_discounted_card_that_does_not_exist()
+        {
+            var cardFactory = new CardFactory();
+            game.DiscountedCardsToBuy.Add(cardFactory.CreateMarket());
+            game.DiscountedCardsToBuy.Add(cardFactory.CreateWarehouse());
+            game.DiscountedCardsToBuy.Add(cardFactory.CreateAcademy());
+
+            Check.ThatCode(() => game.CurrentPlayerBuysDiscountedCard(5)).Throws<ArgumentOutOfRangeException>();
+
+            Check.That(game.DiscountedCardsToBuy).HasSize(3);
+            Check.That(game.DiscountedCardsToBuy.Any(card => card.Name.Equals(CardNames.Academy))).IsTrue();
             Check.That(game.Players.First().Cards).HasSize(0);
         }
 
@@ -196,11 +230,12 @@ namespace SanktPetersburg.UnitTests
         {
             game.CurrentPhase = GamePhases.Craftsmen;
             game.CardsToBuy = new List<Card>();
+            game.DiscountedCardsToBuy = fixture.CreateMany<Card>(2).ToList() ;
 
             game.EndCurrentPhase();
 
             A.CallTo(() => craftmenDrawPile.DrawCard()).MustNotHaveHappened();
-            A.CallTo(() => buildingsDrawPile.DrawCard()).MustHaveHappened(Repeated.Exactly.Times(8));
+            A.CallTo(() => buildingsDrawPile.DrawCard()).MustHaveHappened(Repeated.Exactly.Times(6));
             A.CallTo(() => noblesDrawPile.DrawCard()).MustNotHaveHappened();
             Check.That(game.CardsToBuy).HasSize(8);
         }
@@ -314,12 +349,13 @@ namespace SanktPetersburg.UnitTests
         {
             game.CurrentPhase = GamePhases.Buildings;
             game.CardsToBuy = fixture.CreateMany<Card>(5).ToList();
+            game.DiscountedCardsToBuy = fixture.CreateMany<Card>(1).ToList();
 
             game.EndCurrentPhase();
 
             A.CallTo(() => craftmenDrawPile.DrawCard()).MustNotHaveHappened();
             A.CallTo(() => buildingsDrawPile.DrawCard()).MustNotHaveHappened();
-            A.CallTo(() => noblesDrawPile.DrawCard()).MustHaveHappened(Repeated.Exactly.Times(3));
+            A.CallTo(() => noblesDrawPile.DrawCard()).MustHaveHappened(Repeated.Exactly.Times(2));
             Check.That(game.CardsToBuy).HasSize(8);
         }
 
@@ -427,7 +463,7 @@ namespace SanktPetersburg.UnitTests
         }
 
         [TestMethod]
-        public void We_draw_only_craftmen_cards_to_get_back_to_8_cards__at_the_end_of_the_nobles_phase()
+        public void We_draw_only_craftmen_cards_to_get_back_to_8_cards_at_the_end_of_the_nobles_phase()
         {
             game.CurrentPhase = GamePhases.Nobles;
             game.CardsToBuy = fixture.CreateMany<Card>(2).ToList();
@@ -438,6 +474,50 @@ namespace SanktPetersburg.UnitTests
             A.CallTo(() => buildingsDrawPile.DrawCard()).MustNotHaveHappened();
             A.CallTo(() => noblesDrawPile.DrawCard()).MustNotHaveHappened();
             Check.That(game.CardsToBuy).HasSize(8);
+        }
+
+        [TestMethod]
+        public void All_cards_to_buy_become_discounted_at_the_end_of_the_turn()
+        {
+            game.CurrentPhase = GamePhases.Nobles;
+            game.CardsToBuy = new List<Card>{ cardFactory.CreateLumberjack(), cardFactory.CreateHospital(), cardFactory.CreateAdministrator() };
+            game.DiscountedCardsToBuy = new List<Card>();
+
+            game.EndCurrentPhase();
+
+            Check.That(game.CardsToBuy).HasSize(5);
+            Check.That(game.DiscountedCardsToBuy).HasSize(3);
+            Check.That(game.DiscountedCardsToBuy.Single(card => card.Name.Equals(CardNames.Lumberjack)).Price).IsEqualTo(2);
+            Check.That(game.DiscountedCardsToBuy.Single(card => card.Name.Equals(CardNames.Hospital)).Price).IsEqualTo(13);
+            Check.That(game.DiscountedCardsToBuy.Single(card => card.Name.Equals(CardNames.Administrator)).Price).IsEqualTo(6);
+        }
+
+        [TestMethod]
+        public void All_discounted_cards_to_buy_are_discarded_at_the_end_of_the_turn()
+        {
+            game.CurrentPhase = GamePhases.Nobles;
+            game.CardsToBuy = new List<Card>();
+            game.DiscountedCardsToBuy = fixture.CreateMany<Card>(5).ToList(); ;
+
+            game.EndCurrentPhase();
+
+            Check.That(game.DiscountedCardsToBuy).HasSize(0);
+            Check.That(game.CardsToBuy).HasSize(8);
+        }
+
+        [TestMethod]
+        public void A_discounted_card_cannot_be_cheaper_than_1_coin()
+        {
+            game.CurrentPhase = GamePhases.Nobles;
+            game.CardsToBuy = new List<Card> { cardFactory.CreateWarehouse() };
+            game.DiscountedCardsToBuy = new List<Card>();
+            Check.That(game.CardsToBuy.Single().Price).IsEqualTo(1);
+
+            game.EndCurrentPhase();
+            
+            Check.That(game.CardsToBuy).HasSize(7);
+            Check.That(game.DiscountedCardsToBuy).HasSize(1);
+            Check.That(game.DiscountedCardsToBuy.Single().Price).IsEqualTo(1);
         }
 
         [TestMethod]

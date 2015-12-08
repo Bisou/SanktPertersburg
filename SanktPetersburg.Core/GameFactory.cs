@@ -16,6 +16,7 @@ namespace SanktPetersburg.Core
             {
                 Players = new List<Player>(),
                 CardsToBuy = new List<Card>(),
+                DiscountedCardsToBuy = new List<Card>(),
                 CurrentPhase = GamePhases.Craftsmen,
                 scoring = new Scoring(),
                 LastTurn = false

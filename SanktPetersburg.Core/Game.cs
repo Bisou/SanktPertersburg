@@ -11,6 +11,7 @@ namespace SanktPetersburg.Core
         public IDrawPile BuildingsDrawPile;
         public IDrawPile NoblesDrawPile;
         public List<Card> CardsToBuy;
+        public List<Card> DiscountedCardsToBuy;
         internal GamePhases CurrentPhase;
         internal int GameTurn;
         internal IScoring scoring;
@@ -171,6 +172,10 @@ namespace SanktPetersburg.Core
                 "Contains only the base game (no extension yet)"
             };
         }
-        
+
+        public void CurrentPlayerBuysDiscountedCard(int i)
+        {
+            throw new System.NotImplementedException();
+        }
     }
 }
