@@ -41,13 +41,6 @@ namespace SanktPetersburg.UnitTests
         }
 
 
-        //needed?
-        [TestMethod, Ignore]
-        public void After_the_end_of_a_phase_we_must_have_8_cards_to_buy()
-        {
-            throw new NotImplementedException();
-        }
-
         [TestMethod]
         public void Player_can_buy_a_card()
         {
@@ -64,6 +57,25 @@ namespace SanktPetersburg.UnitTests
             Check.That(game.Players.First().Cards).HasSize(1);
             Check.That(game.Players.First().Cards.First().Name).IsEqualTo(CardNames.Academy);
             Check.That(game.Players.ElementAt(currentPlayer).Coins).Equals(7);
+        }
+        
+        [TestMethod]
+        public void Player_can_take_a_card_in_hand()
+        {
+            game.CardsToBuy.Add(cardFactory.CreateMarket());
+            game.CardsToBuy.Add(cardFactory.CreateWarehouse());
+            game.CardsToBuy.Add(cardFactory.CreateAcademy());
+            var currentPlayer = game.CurrentPlayer;
+            game.Players.ElementAt(currentPlayer).Coins = 30;
+
+            game.CurrentPlayerTakesCardInHand(2);
+
+            Check.That(game.CardsToBuy).HasSize(2);
+            Check.That(game.CardsToBuy.Any(card => card.Name.Equals(CardNames.Academy))).IsFalse();
+            Check.That(game.Players.First().Cards).HasSize(0);
+            Check.That(game.Players.First().CardsInHand).HasSize(1);
+            Check.That(game.Players.First().CardsInHand.First().Name).IsEqualTo(CardNames.Academy);
+            Check.That(game.Players.ElementAt(currentPlayer).Coins).Equals(30);
         }
         
         [TestMethod]
@@ -453,8 +465,8 @@ namespace SanktPetersburg.UnitTests
         public void We_draw_only_craftmen_cards_to_get_back_to_8_cards_at_the_end_of_the_nobles_phase()
         {
             game.CurrentPhase = GamePhases.Nobles;
-            game.CardsToBuy = fixture.CreateMany<Card>(2).ToList();
-
+            game.CardsToBuy = fixture.Build<Card>().With(card => card.IsDiscounted, false).CreateMany(2).ToList();
+            
             game.EndCurrentPhase();
 
             A.CallTo(() => craftmenDrawPile.DrawCard()).MustHaveHappened(Repeated.Exactly.Times(6));

@@ -51,6 +51,10 @@ namespace SanktPetersburg.ConsoleApplication
                         WriteAction(string.Format("You bought a {0}", cardName));
 
                     }
+                    catch (ApplicationException exception)
+                    {
+                        WriteError(string.Format("{0}. Please try something else", exception.Message));
+                    }
                     catch (Exception)
                     {
                         WriteError("I did not understand which card you wanted to buy. Please try again");
@@ -60,6 +64,35 @@ namespace SanktPetersburg.ConsoleApplication
                 else
                 {
                     WriteError("I did not understand which card you wanted to buy. Please try again");
+                }
+                return;
+            }
+            if (action.StartsWith("Take"))
+            {
+                var cardIdText = action.Substring(4);
+                int cardId;
+                if (int.TryParse(cardIdText, out cardId))
+                {
+                    try
+                    {
+                        var cardName = game.CardsToBuy.ElementAt(cardId - 1).Name;
+                        game.CurrentPlayerTakesCardInHand(cardId - 1);
+                        WriteAction(string.Format("You took a {0} in hand", cardName));
+
+                    }
+                    catch (ApplicationException exception)
+                    {
+                        WriteError(string.Format("{0}. Please try something else", exception.Message));
+                    }
+                    catch (Exception)
+                    {
+                        WriteError("I did not understand which card you wanted to take. Please try again");
+                    }
+
+                }
+                else
+                {
+                    WriteError("I did not understand which card you wanted to take. Please try again");
                 }
                 return;
             }
@@ -80,7 +113,7 @@ namespace SanktPetersburg.ConsoleApplication
 
         private static void AskForAction()
         {
-            WriteAction("What do you want to do? Type 'Pass' for passing. Type 'Buy #' to buy the card number #");
+            WriteAction("What do you want to do? Type 'Pass' for passing. Type 'Buy #' to buy the card number #. Type 'Take #' to take the card number # in hand");
         }
 
         private static Game CreateGame()

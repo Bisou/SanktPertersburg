@@ -173,10 +173,18 @@ namespace SanktPetersburg.Core
             {
                 "Does not contain the tokens for starting players yet",
                 "Does not contain the upgrade cards yet",
-                "Does not allow to take cards in hand yet",
+                "You can take cards in hand, but cannot play them yet",
                 "Special buildings are not special yet (observatory...)",
                 "Contains only the base game (no extension yet)"
             };
+        }
+
+        public void CurrentPlayerTakesCardInHand(int cardPosition)
+        {
+            var boughtCard = CardsToBuy.ElementAt(cardPosition);
+            CardsToBuy.RemoveAt(cardPosition);
+            Players.ElementAt(CurrentPlayer).TakeCardInHand(boughtCard);
+            ChangePlayer();
         }
     }
 }

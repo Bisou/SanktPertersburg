@@ -53,5 +53,15 @@ namespace SanktPetersburg.Core
                 VictoryPoints, Cards.Count, cardList);
             return description;
         }
+
+        public void TakeCardInHand(Card takenCard)
+        {
+            if (CardsInHand.Count >= 3)
+            {
+                throw new ApplicationException("You cannot have more than three cards in hand");
+            }
+            takenCard.IsDiscounted = false;
+            CardsInHand.Add(takenCard);
+        }
     }
 }

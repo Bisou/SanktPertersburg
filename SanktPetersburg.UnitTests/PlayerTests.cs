@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using NFluent;
 using Ploeh.AutoFixture;
@@ -152,18 +153,49 @@ namespace SanktPetersburg.UnitTests
             Check.ThatCode(() => player.BuyCard(card)).Throws<ApplicationException>();
         }
 
-        [TestMethod, Ignore]
+        [TestMethod]
         public void Player_can_take_a_card_in_hand()
         {
-            throw new NotImplementedException();
+            var card = cardFactory.CreateLumberjack();
+            player.Coins = 50;
+            player.VictoryPoints = 10;
+            player.CardsInHand = new List<Card>();
+            player.Cards = new List<Card>();
+
+            player.TakeCardInHand(card);
+
+            Check.That(player.VictoryPoints).IsEqualTo(10);
+            Check.That(player.Coins).IsEqualTo(50);
+            Check.That(player.Cards).HasSize(0);
+            Check.That(player.CardsInHand).HasSize(1);
+            Check.That(player.CardsInHand).Contains(card);
         }
 
-        [TestMethod, Ignore]
+        [TestMethod]
         public void Player_cannot_take_a_card_in_hand_when_he_already_has_3()
         {
-            throw new NotImplementedException();
+            var card = cardFactory.CreateLumberjack();
+            card.IsDiscounted = true;
+            player.CardsInHand = fixture.CreateMany<Card>(3).ToList();
+
+            Check.ThatCode(() => player.TakeCardInHand(card)).Throws<ApplicationException>();
+
+            Check.That(player.CardsInHand).HasSize(3);
         }
 
+        [TestMethod]
+        public void A_discounted_card_taken_in_hand_is_not_discounted_any_more()
+        {
+            var card = cardFactory.CreateLumberjack();
+            card.IsDiscounted = true;
+            player.CardsInHand = new List<Card>();
+
+            player.TakeCardInHand(card);
+
+            Check.That(player.CardsInHand.Single().IsDiscounted).IsFalse();
+        }
+
+        
         [TestMethod, Ignore]
         public void Player_can_play_a_card_from_his_hand()
         {
