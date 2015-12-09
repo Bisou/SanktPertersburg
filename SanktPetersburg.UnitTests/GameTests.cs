@@ -79,6 +79,25 @@ namespace SanktPetersburg.UnitTests
         }
         
         [TestMethod]
+        public void Player_can_play_a_card_from_his_hand()
+        {
+            var currentPlayer = game.CurrentPlayer;
+            game.Players.ElementAt(currentPlayer).Coins = 30;
+            game.Players.ElementAt(currentPlayer).CardsInHand = new List<Card> { cardFactory.CreateMarket(), cardFactory.CreateWriter(), cardFactory.CreateLumberjack() }; 
+
+            game.CurrentPlayerPlaysCardFromHand(1);
+
+            var cardsStillInHand = game.Players.ElementAt(currentPlayer).CardsInHand;
+            var cardsPlayed = game.Players.ElementAt(currentPlayer).Cards;
+            Check.That(cardsStillInHand).HasSize(2);
+            Check.That(cardsStillInHand.Any(card => card.Name.Equals(CardNames.Writer))).IsFalse();
+            Check.That(cardsPlayed).HasSize(1);
+            Check.That(cardsStillInHand).HasSize(2);
+            Check.That(cardsPlayed.First().Name).IsEqualTo(CardNames.Writer);
+            Check.That(game.Players.ElementAt(currentPlayer).Coins).Equals(25);
+        }
+        
+        [TestMethod]
         public void Player_can_buy_a_discounted_card()
         {
             game.CardsToBuy.Add(cardFactory.CreateMarket());

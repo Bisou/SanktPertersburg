@@ -96,6 +96,34 @@ namespace SanktPetersburg.ConsoleApplication
                 }
                 return;
             }
+            if (action.StartsWith("Play"))
+            {
+                var cardIdText = action.Substring(4);
+                int cardId;
+                if (int.TryParse(cardIdText, out cardId))
+                {
+                    try
+                    {
+                        var cardName = game.Players.ElementAt(game.CurrentPlayer).CardsInHand.ElementAt(cardId - 1).Name;
+                        game.CurrentPlayerPlaysCardFromHand(cardId - 1);
+                        WriteAction(string.Format("You played a {0} from your hand", cardName));
+                    }
+                    catch (ApplicationException exception)
+                    {
+                        WriteError(string.Format("{0}. Please try something else", exception.Message));
+                    }
+                    catch (Exception)
+                    {
+                        WriteError("I did not understand which card you wanted to play. Please try again");
+                    }
+
+                }
+                else
+                {
+                    WriteError("I did not understand which card you wanted to play. Please try again");
+                }
+                return;
+            }
             WriteError("I did not understand what you wanted to do. Please try again");
         }
 
@@ -113,7 +141,7 @@ namespace SanktPetersburg.ConsoleApplication
 
         private static void AskForAction()
         {
-            WriteAction("What do you want to do? Type 'Pass' for passing. Type 'Buy #' to buy the card number #. Type 'Take #' to take the card number # in hand");
+            WriteAction("What do you want to do? Type 'Pass' for passing. Type 'Buy #' to buy the card number #. Type 'Take #' to take the card number # in hand. Type 'Play #' to play the card number # from your hand.");
         }
 
         private static Game CreateGame()
@@ -169,5 +197,8 @@ namespace SanktPetersburg.ConsoleApplication
             Console.WriteLine("({0}) - {1}", cardId, card.NiceToString());
             cardId++;
         }
+
+        //TODO: display cards in hand
+        //TODO: play card from hand
     }
 }

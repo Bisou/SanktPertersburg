@@ -6,7 +6,8 @@ namespace SanktPetersburg.Core
 {
     public class Player
     {
-        internal List<Card> CardsInHand; 
+        //Public????
+        public List<Card> CardsInHand; 
         internal List<Card> Cards;
         public int VictoryPoints;
         public int Coins;
@@ -49,8 +50,17 @@ namespace SanktPetersburg.Core
             {
                 cardList = cardList.Substring(0, cardList.Length - 2);
             }
-            var description = string.Format("Player {0} ({1} coins, {2} points) has {3} cards:{4}", Name, Coins,
-                VictoryPoints, Cards.Count, cardList);
+            var cardInHandList = CardsInHand
+                .GroupBy(card => card.Name)
+                .OrderBy(group => group.First().GetType().ToString())
+                .ThenBy(group => group.First().Name)
+                .Aggregate("", (accu, group) => accu + string.Format("{0} {1}, ", group.Count().ToString(), group.Key));
+            if (CardsInHand.Count > 0)
+            {
+                cardInHandList = cardInHandList.Substring(0, cardInHandList.Length - 2);
+            } 
+            var description = string.Format("Player {0} ({1} coins, {2} points) has {3} cards: {4} and {5} cards in hand: {6}", Name, Coins,
+                VictoryPoints, Cards.Count, cardList, CardsInHand.Count, cardInHandList);
             return description;
         }
 
@@ -62,6 +72,22 @@ namespace SanktPetersburg.Core
             }
             takenCard.IsDiscounted = false;
             CardsInHand.Add(takenCard);
+        }
+
+        public void PlayCardFromHand(Card card)
+        {
+            if (!CardsInHand.Contains(card))
+            {
+                throw new ApplicationException("You do not have this card in your hand");
+            }
+            var price = GetRealPrice(card);
+            if (Coins < price)
+            {
+                throw new ApplicationException("You do not have enough money to play this card");
+            }
+            Coins -= price;
+            Cards.Add(card);
+            CardsInHand.Remove(card);
         }
     }
 }
