@@ -142,7 +142,7 @@ namespace SanktPetersburg.UnitTests
 
             Check.That(game.Players.ElementAt(playerId).HasPassed).IsTrue();
         }
-
+        
         [TestMethod]
         public void When_a_player_begins_his_turn_he_has_not_passed_yet()
         {
@@ -478,6 +478,12 @@ namespace SanktPetersburg.UnitTests
             game.EndCurrentPhase();
 
             Check.That(game.GameTurn).IsEqualTo(4);
+        }
+
+        [TestMethod]
+        public void A_used_observatory_is_unused_at_the_beginning_of_the_next_turn()
+        {
+            throw new NotImplementedException();
         }
 
         [TestMethod]

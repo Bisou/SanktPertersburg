@@ -190,6 +190,33 @@ namespace SanktPetersburg.UnitTests
         }
 
         [TestMethod]
+        public void Player_with_an_inn_can_take_4_cards_in_hand()
+        {
+            var card = cardFactory.CreateLumberjack();
+            card.IsDiscounted = true;
+            player.CardsInHand = fixture.CreateMany<Card>(3).ToList();
+            player.Cards = new List<Card> { cardFactory.CreateInn() };
+
+            Check.ThatCode(() => player.TakeCardInHand(card)).DoesNotThrow();
+
+            Check.That(player.CardsInHand).HasSize(4);
+        }
+
+        [TestMethod]
+        public void Player_with_an_inn_cannot_take_a_card_in_hand_when_he_already_has_4()
+        {
+            var card = cardFactory.CreateLumberjack();
+            card.IsDiscounted = true;
+            player.CardsInHand = fixture.CreateMany<Card>(4).ToList();
+            player.Cards = new List<Card> { cardFactory.CreateInn() };
+
+            Check.ThatCode(() => player.TakeCardInHand(card)).Throws<ApplicationException>();
+
+            Check.That(player.CardsInHand).HasSize(3);
+        }
+
+        
+        [TestMethod]
         public void A_discounted_card_taken_in_hand_is_not_discounted_any_more()
         {
             var card = cardFactory.CreateLumberjack();
@@ -200,7 +227,6 @@ namespace SanktPetersburg.UnitTests
 
             Check.That(player.CardsInHand.Single().IsDiscounted).IsFalse();
         }
-
         
         [TestMethod]
         public void Player_can_play_a_card_from_his_hand()
@@ -256,8 +282,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(player.CardsInHand).HasSize(1);
             Check.That(player.CardsInHand).Contains(lumberjack);
         }
-
-
+        
         [TestMethod]
         public void A_card_played_from_the_player_s_hand_can_be_cheaper_when_the_player_already_has_identical_cards()
         {
@@ -276,5 +301,49 @@ namespace SanktPetersburg.UnitTests
             Check.That(player.Cards.Count(card => card.Name.Equals(CardNames.Lumberjack))).IsEqualTo(2);
         }
 
+        [TestMethod]
+        public void Player_with_an_observatory_can_draw_a_card()
+        {
+            //on peut garder et payer, jeter, ou prendre en main
+            //dans ce cas, ça ne score pas
+            var card = player.DrawCard<Craftsman>();
+            throw new NotImplementedException();
+        }
+
+        [TestMethod]
+        public void Player_without_an_observatory_cannot_draw_a_card()
+        {
+            //on peut garder et payer, jeter, ou prendre en main
+            //dans ce cas, ça ne score pas
+            var card = player.DrawCard<Craftsman>();
+            throw new NotImplementedException();
+        }
+
+        [TestMethod]
+        public void Player_with_an_observatory_can_choose_to_play_the_drawn_card()
+        {
+            //on peut garder et payer, jeter, ou prendre en main
+            //dans ce cas, ça ne score pas
+            var card = player.DrawCard<Craftsman>();
+            throw new NotImplementedException();
+        }
+
+        [TestMethod]
+        public void Player_with_an_observatory_can_choose_to_take_the_drawn_card_in_hand()
+        {
+            //on peut garder et payer, jeter, ou prendre en main
+            //dans ce cas, ça ne score pas
+            var card = player.DrawCard<Craftsman>();
+            throw new NotImplementedException();
+        }
+    
+        [TestMethod]
+        public void Player_with_an_observatory_can_choose_to_discard_the_drawn_card()
+        {
+            //on peut garder et payer, jeter, ou prendre en main
+            //dans ce cas, ça ne score pas
+            var card = player.DrawCard<Craftsman>();
+            throw new NotImplementedException();
+        }
     }
 }

@@ -89,5 +89,11 @@ namespace SanktPetersburg.Core
             Cards.Add(card);
             CardsInHand.Remove(card);
         }
+
+        public Card DrawCard<T>()
+        {
+            throw new NotImplementedException();
+
+        }
     }
 }

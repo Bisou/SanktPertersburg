@@ -205,7 +205,7 @@ namespace SanktPetersburg.UnitTests
         }
 
         [TestMethod]
-        public void Buildings_scoring_earns_points_for_Buildings_cards()
+        public void Buildings_scoring_earns_points_for_buildings_cards()
         {
             var playerWithBuildings = new Player
             {
@@ -220,6 +220,27 @@ namespace SanktPetersburg.UnitTests
             Check.That(playerWithBuildings.Coins).IsEqualTo(4);
             Check.That(playerWithBuildings.VictoryPoints).IsEqualTo(14);
         }
+        
+        [TestMethod]
+        public void An_observatory_used_this_turn_does_not_score()
+        {
+            throw new NotImplementedException();
+        }
+
+        [TestMethod]
+        public void Warehouse_allows_to_pay_to_score_points_during_buildings_scoring()
+        {
+            //TODO: warehouse, on paye 2 sous pour 1 point (max 5)
+            throw new NotImplementedException();
+        }
+
+        [TestMethod]
+        public void Warehouse_payment_is_limited_to_10_coins()
+        {
+            //TODO: warehouse, on paye 2 sous pour 1 point (max 5)
+            throw new NotImplementedException();
+        }
+        
         #endregion
 
         #region Nobles Scoring

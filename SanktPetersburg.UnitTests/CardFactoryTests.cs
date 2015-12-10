@@ -405,26 +405,7 @@ namespace SanktPetersburg.UnitTests
             throw new NotImplementedException();
         }
 
-        [TestMethod, Ignore]
-        public void Inn_allows_to_have_4_cards_in_hand()
-        {
-            throw new NotImplementedException();
-        }
-
-        [TestMethod, Ignore]
-        public void Warehouse_allows_to_pay_to_score_points()
-        {
-            //TODO: warehouse, on paye 2 sous pour 1 point (max 5)
-            throw new NotImplementedException();
-        }
-
-        [TestMethod, Ignore]
-        public void Observatory_allows_to_draw_a_card()
-        {
-            //on peut garder et payer, jeter, ou prendre en main
-            //dans ce cas, ça ne score pas
-            throw new NotImplementedException();
-        }
+        
         
     }
 }
