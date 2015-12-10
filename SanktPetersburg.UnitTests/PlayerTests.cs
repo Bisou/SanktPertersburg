@@ -212,7 +212,7 @@ namespace SanktPetersburg.UnitTests
 
             Check.ThatCode(() => player.TakeCardInHand(card)).Throws<ApplicationException>();
 
-            Check.That(player.CardsInHand).HasSize(3);
+            Check.That(player.CardsInHand).HasSize(4);
         }
 
         

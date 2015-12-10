@@ -66,12 +66,22 @@ namespace SanktPetersburg.Core
 
         public void TakeCardInHand(Card takenCard)
         {
-            if (CardsInHand.Count >= 3)
+            if (CardsInHand.Count >= GetMaxCardsInHand())
             {
                 throw new ApplicationException("You cannot have more than three cards in hand");
             }
             takenCard.IsDiscounted = false;
             CardsInHand.Add(takenCard);
+        }
+
+        private int GetMaxCardsInHand()
+        {
+            var maxCardsInHand = 3;
+            if (Cards.Any(card => card.Name.Equals(CardNames.Inn)))
+            {
+                maxCardsInHand++;
+            }
+            return maxCardsInHand;
         }
 
         public void PlayCardFromHand(Card card)
