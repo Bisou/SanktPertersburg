@@ -47,7 +47,7 @@ namespace SanktPetersburg.UnitTests
 
             var description = player.ToString();
 
-            Check.That(description).IsEqualTo("Player Black Jack (5 coins, 6 points) has 1 cards:1 Tzar and Carpenter");
+            Check.That(description).IsEqualTo("Player Black Jack (5 coins, 6 points) has 1 cards: 1 Tzar and Carpenter and 0 cards in hand: ");
         }
 
         [TestMethod]
@@ -60,7 +60,7 @@ namespace SanktPetersburg.UnitTests
 
             var description = player.ToString();
 
-            Check.That(description).IsEqualTo("Player Loser (0 coins, 0 points) has 0 cards:");
+            Check.That(description).IsEqualTo("Player Loser (0 coins, 0 points) has 0 cards:  and 0 cards in hand: ");
         }
 
         [TestMethod]
@@ -76,10 +76,16 @@ namespace SanktPetersburg.UnitTests
                 cardFactory.CreateWriter(),
                 cardFactory.CreateFurTrapper()
             };
+            player.CardsInHand = new List<Card>
+            {
+                cardFactory.CreateMistressOfCeremonies(),
+                cardFactory.CreateNewFarmer(),
+                cardFactory.CreateLibrary()
+            };
 
             var description = player.ToString();
 
-            Check.That(description).IsEqualTo("Player Winner (5 coins, 6 points) has 4 cards:1 Market, 1 Fur Trapper, 2 Writer");
+            Check.That(description).IsEqualTo("Player Winner (5 coins, 6 points) has 4 cards: 1 Market, 1 Fur Trapper, 2 Writer and 3 cards in hand: 1 Library, 1 New Farmer, 1 Mistress of Ceremonies");
         }
 
         [TestMethod]
@@ -261,13 +267,13 @@ namespace SanktPetersburg.UnitTests
             player.CardsInHand = new List<Card> { lumberjack };
             player.Cards = new List<Card> { cardFactory.CreateLumberjack() };
 
-            Check.ThatCode(() => player.PlayCardFromHand(lumberjack)).Throws<ApplicationException>();
+            player.PlayCardFromHand(lumberjack);
 
             Check.That(player.VictoryPoints).IsEqualTo(10);
-            Check.That(player.Coins).IsEqualTo(50);
-            Check.That(player.Cards).HasSize(0);
-            Check.That(player.CardsInHand).HasSize(1);
-            Check.That(player.CardsInHand).Contains(lumberjack);
+            Check.That(player.Coins).IsEqualTo(48);
+            Check.That(player.Cards).HasSize(2);
+            Check.That(player.CardsInHand).HasSize(0);
+            Check.That(player.Cards.Count(card => card.Name.Equals(CardNames.Lumberjack))).IsEqualTo(2);
         }
 
     }

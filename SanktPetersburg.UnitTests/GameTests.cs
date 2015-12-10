@@ -35,7 +35,7 @@ namespace SanktPetersburg.UnitTests
                 BuildingsDrawPile = buildingsDrawPile,
                 NoblesDrawPile = noblesDrawPile,
                 CardsToBuy = new List<Card>(),
-                Players = new List<Player> { new Player { Cards = new List<Card>() } },
+                Players = new List<Player> { new Player { Cards = new List<Card>(), CardsInHand = new List<Card>()} },
                 CurrentPlayer = 0
             };
         }
@@ -94,7 +94,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(cardsPlayed).HasSize(1);
             Check.That(cardsStillInHand).HasSize(2);
             Check.That(cardsPlayed.First().Name).IsEqualTo(CardNames.Writer);
-            Check.That(game.Players.ElementAt(currentPlayer).Coins).Equals(25);
+            Check.That(game.Players.ElementAt(currentPlayer).Coins).Equals(26);
         }
         
         [TestMethod]
