@@ -23,6 +23,7 @@ namespace SanktPetersburg.Core
             SetNextPhase();
             RefillCardsToBuy();
             NoPlayerHasAlreadyPassedInTheNewPhase();
+            NoObservatoryHasAlreadyBeenUsedInTheNewPhase();
         }
 
         public string GetPhase()
@@ -33,6 +34,11 @@ namespace SanktPetersburg.Core
         private void NoPlayerHasAlreadyPassedInTheNewPhase()
         {
             Players.ForEach(player => player.HasPassed = false);
+        }
+
+        private void NoObservatoryHasAlreadyBeenUsedInTheNewPhase()
+        {
+            Players.ForEach(player => player.Cards.OfType<Observatory>().ToList().ForEach(observatory => observatory.HasBeenUsed = false));
         }
 
         private void RefillCardsToBuy()

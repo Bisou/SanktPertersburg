@@ -224,6 +224,7 @@ namespace SanktPetersburg.UnitTests
             game.CurrentPhase = GamePhases.Buildings;
             game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
             (game.Players.First().Cards.Single() as Observatory).HasBeenUsed = true;
+
             game.EndCurrentPhase();
 
             Check.That((game.Players.First().Cards.Single() as Observatory).HasBeenUsed).IsFalse();
