@@ -10,12 +10,10 @@ namespace SanktPetersburg.UnitTests
     public class DrawPileTests
     {
         private DrawPile drawPile;
-        private CardFactory cardFactory;
 
         public DrawPileTests()
         {
-            cardFactory = new CardFactory();
-            drawPile = cardFactory.CreateCraftsmenDrawPile();
+            drawPile = CardFactory.CreateCraftsmenDrawPile();
         }
 
         [TestMethod]
@@ -47,7 +45,7 @@ namespace SanktPetersburg.UnitTests
         public void We_can_draw_from_a_small_pile()
         {
             drawPile = new DrawPile();
-            drawPile.AddCard(cardFactory.CreateTzar());
+            drawPile.AddCard(CardFactory.CreateTzar());
 
             var card = drawPile.DrawCard();
 

@@ -146,7 +146,6 @@ namespace SanktPetersburg.ConsoleApplication
 
         private static Game CreateGame()
         {
-            var gameFactory = new GameFactory();
             Game game = null;
             while (game == null)
             {
@@ -157,7 +156,7 @@ namespace SanktPetersburg.ConsoleApplication
                     WriteError("This is not a number. Please try again");
                     continue;
                 }
-                game = gameFactory.CreateGame(numberOfPlayers);
+                game = GameFactory.CreateGame(numberOfPlayers);
                 if (game == null)
                 {
                     WriteError(string.Format("We cannot create a game for {0} players", numberOfPlayers));

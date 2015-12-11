@@ -2,10 +2,10 @@
 
 namespace SanktPetersburg.Core
 {
-    public class CardFactory
+    internal static class CardFactory
     {
         #region Craftsmen
-        internal Card CreateLumberjack()
+        internal static Card CreateLumberjack()
         {
             return new Craftsman
             {
@@ -16,7 +16,7 @@ namespace SanktPetersburg.Core
             };
         }
 
-        internal Card CreateGoldMiner()
+        internal static Card CreateGoldMiner()
         {
             return new Craftsman
             {
@@ -27,7 +27,7 @@ namespace SanktPetersburg.Core
             };
         }
 
-        internal Card CreateShepherd()
+        internal static Card CreateShepherd()
         {
             return new Craftsman
             {
@@ -38,7 +38,7 @@ namespace SanktPetersburg.Core
             };
         }
 
-        internal Card CreateFurTrapper()
+        internal static Card CreateFurTrapper()
         {
             return new Craftsman
             {
@@ -49,7 +49,7 @@ namespace SanktPetersburg.Core
             };
         }
 
-        internal Card CreateShipBuilder()
+        internal static Card CreateShipBuilder()
         {
             return new Craftsman
             {
@@ -60,7 +60,7 @@ namespace SanktPetersburg.Core
             };
         }
 
-        internal Card CreateNewFarmer()
+        internal static Card CreateNewFarmer()
         {
             return new Craftsman
             {
@@ -71,7 +71,7 @@ namespace SanktPetersburg.Core
             };
         }
 
-        public Card CreateTzar()
+        internal static Card CreateTzar()
         {
             return new Craftsman
             {
@@ -82,7 +82,7 @@ namespace SanktPetersburg.Core
             };
         }
 
-        public DrawPile CreateCraftsmenDrawPile()
+        internal static DrawPile CreateCraftsmenDrawPile()
         {
             var drawPile = new DrawPile();
             for (var i = 0; i < 6; i++)
@@ -111,7 +111,7 @@ namespace SanktPetersburg.Core
         #endregion
 
         #region Buildings
-        public Card CreateMarket()
+        internal static Card CreateMarket()
         {
             return new Building
             {
@@ -122,7 +122,7 @@ namespace SanktPetersburg.Core
             };
         }
 
-        public Card CreateCustoms()
+        internal static Card CreateCustoms()
         {
             return new Building
             {
@@ -133,7 +133,7 @@ namespace SanktPetersburg.Core
             };
         }
 
-        public Card CreateFirehouse()
+        internal static Card CreateFirehouse()
         {
             return new Building
             {
@@ -144,7 +144,7 @@ namespace SanktPetersburg.Core
             };
         }
 
-        public Card CreateHospital()
+        internal static Card CreateHospital()
         {
             return new Building
             {
@@ -155,7 +155,7 @@ namespace SanktPetersburg.Core
             };
         }
 
-        public Card CreateLibrary()
+        internal static Card CreateLibrary()
         {
             return new Building
             {
@@ -166,7 +166,7 @@ namespace SanktPetersburg.Core
             };
         }
 
-        public Card CreateTheater()
+        internal static Card CreateTheater()
         {
             return new Building
             {
@@ -177,7 +177,7 @@ namespace SanktPetersburg.Core
             };
         }
 
-        public Card CreateAcademy()
+        internal static Card CreateAcademy()
         {
             return new Building
             {
@@ -188,7 +188,7 @@ namespace SanktPetersburg.Core
             };
         }
 
-        public Card CreatePotjemkinVillage()
+        internal static Card CreatePotjemkinVillage()
         {
             return new Building
             {
@@ -199,7 +199,7 @@ namespace SanktPetersburg.Core
             };
         }
 
-        public Card CreateInn()
+        internal static Card CreateInn()
         {
             return new Building
             {
@@ -210,7 +210,7 @@ namespace SanktPetersburg.Core
             };
         }
 
-        public Card CreateWarehouse()
+        internal static Card CreateWarehouse()
         {
             return new Building
             {
@@ -221,7 +221,7 @@ namespace SanktPetersburg.Core
             };
         }
 
-        public Observatory CreateObservatory()
+        internal static Observatory CreateObservatory()
         {
             return new Observatory
             {
@@ -232,7 +232,7 @@ namespace SanktPetersburg.Core
             };
         }
 
-        public DrawPile CreateBuildingsDrawPile()
+        internal static DrawPile CreateBuildingsDrawPile()
         {
             var drawPile = new DrawPile();
             for (var i = 0; i < 5; i++)
@@ -275,7 +275,7 @@ namespace SanktPetersburg.Core
         #endregion
 
         #region Nobles
-        public Card CreateWriter()
+        internal static Card CreateWriter()
         {
             return new Noble
             {
@@ -286,7 +286,7 @@ namespace SanktPetersburg.Core
             };
         }
 
-        public Card CreateAdministrator()
+        internal static Card CreateAdministrator()
         {
             return new Noble
             {
@@ -297,7 +297,7 @@ namespace SanktPetersburg.Core
             };
         }
 
-        public Card CreateWarehouseManager()
+        internal static Card CreateWarehouseManager()
         {
             return new Noble
             {
@@ -308,7 +308,7 @@ namespace SanktPetersburg.Core
             };
         }
 
-        public Card CreateSecretary()
+        internal static Card CreateSecretary()
         {
             return new Noble
             {
@@ -319,7 +319,7 @@ namespace SanktPetersburg.Core
             };
         }
 
-        public Card CreateControler()
+        internal static Card CreateControler()
         {
             return new Noble
             {
@@ -330,7 +330,7 @@ namespace SanktPetersburg.Core
             };
         }
 
-        public Card CreateJudge()
+        internal static Card CreateJudge()
         {
             return new Noble
             {
@@ -341,7 +341,7 @@ namespace SanktPetersburg.Core
             };
         }
 
-        public Card CreateMistressOfCeremonies()
+        internal static Card CreateMistressOfCeremonies()
         {
             return new Noble
             {
@@ -352,7 +352,7 @@ namespace SanktPetersburg.Core
             };
         }
 
-        public DrawPile CreateNoblesDrawPile()
+        internal static DrawPile CreateNoblesDrawPile()
         {
             var drawPile = new DrawPile();
             for (var i = 0; i < 6; i++)

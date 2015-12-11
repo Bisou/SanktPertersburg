@@ -7,17 +7,10 @@ namespace SanktPetersburg.UnitTests
     [TestClass]
     public class PlayerFactoryTests
     {
-        private readonly PlayerFactory playerFactory;
-
-        public PlayerFactoryTests()
-        {
-            playerFactory = new PlayerFactory();
-        }
-
         [TestMethod]
         public void We_can_create_a_player()
         {
-            var player = playerFactory.CreatePlayer("Black Jack");
+            var player = PlayerFactory.CreatePlayer("Black Jack");
             
             Check.That(player.VictoryPoints).IsEqualTo(0);
             Check.That(player.Coins).IsEqualTo(25);

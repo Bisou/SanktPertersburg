@@ -10,7 +10,6 @@ namespace SanktPetersburg.UnitTests
     [TestClass]
     public class ScoringTests
     {
-        private readonly CardFactory cardFactory = new CardFactory();
         private readonly Scoring scoring = new Scoring();
 
         
@@ -40,7 +39,7 @@ namespace SanktPetersburg.UnitTests
                 Coins = 4,
                 VictoryPoints = 6,
                 Cards = new List<Card>(),
-                CardsInHand = new List<Card> { cardFactory.CreateLumberjack(), cardFactory.CreateShepherd() }
+                CardsInHand = new List<Card> { CardFactory.CreateLumberjack(), CardFactory.CreateShepherd() }
             };
 
             playerWithOnlyCardsInHand = scoring.ProcessScoringPhase(playerWithOnlyCardsInHand, GamePhases.Craftsmen);
@@ -56,7 +55,7 @@ namespace SanktPetersburg.UnitTests
             {
                 Coins = 4,
                 VictoryPoints = 6,
-                Cards = new List<Card> { cardFactory.CreateTheater(), cardFactory.CreateLibrary() },
+                Cards = new List<Card> { CardFactory.CreateTheater(), CardFactory.CreateLibrary() },
                 CardsInHand = new List<Card>()
             };
 
@@ -73,7 +72,7 @@ namespace SanktPetersburg.UnitTests
             {
                 Coins = 4,
                 VictoryPoints = 6,
-                Cards = new List<Card> { cardFactory.CreateJudge(), cardFactory.CreateWriter() },
+                Cards = new List<Card> { CardFactory.CreateJudge(), CardFactory.CreateWriter() },
                 CardsInHand = new List<Card>()
             };
 
@@ -90,7 +89,7 @@ namespace SanktPetersburg.UnitTests
             {
                 Coins = 4,
                 VictoryPoints = 6,
-                Cards = new List<Card> { cardFactory.CreateLumberjack(), cardFactory.CreateShepherd() },
+                Cards = new List<Card> { CardFactory.CreateLumberjack(), CardFactory.CreateShepherd() },
                 CardsInHand = new List<Card>()
             };
 
@@ -107,7 +106,7 @@ namespace SanktPetersburg.UnitTests
             {
                 Coins = 4,
                 VictoryPoints = 6,
-                Cards = new List<Card> { cardFactory.CreateNewFarmer(), cardFactory.CreateNewFarmer() },
+                Cards = new List<Card> { CardFactory.CreateNewFarmer(), CardFactory.CreateNewFarmer() },
                 CardsInHand = new List<Card>()
             };
 
@@ -144,7 +143,7 @@ namespace SanktPetersburg.UnitTests
                 Coins = 4,
                 VictoryPoints = 6,
                 Cards = new List<Card>(),
-                CardsInHand = new List<Card> { cardFactory.CreateMarket(), cardFactory.CreateLibrary() }
+                CardsInHand = new List<Card> { CardFactory.CreateMarket(), CardFactory.CreateLibrary() }
             };
 
             playerWithOnlyCardsInHand = scoring.ProcessScoringPhase(playerWithOnlyCardsInHand, GamePhases.Buildings);
@@ -160,7 +159,7 @@ namespace SanktPetersburg.UnitTests
             {
                 Coins = 4,
                 VictoryPoints = 6,
-                Cards = new List<Card> { cardFactory.CreateGoldMiner(), cardFactory.CreateNewFarmer() },
+                Cards = new List<Card> { CardFactory.CreateGoldMiner(), CardFactory.CreateNewFarmer() },
                 CardsInHand = new List<Card>()
             };
 
@@ -177,7 +176,7 @@ namespace SanktPetersburg.UnitTests
             {
                 Coins = 4,
                 VictoryPoints = 6,
-                Cards = new List<Card> { cardFactory.CreateJudge(), cardFactory.CreateWriter() },
+                Cards = new List<Card> { CardFactory.CreateJudge(), CardFactory.CreateWriter() },
                 CardsInHand = new List<Card>()
             };
 
@@ -194,7 +193,7 @@ namespace SanktPetersburg.UnitTests
             {
                 Coins = 4,
                 VictoryPoints = 6,
-                Cards = new List<Card> { cardFactory.CreateMarket(), new Building{ Coins = 6 } },
+                Cards = new List<Card> { CardFactory.CreateMarket(), new Building{ Coins = 6 } },
                 CardsInHand = new List<Card>()
             };
 
@@ -211,7 +210,7 @@ namespace SanktPetersburg.UnitTests
             {
                 Coins = 4,
                 VictoryPoints = 6,
-                Cards = new List<Card> { cardFactory.CreateMarket(), cardFactory.CreateAcademy() },
+                Cards = new List<Card> { CardFactory.CreateMarket(), CardFactory.CreateAcademy() },
                 CardsInHand = new List<Card>()
             };
 
@@ -228,7 +227,7 @@ namespace SanktPetersburg.UnitTests
             {
                 Coins = 4,
                 VictoryPoints = 6,
-                Cards = new List<Card> { cardFactory.CreateObservatory() },
+                Cards = new List<Card> { CardFactory.CreateObservatory() },
                 CardsInHand = new List<Card>()
             };
             (playerWithObservatory.Cards.Single() as Observatory).HasBeenUsed = true;
@@ -246,7 +245,7 @@ namespace SanktPetersburg.UnitTests
             {
                 Coins = 4,
                 VictoryPoints = 6,
-                Cards = new List<Card> { cardFactory.CreateObservatory() },
+                Cards = new List<Card> { CardFactory.CreateObservatory() },
                 CardsInHand = new List<Card>()
             };
 
@@ -298,7 +297,7 @@ namespace SanktPetersburg.UnitTests
                 Coins = 4,
                 VictoryPoints = 6,
                 Cards = new List<Card>(),
-                CardsInHand = new List<Card> { cardFactory.CreateWriter(), cardFactory.CreateMistressOfCeremonies() }
+                CardsInHand = new List<Card> { CardFactory.CreateWriter(), CardFactory.CreateMistressOfCeremonies() }
             };
 
             playerWithOnlyCardsInHand = scoring.ProcessScoringPhase(playerWithOnlyCardsInHand, GamePhases.Nobles);
@@ -314,7 +313,7 @@ namespace SanktPetersburg.UnitTests
             {
                 Coins = 4,
                 VictoryPoints = 6,
-                Cards = new List<Card> { cardFactory.CreateGoldMiner(), cardFactory.CreateNewFarmer() },
+                Cards = new List<Card> { CardFactory.CreateGoldMiner(), CardFactory.CreateNewFarmer() },
                 CardsInHand = new List<Card>()
             };
 
@@ -331,7 +330,7 @@ namespace SanktPetersburg.UnitTests
             {
                 Coins = 4,
                 VictoryPoints = 6,
-                Cards = new List<Card> { cardFactory.CreateMarket(), cardFactory.CreateAcademy() },
+                Cards = new List<Card> { CardFactory.CreateMarket(), CardFactory.CreateAcademy() },
                 CardsInHand = new List<Card>()
             };
 
@@ -348,7 +347,7 @@ namespace SanktPetersburg.UnitTests
             {
                 Coins = 4,
                 VictoryPoints = 6,
-                Cards = new List<Card> { cardFactory.CreateWriter(), cardFactory.CreateMistressOfCeremonies() },
+                Cards = new List<Card> { CardFactory.CreateWriter(), CardFactory.CreateMistressOfCeremonies() },
                 CardsInHand = new List<Card>()
             };
 
@@ -365,7 +364,7 @@ namespace SanktPetersburg.UnitTests
             {
                 Coins = 4,
                 VictoryPoints = 6,
-                Cards = new List<Card> { cardFactory.CreateSecretary(), cardFactory.CreateMistressOfCeremonies() },
+                Cards = new List<Card> { CardFactory.CreateSecretary(), CardFactory.CreateMistressOfCeremonies() },
                 CardsInHand = new List<Card>()
             };
 
@@ -385,7 +384,7 @@ namespace SanktPetersburg.UnitTests
             {
                 Coins = 4,
                 VictoryPoints = 6,
-                Cards = new List<Card> { cardFactory.CreateLumberjack(), cardFactory.CreateNewFarmer() },
+                Cards = new List<Card> { CardFactory.CreateLumberjack(), CardFactory.CreateNewFarmer() },
                 CardsInHand = new List<Card>()
             };
 
@@ -402,7 +401,7 @@ namespace SanktPetersburg.UnitTests
             {
                 Coins = 4,
                 VictoryPoints = 6,
-                Cards = new List<Card> { cardFactory.CreateAcademy(), cardFactory.CreateMarket() },
+                Cards = new List<Card> { CardFactory.CreateAcademy(), CardFactory.CreateMarket() },
                 CardsInHand = new List<Card>()
             };
 
@@ -419,7 +418,7 @@ namespace SanktPetersburg.UnitTests
             {
                 Coins = 4,
                 VictoryPoints = 6,
-                Cards = new List<Card> { cardFactory.CreateWriter() },
+                Cards = new List<Card> { CardFactory.CreateWriter() },
                 CardsInHand = new List<Card>()
             };
 
@@ -436,7 +435,7 @@ namespace SanktPetersburg.UnitTests
             {
                 Coins = 4,
                 VictoryPoints = 6,
-                Cards = new List<Card> { cardFactory.CreateWriter(), cardFactory.CreateWriter(), cardFactory.CreateWriter() },
+                Cards = new List<Card> { CardFactory.CreateWriter(), CardFactory.CreateWriter(), CardFactory.CreateWriter() },
                 CardsInHand = new List<Card>()
             };
 
@@ -453,7 +452,7 @@ namespace SanktPetersburg.UnitTests
             {
                 Coins = 4,
                 VictoryPoints = 6,
-                Cards = new List<Card> { cardFactory.CreateWriter(), cardFactory.CreateSecretary() },
+                Cards = new List<Card> { CardFactory.CreateWriter(), CardFactory.CreateSecretary() },
                 CardsInHand = new List<Card>()
             };
 
@@ -470,7 +469,7 @@ namespace SanktPetersburg.UnitTests
             {
                 Coins = 4,
                 VictoryPoints = 6,
-                Cards = new List<Card> { cardFactory.CreateWriter(), cardFactory.CreateSecretary(), cardFactory.CreateMistressOfCeremonies() },
+                Cards = new List<Card> { CardFactory.CreateWriter(), CardFactory.CreateSecretary(), CardFactory.CreateMistressOfCeremonies() },
                 CardsInHand = new List<Card>()
             };
 
@@ -487,7 +486,7 @@ namespace SanktPetersburg.UnitTests
             {
                 Coins = 4,
                 VictoryPoints = 6,
-                Cards = new List<Card> { cardFactory.CreateWriter(), cardFactory.CreateAdministrator(), cardFactory.CreateSecretary(), cardFactory.CreateMistressOfCeremonies() },
+                Cards = new List<Card> { CardFactory.CreateWriter(), CardFactory.CreateAdministrator(), CardFactory.CreateSecretary(), CardFactory.CreateMistressOfCeremonies() },
                 CardsInHand = new List<Card>()
             };
 
@@ -504,7 +503,7 @@ namespace SanktPetersburg.UnitTests
             {
                 Coins = 4,
                 VictoryPoints = 6,
-                Cards = new List<Card> { cardFactory.CreateWriter(), cardFactory.CreateAdministrator(), cardFactory.CreateSecretary(), cardFactory.CreateWarehouseManager(), cardFactory.CreateMistressOfCeremonies() },
+                Cards = new List<Card> { CardFactory.CreateWriter(), CardFactory.CreateAdministrator(), CardFactory.CreateSecretary(), CardFactory.CreateWarehouseManager(), CardFactory.CreateMistressOfCeremonies() },
                 CardsInHand = new List<Card>()
             };
 
@@ -521,7 +520,7 @@ namespace SanktPetersburg.UnitTests
             {
                 Coins = 4,
                 VictoryPoints = 6,
-                Cards = new List<Card> { cardFactory.CreateWriter(), cardFactory.CreateAdministrator(), cardFactory.CreateSecretary(), cardFactory.CreateWarehouseManager(), cardFactory.CreateJudge(), cardFactory.CreateMistressOfCeremonies() },
+                Cards = new List<Card> { CardFactory.CreateWriter(), CardFactory.CreateAdministrator(), CardFactory.CreateSecretary(), CardFactory.CreateWarehouseManager(), CardFactory.CreateJudge(), CardFactory.CreateMistressOfCeremonies() },
                 CardsInHand = new List<Card>()
             };
 
@@ -538,7 +537,7 @@ namespace SanktPetersburg.UnitTests
             {
                 Coins = 4,
                 VictoryPoints = 6,
-                Cards = new List<Card> { cardFactory.CreateWriter(), cardFactory.CreateAdministrator(), cardFactory.CreateSecretary(), cardFactory.CreateWarehouseManager(), cardFactory.CreateControler(), cardFactory.CreateJudge(), cardFactory.CreateMistressOfCeremonies() },
+                Cards = new List<Card> { CardFactory.CreateWriter(), CardFactory.CreateAdministrator(), CardFactory.CreateSecretary(), CardFactory.CreateWarehouseManager(), CardFactory.CreateControler(), CardFactory.CreateJudge(), CardFactory.CreateMistressOfCeremonies() },
                 CardsInHand = new List<Card>()
             };
 
@@ -555,7 +554,7 @@ namespace SanktPetersburg.UnitTests
             {
                 Coins = 4,
                 VictoryPoints = 6,
-                Cards = new List<Card> { cardFactory.CreateMistressOfCeremonies() },
+                Cards = new List<Card> { CardFactory.CreateMistressOfCeremonies() },
                 CardsInHand = new List<Card>()
             };
 
@@ -590,7 +589,7 @@ namespace SanktPetersburg.UnitTests
                 Coins = 4,
                 VictoryPoints = 25,
                 Cards = new List<Card>(),
-                CardsInHand = new List<Card> { cardFactory.CreateLumberjack(), cardFactory.CreateMarket(), cardFactory.CreateSecretary() }
+                CardsInHand = new List<Card> { CardFactory.CreateLumberjack(), CardFactory.CreateMarket(), CardFactory.CreateSecretary() }
             };
 
             playerWithCardsInHand = scoring.ProcessFinalScoringPhase(playerWithCardsInHand);
@@ -607,7 +606,7 @@ namespace SanktPetersburg.UnitTests
                 Coins = 4,
                 VictoryPoints = 6,
                 Cards = new List<Card>(),
-                CardsInHand = new List<Card> { cardFactory.CreateLumberjack(), cardFactory.CreateMarket() }
+                CardsInHand = new List<Card> { CardFactory.CreateLumberjack(), CardFactory.CreateMarket() }
             };
 
             playerWithCardsInHand = scoring.ProcessFinalScoringPhase(playerWithCardsInHand);

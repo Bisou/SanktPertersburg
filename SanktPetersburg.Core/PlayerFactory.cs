@@ -2,9 +2,9 @@
 
 namespace SanktPetersburg.Core
 {
-    public class PlayerFactory
+    internal static class PlayerFactory
     {
-        public Player CreatePlayer(string name)
+        internal static Player CreatePlayer(string name)
         {
             return new Player
             {

@@ -45,19 +45,17 @@ namespace SanktPetersburg.Core
 
         private static void AddCards(Game game)
         {
-            var cardFactory = new CardFactory();
-            game.CraftsmenDrawPile = cardFactory.CreateCraftsmenDrawPile();
-            game.BuildingsDrawPile = cardFactory.CreateBuildingsDrawPile();
-            game.NoblesDrawPile = cardFactory.CreateNoblesDrawPile();
+            game.CraftsmenDrawPile = CardFactory.CreateCraftsmenDrawPile();
+            game.BuildingsDrawPile = CardFactory.CreateBuildingsDrawPile();
+            game.NoblesDrawPile = CardFactory.CreateNoblesDrawPile();
             //game.UpgradesDrawPile = cardFactory.CreateUpgradesDrawPile();
         }
 
         private static void AddPlayers(int numberOfPlayers, Game game)
         {
-            var playerFactory = new PlayerFactory();
             for (var i = 0; i < numberOfPlayers; i++)
             {
-                game.Players.Add(playerFactory.CreatePlayer(i.ToString()));
+                game.Players.Add(PlayerFactory.CreatePlayer(i.ToString()));
             }
         }
     }

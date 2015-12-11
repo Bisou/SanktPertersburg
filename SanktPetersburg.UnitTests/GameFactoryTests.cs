@@ -7,17 +7,10 @@ namespace SanktPetersburg.UnitTests
     [TestClass]
     public class GameFactoryTests
     {
-        private readonly GameFactory gameFactory;
-
-        public GameFactoryTests()
-        {
-            gameFactory = new GameFactory();
-        }
-
         [TestMethod]
         public void We_can_create_a_4_players_game()
         {
-            var game = gameFactory.CreateGame(4);
+            var game = GameFactory.CreateGame(4);
             CheckGameBasicProperties(game);
             Check.That(game.Players).HasSize(4);
             Check.That(game.CardsToBuy).HasSize(8);
@@ -26,7 +19,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void We_cannot_create_a_game_with_more_than_4_players()
         {
-            var game = gameFactory.CreateGame(5);
+            var game = GameFactory.CreateGame(5);
 
             Check.That(game).IsNull();
         }
@@ -45,7 +38,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void We_can_create_a_3_players_game()
         {
-            var game = gameFactory.CreateGame(3);
+            var game = GameFactory.CreateGame(3);
             CheckGameBasicProperties(game);
             Check.That(game.Players).HasSize(3);
             Check.That(game.CardsToBuy).HasSize(6);
@@ -54,7 +47,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void We_can_create_a_2_players_game()
         {
-            var game = gameFactory.CreateGame(2);
+            var game = GameFactory.CreateGame(2);
             CheckGameBasicProperties(game);
             Check.That(game.Players).HasSize(2);
             Check.That(game.CardsToBuy).HasSize(4);
@@ -63,7 +56,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void We_can_create_a_1_player_game()
         {
-            var game = gameFactory.CreateGame(1);
+            var game = GameFactory.CreateGame(1);
             CheckGameBasicProperties(game);
             Check.That(game.Players).HasSize(1);
             Check.That(game.CardsToBuy).HasSize(2);

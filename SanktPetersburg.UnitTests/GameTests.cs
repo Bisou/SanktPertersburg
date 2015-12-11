@@ -17,7 +17,6 @@ namespace SanktPetersburg.UnitTests
         private readonly IDrawPile craftmenDrawPile;
         private readonly IDrawPile buildingsDrawPile;
         private readonly IDrawPile noblesDrawPile;
-        private readonly CardFactory cardFactory;
 
         public GameTests()
         {
@@ -27,7 +26,6 @@ namespace SanktPetersburg.UnitTests
             craftmenDrawPile = A.Fake<IDrawPile>();
             buildingsDrawPile = A.Fake<IDrawPile>();
             noblesDrawPile = A.Fake<IDrawPile>();
-            cardFactory = new CardFactory();
             game = new Game
             {
                 scoring = scoring,
@@ -44,9 +42,9 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void Player_can_buy_a_card()
         {
-            game.CardsToBuy.Add(cardFactory.CreateMarket());
-            game.CardsToBuy.Add(cardFactory.CreateWarehouse());
-            game.CardsToBuy.Add(cardFactory.CreateAcademy());
+            game.CardsToBuy.Add(CardFactory.CreateMarket());
+            game.CardsToBuy.Add(CardFactory.CreateWarehouse());
+            game.CardsToBuy.Add(CardFactory.CreateAcademy());
             var currentPlayer = game.CurrentPlayer;
             game.Players.ElementAt(currentPlayer).Coins = 30;
 
@@ -62,9 +60,9 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void Player_can_take_a_card_in_hand()
         {
-            game.CardsToBuy.Add(cardFactory.CreateMarket());
-            game.CardsToBuy.Add(cardFactory.CreateWarehouse());
-            game.CardsToBuy.Add(cardFactory.CreateAcademy());
+            game.CardsToBuy.Add(CardFactory.CreateMarket());
+            game.CardsToBuy.Add(CardFactory.CreateWarehouse());
+            game.CardsToBuy.Add(CardFactory.CreateAcademy());
             var currentPlayer = game.CurrentPlayer;
             game.Players.ElementAt(currentPlayer).Coins = 30;
 
@@ -83,7 +81,7 @@ namespace SanktPetersburg.UnitTests
         {
             var currentPlayer = game.CurrentPlayer;
             game.Players.ElementAt(currentPlayer).Coins = 30;
-            game.Players.ElementAt(currentPlayer).CardsInHand = new List<Card> { cardFactory.CreateMarket(), cardFactory.CreateWriter(), cardFactory.CreateLumberjack() };
+            game.Players.ElementAt(currentPlayer).CardsInHand = new List<Card> { CardFactory.CreateMarket(), CardFactory.CreateWriter(), CardFactory.CreateLumberjack() };
 
             game.CurrentPlayerPlaysCardFromHand(1);
 
@@ -100,9 +98,9 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void Player_can_buy_a_discounted_card()
         {
-            game.CardsToBuy.Add(cardFactory.CreateMarket());
-            game.CardsToBuy.Add(cardFactory.CreateWarehouse());
-            game.CardsToBuy.Add(cardFactory.CreateAcademy());
+            game.CardsToBuy.Add(CardFactory.CreateMarket());
+            game.CardsToBuy.Add(CardFactory.CreateWarehouse());
+            game.CardsToBuy.Add(CardFactory.CreateAcademy());
             game.CardsToBuy.Single(card => card.Name.Equals(CardNames.Academy)).IsDiscounted = true;
             var currentPlayer = game.CurrentPlayer;
             game.Players.ElementAt(currentPlayer).Coins = 30;
@@ -119,10 +117,9 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void Player_cannot_buy_a_card_that_does_not_exist()
         {
-            var cardFactory = new CardFactory();
-            game.CardsToBuy.Add(cardFactory.CreateMarket());
-            game.CardsToBuy.Add(cardFactory.CreateWarehouse());
-            game.CardsToBuy.Add(cardFactory.CreateAcademy());
+            game.CardsToBuy.Add(CardFactory.CreateMarket());
+            game.CardsToBuy.Add(CardFactory.CreateWarehouse());
+            game.CardsToBuy.Add(CardFactory.CreateAcademy());
 
             Check.ThatCode(() => game.CurrentPlayerBuysCard(5)).Throws<ArgumentOutOfRangeException>();
 
@@ -225,7 +222,7 @@ namespace SanktPetersburg.UnitTests
         public void After_the_end_of_the_buildings_phase_an_used_observatory_becomes_unused()
         {
             game.CurrentPhase = GamePhases.Buildings;
-            game.Players.First().Cards = new List<Card> { cardFactory.CreateObservatory() };
+            game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
             (game.Players.First().Cards.Single() as Observatory).HasBeenUsed = true;
             game.EndCurrentPhase();
 
@@ -560,7 +557,7 @@ namespace SanktPetersburg.UnitTests
         public void All_cards_to_buy_become_discounted_at_the_end_of_the_turn()
         {
             game.CurrentPhase = GamePhases.Nobles;
-            game.CardsToBuy = new List<Card> { cardFactory.CreateLumberjack(), cardFactory.CreateHospital(), cardFactory.CreateAdministrator() };
+            game.CardsToBuy = new List<Card> { CardFactory.CreateLumberjack(), CardFactory.CreateHospital(), CardFactory.CreateAdministrator() };
 
             game.EndCurrentPhase();
 

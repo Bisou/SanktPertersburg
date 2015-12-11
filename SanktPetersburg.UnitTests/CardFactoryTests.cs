@@ -8,18 +8,12 @@ namespace SanktPetersburg.UnitTests
 {
     [TestClass]
     public class CardFactoryTests
-    {
-        private readonly CardFactory cardFactory;
-
-        public CardFactoryTests()
-        {
-            cardFactory = new CardFactory();
-        }
+    {        
         #region Craftsmen
         [TestMethod]
         public void We_can_create_lumberjack()
         {
-            var lumberjack = cardFactory.CreateLumberjack();
+            var lumberjack = CardFactory.CreateLumberjack();
 
             Check.That(lumberjack).IsInstanceOf<Craftsman>();
             Check.That(lumberjack.Name).IsEqualTo(CardNames.Lumberjack);
@@ -32,7 +26,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void We_can_create_gold_miner()
         {
-            var goldMiner = cardFactory.CreateGoldMiner();
+            var goldMiner = CardFactory.CreateGoldMiner();
 
             Check.That(goldMiner).IsInstanceOf<Craftsman>();
             Check.That(goldMiner.Name).IsEqualTo(CardNames.GoldMiner);
@@ -45,7 +39,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void We_can_create_shepherd()
         {
-            var shepherd = cardFactory.CreateShepherd();
+            var shepherd = CardFactory.CreateShepherd();
 
             Check.That(shepherd).IsInstanceOf<Craftsman>();
             Check.That(shepherd.Name).IsEqualTo(CardNames.Shepherd);
@@ -58,7 +52,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void We_can_create_fur_trapper()
         {
-            var furTrapper = cardFactory.CreateFurTrapper();
+            var furTrapper = CardFactory.CreateFurTrapper();
 
             Check.That(furTrapper).IsInstanceOf<Craftsman>();
             Check.That(furTrapper.Name).IsEqualTo(CardNames.FurTrapper);
@@ -71,7 +65,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void We_can_create_ship_builder()
         {
-            var shipBuilder = cardFactory.CreateShipBuilder();
+            var shipBuilder = CardFactory.CreateShipBuilder();
 
             Check.That(shipBuilder).IsInstanceOf<Craftsman>();
             Check.That(shipBuilder.Name).IsEqualTo(CardNames.ShipBuilder);
@@ -84,7 +78,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void We_can_create_new_farmer()
         {
-            var newFarmer = cardFactory.CreateNewFarmer();
+            var newFarmer = CardFactory.CreateNewFarmer();
 
             Check.That(newFarmer).IsInstanceOf<Craftsman>();
             Check.That(newFarmer.Name).IsEqualTo(CardNames.NewFarmer);
@@ -97,7 +91,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void We_can_create_tzar()
         {
-            var tzar = cardFactory.CreateTzar();
+            var tzar = CardFactory.CreateTzar();
 
             Check.That(tzar).IsInstanceOf<Craftsman>();
             Check.That(tzar.Name).IsEqualTo(CardNames.Tzar);
@@ -110,7 +104,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void We_can_create_the_craftmen_draw_pile()
         {
-            var craftsmenDrawPile = cardFactory.CreateCraftsmenDrawPile();
+            var craftsmenDrawPile = CardFactory.CreateCraftsmenDrawPile();
 
             Check.That(craftsmenDrawPile).IsInstanceOf<DrawPile>();
             Check.That(craftsmenDrawPile.Count).IsEqualTo(31);
@@ -127,7 +121,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void We_can_create_market()
         {
-            var market = cardFactory.CreateMarket();
+            var market = CardFactory.CreateMarket();
 
             Check.That(market).IsInstanceOf<Building>();
             Check.That(market.Name).IsEqualTo(CardNames.Market);
@@ -140,7 +134,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void We_can_create_customs()
         {
-            var customs = cardFactory.CreateCustoms();
+            var customs = CardFactory.CreateCustoms();
 
             Check.That(customs).IsInstanceOf<Building>();
             Check.That(customs.Name).IsEqualTo(CardNames.Customs);
@@ -153,7 +147,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void We_can_create_firehouse()
         {
-            var firehouse = cardFactory.CreateFirehouse();
+            var firehouse = CardFactory.CreateFirehouse();
 
             Check.That(firehouse).IsInstanceOf<Building>();
             Check.That(firehouse.Name).IsEqualTo(CardNames.Firehouse);
@@ -166,7 +160,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void We_can_create_hospital()
         {
-            var hospital = cardFactory.CreateHospital();
+            var hospital = CardFactory.CreateHospital();
 
             Check.That(hospital).IsInstanceOf<Building>();
             Check.That(hospital.Name).IsEqualTo(CardNames.Hospital);
@@ -179,7 +173,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void We_can_create_library()
         {
-            var library = cardFactory.CreateLibrary();
+            var library = CardFactory.CreateLibrary();
 
             Check.That(library).IsInstanceOf<Building>();
             Check.That(library.Name).IsEqualTo(CardNames.Library);
@@ -192,7 +186,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void We_can_create_theater()
         {
-            var theater = cardFactory.CreateTheater();
+            var theater = CardFactory.CreateTheater();
 
             Check.That(theater).IsInstanceOf<Building>();
             Check.That(theater.Name).IsEqualTo(CardNames.Theater);
@@ -205,7 +199,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void We_can_create_academy()
         {
-            var academy = cardFactory.CreateAcademy();
+            var academy = CardFactory.CreateAcademy();
 
             Check.That(academy).IsInstanceOf<Building>();
             Check.That(academy.Name).IsEqualTo(CardNames.Academy);
@@ -218,7 +212,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void We_can_create_potjemkin_village()
         {
-            var potjemkinVillage = cardFactory.CreatePotjemkinVillage();
+            var potjemkinVillage = CardFactory.CreatePotjemkinVillage();
 
             Check.That(potjemkinVillage).IsInstanceOf<Building>();
             Check.That(potjemkinVillage.Name).IsEqualTo(CardNames.PotjemkinVillage);
@@ -231,7 +225,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void We_can_create_warehouse()
         {
-            var warehouse = cardFactory.CreateWarehouse();
+            var warehouse = CardFactory.CreateWarehouse();
 
             Check.That(warehouse).IsInstanceOf<Building>();
             Check.That(warehouse.Name).IsEqualTo(CardNames.Warehouse);
@@ -244,7 +238,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void We_can_create_inn()
         {
-            var inn = cardFactory.CreateInn();
+            var inn = CardFactory.CreateInn();
 
             Check.That(inn).IsInstanceOf<Building>();
             Check.That(inn.Name).IsEqualTo(CardNames.Inn);
@@ -257,7 +251,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void We_can_create_observatory()
         {
-            var observatory = cardFactory.CreateObservatory();
+            var observatory = CardFactory.CreateObservatory();
 
             Check.That(observatory).IsInstanceOf<Observatory>();
             Check.That(observatory.Name).IsEqualTo(CardNames.Observatory);
@@ -271,7 +265,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void We_can_create_the_buildings_draw_pile()
         {
-            var buildingsDrawPile = cardFactory.CreateBuildingsDrawPile();
+            var buildingsDrawPile = CardFactory.CreateBuildingsDrawPile();
 
             Check.That(buildingsDrawPile).IsInstanceOf<DrawPile>();
             Check.That(buildingsDrawPile.Count).IsEqualTo(28);
@@ -293,7 +287,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void We_can_create_writer()
         {
-            var writer = cardFactory.CreateWriter();
+            var writer = CardFactory.CreateWriter();
 
             Check.That(writer).IsInstanceOf<Noble>();
             Check.That(writer.Name).IsEqualTo(CardNames.Writer);
@@ -306,7 +300,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void We_can_create_administrator()
         {
-            var administrator = cardFactory.CreateAdministrator();
+            var administrator = CardFactory.CreateAdministrator();
 
             Check.That(administrator).IsInstanceOf<Noble>();
             Check.That(administrator.Name).IsEqualTo(CardNames.Administrator);
@@ -319,7 +313,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void We_can_create_warehouse_manager()
         {
-            var warehouseManager = cardFactory.CreateWarehouseManager();
+            var warehouseManager = CardFactory.CreateWarehouseManager();
 
             Check.That(warehouseManager).IsInstanceOf<Noble>();
             Check.That(warehouseManager.Name).IsEqualTo(CardNames.WarehouseManager);
@@ -332,7 +326,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void We_can_create_secretary()
         {
-            var secretary = cardFactory.CreateSecretary();
+            var secretary = CardFactory.CreateSecretary();
 
             Check.That(secretary).IsInstanceOf<Noble>();
             Check.That(secretary.Name).IsEqualTo(CardNames.Secretary);
@@ -345,7 +339,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void We_can_create_controller()
         {
-            var controler = cardFactory.CreateControler();
+            var controler = CardFactory.CreateControler();
 
             Check.That(controler).IsInstanceOf<Noble>();
             Check.That(controler.Name).IsEqualTo(CardNames.Controller);
@@ -358,7 +352,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void We_can_create_judge()
         {
-            var judge = cardFactory.CreateJudge();
+            var judge = CardFactory.CreateJudge();
 
             Check.That(judge).IsInstanceOf<Noble>();
             Check.That(judge.Name).IsEqualTo(CardNames.Judge);
@@ -371,7 +365,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void We_can_create_mistress_of_ceremonies()
         {
-            var mistressOfCeremonies = cardFactory.CreateMistressOfCeremonies();
+            var mistressOfCeremonies = CardFactory.CreateMistressOfCeremonies();
 
             Check.That(mistressOfCeremonies).IsInstanceOf<Noble>();
             Check.That(mistressOfCeremonies.Name).IsEqualTo(CardNames.MistressOfCeremonies);
@@ -384,7 +378,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void We_can_create_the_nobles_draw_pile()
         {
-            var noblesDrawPile = cardFactory.CreateNoblesDrawPile();
+            var noblesDrawPile = CardFactory.CreateNoblesDrawPile();
 
             Check.That(noblesDrawPile).IsInstanceOf<DrawPile>();
             Check.That(noblesDrawPile.Count).IsEqualTo(27);
