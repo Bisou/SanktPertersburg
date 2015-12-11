@@ -32,10 +32,10 @@ namespace SanktPetersburg.Core
         private Player ProcessScoringPhase<T>(Player player) where T : Card
         {
             player.Coins += player.Cards.OfType<T>().Sum(card => card.Coins);
-            player.VictoryPoints += player.Cards.OfType<T>().Sum(card => card.Points);
+            player.VictoryPoints += player.Cards.OfType<T>().Sum(card => card.GetPoints());
             return player;
         }
-
+        
         public Player ProcessFinalScoringPhase(Player player)
         {
             player.VictoryPoints += CalculateFinalPointsForDistinctNobles(player);

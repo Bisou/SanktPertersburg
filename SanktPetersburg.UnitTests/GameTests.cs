@@ -35,7 +35,7 @@ namespace SanktPetersburg.UnitTests
                 BuildingsDrawPile = buildingsDrawPile,
                 NoblesDrawPile = noblesDrawPile,
                 CardsToBuy = new List<Card>(),
-                Players = new List<Player> { new Player { Cards = new List<Card>(), CardsInHand = new List<Card>()} },
+                Players = new List<Player> { new Player { Cards = new List<Card>(), CardsInHand = new List<Card>() } },
                 CurrentPlayer = 0
             };
         }
@@ -58,7 +58,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(game.Players.First().Cards.First().Name).IsEqualTo(CardNames.Academy);
             Check.That(game.Players.ElementAt(currentPlayer).Coins).Equals(7);
         }
-        
+
         [TestMethod]
         public void Player_can_take_a_card_in_hand()
         {
@@ -77,13 +77,13 @@ namespace SanktPetersburg.UnitTests
             Check.That(game.Players.First().CardsInHand.First().Name).IsEqualTo(CardNames.Academy);
             Check.That(game.Players.ElementAt(currentPlayer).Coins).Equals(30);
         }
-        
+
         [TestMethod]
         public void Player_can_play_a_card_from_his_hand()
         {
             var currentPlayer = game.CurrentPlayer;
             game.Players.ElementAt(currentPlayer).Coins = 30;
-            game.Players.ElementAt(currentPlayer).CardsInHand = new List<Card> { cardFactory.CreateMarket(), cardFactory.CreateWriter(), cardFactory.CreateLumberjack() }; 
+            game.Players.ElementAt(currentPlayer).CardsInHand = new List<Card> { cardFactory.CreateMarket(), cardFactory.CreateWriter(), cardFactory.CreateLumberjack() };
 
             game.CurrentPlayerPlaysCardFromHand(1);
 
@@ -96,7 +96,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(cardsPlayed.First().Name).IsEqualTo(CardNames.Writer);
             Check.That(game.Players.ElementAt(currentPlayer).Coins).Equals(26);
         }
-        
+
         [TestMethod]
         public void Player_can_buy_a_discounted_card()
         {
@@ -142,7 +142,7 @@ namespace SanktPetersburg.UnitTests
 
             Check.That(game.Players.ElementAt(playerId).HasPassed).IsTrue();
         }
-        
+
         [TestMethod]
         public void When_a_player_begins_his_turn_he_has_not_passed_yet()
         {
@@ -168,6 +168,68 @@ namespace SanktPetersburg.UnitTests
 
             game.CurrentPlayerBuysCard(0);
             Check.That(game.CurrentPlayer).IsEqualTo(0);
+        }
+
+        [TestMethod]
+        public void When_drawing_a_card_player_can_draw_from_the_craftmen_drawpile()
+        {
+            throw new NotImplementedException();
+        }
+
+        [TestMethod]
+        public void When_drawing_a_card_player_can_draw_from_the_buildings_drawpile()
+        {
+            throw new NotImplementedException();
+        }
+
+        [TestMethod]
+        public void When_drawing_a_card_player_can_draw_from_the_nobles_drawpile()
+        {
+            throw new NotImplementedException();
+        }
+
+        [TestMethod]
+        public void When_drawing_a_card_player_can_choose_to_play_the_drawn_card()
+        {
+            throw new NotImplementedException();
+        }
+
+        [TestMethod]
+        public void When_drawing_a_card_player_can_choose_to_take_the_drawn_card_in_hand()
+        {
+
+            throw new NotImplementedException();
+        }
+
+        [TestMethod]
+        public void When_drawing_a_card_player_can_choose_to_discard_the_drawn_card()
+        {
+            throw new NotImplementedException();
+        }
+
+        [TestMethod]
+        public void When_a_player_draws_a_card_it_uses_one_observatory()
+        {
+
+            throw new NotImplementedException();
+        }
+
+        [TestMethod]
+        public void When_a_player_draws_a_card_it_uses_only_one_observatory()
+        {
+
+            throw new NotImplementedException();
+        }
+
+        [TestMethod]
+        public void After_the_end_of_the_buildings_phase_an_used_observatory_becomes_unused()
+        {
+            game.CurrentPhase = GamePhases.Buildings;
+            game.Players.First().Cards = new List<Card> { cardFactory.CreateObservatory() };
+            (game.Players.First().Cards.Single() as Observatory).HasBeenUsed = true;
+            game.EndCurrentPhase();
+
+            Check.That((game.Players.First().Cards.Single() as Observatory).HasBeenUsed).IsFalse();
         }
 
         [TestMethod, Ignore]
@@ -249,7 +311,7 @@ namespace SanktPetersburg.UnitTests
         public void We_draw_only_buildings_cards_to_get_back_to_8_cards_at_the_end_of_the_craftsmen_phase()
         {
             game.CurrentPhase = GamePhases.Craftsmen;
-            game.CardsToBuy = fixture.CreateMany<Card>(2).ToList() ;
+            game.CardsToBuy = fixture.CreateMany<Card>(2).ToList();
 
             game.EndCurrentPhase();
 
@@ -481,17 +543,11 @@ namespace SanktPetersburg.UnitTests
         }
 
         [TestMethod]
-        public void A_used_observatory_is_unused_at_the_beginning_of_the_next_turn()
-        {
-            throw new NotImplementedException();
-        }
-
-        [TestMethod]
         public void We_draw_only_craftmen_cards_to_get_back_to_8_cards_at_the_end_of_the_nobles_phase()
         {
             game.CurrentPhase = GamePhases.Nobles;
             game.CardsToBuy = fixture.Build<Card>().With(card => card.IsDiscounted, false).CreateMany(2).ToList();
-            
+
             game.EndCurrentPhase();
 
             A.CallTo(() => craftmenDrawPile.DrawCard()).MustHaveHappened(Repeated.Exactly.Times(6));
@@ -504,8 +560,8 @@ namespace SanktPetersburg.UnitTests
         public void All_cards_to_buy_become_discounted_at_the_end_of_the_turn()
         {
             game.CurrentPhase = GamePhases.Nobles;
-            game.CardsToBuy = new List<Card>{ cardFactory.CreateLumberjack(), cardFactory.CreateHospital(), cardFactory.CreateAdministrator() };
-            
+            game.CardsToBuy = new List<Card> { cardFactory.CreateLumberjack(), cardFactory.CreateHospital(), cardFactory.CreateAdministrator() };
+
             game.EndCurrentPhase();
 
             Check.That(game.CardsToBuy).HasSize(8);
@@ -524,7 +580,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(game.CardsToBuy.Count(card => card.IsDiscounted)).IsEqualTo(0);
             Check.That(game.CardsToBuy).HasSize(8);
         }
-        
+
         [TestMethod]
         public void After_the_end_of_the_nobles_phase_no_player_has_already_passed()
         {

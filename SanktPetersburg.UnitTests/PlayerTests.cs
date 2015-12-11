@@ -304,46 +304,18 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void Player_with_an_observatory_can_draw_a_card()
         {
-            //on peut garder et payer, jeter, ou prendre en main
-            //dans ce cas, ça ne score pas
-            var card = player.DrawCard<Craftsman>();
-            throw new NotImplementedException();
+            player.Cards = new List<Card> { cardFactory.CreateObservatory() };
+
+            Check.That(player.CanDrawCard()).IsTrue();
         }
 
         [TestMethod]
         public void Player_without_an_observatory_cannot_draw_a_card()
         {
-            //on peut garder et payer, jeter, ou prendre en main
-            //dans ce cas, ça ne score pas
-            var card = player.DrawCard<Craftsman>();
-            throw new NotImplementedException();
-        }
+            player.Cards = new List<Card>();
 
-        [TestMethod]
-        public void Player_with_an_observatory_can_choose_to_play_the_drawn_card()
-        {
-            //on peut garder et payer, jeter, ou prendre en main
-            //dans ce cas, ça ne score pas
-            var card = player.DrawCard<Craftsman>();
-            throw new NotImplementedException();
+            Check.That(player.CanDrawCard()).IsFalse();
         }
-
-        [TestMethod]
-        public void Player_with_an_observatory_can_choose_to_take_the_drawn_card_in_hand()
-        {
-            //on peut garder et payer, jeter, ou prendre en main
-            //dans ce cas, ça ne score pas
-            var card = player.DrawCard<Craftsman>();
-            throw new NotImplementedException();
-        }
-    
-        [TestMethod]
-        public void Player_with_an_observatory_can_choose_to_discard_the_drawn_card()
-        {
-            //on peut garder et payer, jeter, ou prendre en main
-            //dans ce cas, ça ne score pas
-            var card = player.DrawCard<Craftsman>();
-            throw new NotImplementedException();
-        }
+        
     }
 }

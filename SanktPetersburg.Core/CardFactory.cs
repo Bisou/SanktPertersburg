@@ -221,9 +221,9 @@ namespace SanktPetersburg.Core
             };
         }
 
-        public Card CreateObservatory()
+        public Observatory CreateObservatory()
         {
-            return new Building
+            return new Observatory
             {
                 Price = 6,
                 Points = 1,

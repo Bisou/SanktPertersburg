@@ -224,7 +224,36 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void An_observatory_used_this_turn_does_not_score()
         {
-            throw new NotImplementedException();
+            var playerWithObservatory = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card> { cardFactory.CreateObservatory() },
+                CardsInHand = new List<Card>()
+            };
+            (playerWithObservatory.Cards.Single() as Observatory).HasBeenUsed = true;
+
+            playerWithObservatory = scoring.ProcessScoringPhase(playerWithObservatory, GamePhases.Buildings);
+
+            Check.That(playerWithObservatory.Coins).IsEqualTo(4);
+            Check.That(playerWithObservatory.VictoryPoints).IsEqualTo(6);
+        }
+
+        [TestMethod]
+        public void An_observatory_unused_this_turn_does_score()
+        {
+            var playerWithObservatory = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card> { cardFactory.CreateObservatory() },
+                CardsInHand = new List<Card>()
+            };
+
+            playerWithObservatory = scoring.ProcessScoringPhase(playerWithObservatory, GamePhases.Buildings);
+
+            Check.That(playerWithObservatory.Coins).IsEqualTo(4);
+            Check.That(playerWithObservatory.VictoryPoints).IsEqualTo(7);
         }
 
         [TestMethod]

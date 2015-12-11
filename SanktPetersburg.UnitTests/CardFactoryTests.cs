@@ -259,12 +259,13 @@ namespace SanktPetersburg.UnitTests
         {
             var observatory = cardFactory.CreateObservatory();
 
-            Check.That(observatory).IsInstanceOf<Building>();
+            Check.That(observatory).IsInstanceOf<Observatory>();
             Check.That(observatory.Name).IsEqualTo(CardNames.Observatory);
             Check.That(observatory.Price).IsEqualTo(6);
             Check.That(observatory.Points).IsEqualTo(1);
             Check.That(observatory.Coins).IsEqualTo(0);
             Check.That(observatory.IsDiscounted).IsFalse();
+            Check.That(observatory.HasBeenUsed).IsFalse();
         }
 
         [TestMethod]

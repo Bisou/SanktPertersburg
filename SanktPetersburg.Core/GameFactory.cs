@@ -3,9 +3,9 @@ using System.Collections.Generic;
 
 namespace SanktPetersburg.Core
 {
-    public class GameFactory
+    public static class GameFactory
     {
-        public Game CreateGame(int numberOfPlayers)
+        public static Game CreateGame(int numberOfPlayers)
         {
             if (NumberOfPlayersIsNotValid(numberOfPlayers))
             {

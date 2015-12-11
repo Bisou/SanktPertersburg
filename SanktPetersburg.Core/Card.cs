@@ -18,6 +18,11 @@
             }
             return string.Format("{0}: Price is {1}{2}, Gains are {3} coins and {4} points", Name, Price, discount, Coins, Points);
         }
+
+        public virtual int GetPoints()
+        {
+            return Points;
+        }
     }
 
 

@@ -105,5 +105,10 @@ namespace SanktPetersburg.Core
             throw new NotImplementedException();
 
         }
+
+        public bool CanDrawCard()
+        {
+            return Cards.Any(card => card.Name.Equals(CardNames.Observatory));
+        }
     }
 }
