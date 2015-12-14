@@ -48,6 +48,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="CardTypes.cs" />
     <Compile Include="GamePhases.cs" />
     <Compile Include="Noble.cs" />
     <Compile Include="Building.cs" />
@@ -58,6 +59,7 @@
     <Compile Include="Craftsman.cs" />
     <Compile Include="Game.cs" />
     <Compile Include="Observatory.cs" />
+    <Compile Include="PlayerAction.cs" />
     <Compile Include="PlayerFactory.cs" />
     <Compile Include="GameFactory.cs" />
     <Compile Include="Player.cs" />

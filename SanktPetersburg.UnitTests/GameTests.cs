@@ -34,7 +34,7 @@ namespace SanktPetersburg.UnitTests
                 NoblesDrawPile = noblesDrawPile,
                 CardsToBuy = new List<Card>(),
                 Players = new List<Player> { new Player { Cards = new List<Card>(), CardsInHand = new List<Card>() } },
-                CurrentPlayer = 0
+                CurrentPlayerId = 0
             };
         }
 
@@ -45,7 +45,7 @@ namespace SanktPetersburg.UnitTests
             game.CardsToBuy.Add(CardFactory.CreateMarket());
             game.CardsToBuy.Add(CardFactory.CreateWarehouse());
             game.CardsToBuy.Add(CardFactory.CreateAcademy());
-            var currentPlayer = game.CurrentPlayer;
+            var currentPlayer = game.CurrentPlayerId;
             game.Players.ElementAt(currentPlayer).Coins = 30;
 
             game.CurrentPlayerBuysCard(2);
@@ -63,7 +63,7 @@ namespace SanktPetersburg.UnitTests
             game.CardsToBuy.Add(CardFactory.CreateMarket());
             game.CardsToBuy.Add(CardFactory.CreateWarehouse());
             game.CardsToBuy.Add(CardFactory.CreateAcademy());
-            var currentPlayer = game.CurrentPlayer;
+            var currentPlayer = game.CurrentPlayerId;
             game.Players.ElementAt(currentPlayer).Coins = 30;
 
             game.CurrentPlayerTakesCardInHand(2);
@@ -79,7 +79,7 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void Player_can_play_a_card_from_his_hand()
         {
-            var currentPlayer = game.CurrentPlayer;
+            var currentPlayer = game.CurrentPlayerId;
             game.Players.ElementAt(currentPlayer).Coins = 30;
             game.Players.ElementAt(currentPlayer).CardsInHand = new List<Card> { CardFactory.CreateMarket(), CardFactory.CreateWriter(), CardFactory.CreateLumberjack() };
 
@@ -102,7 +102,7 @@ namespace SanktPetersburg.UnitTests
             game.CardsToBuy.Add(CardFactory.CreateWarehouse());
             game.CardsToBuy.Add(CardFactory.CreateAcademy());
             game.CardsToBuy.Single(card => card.Name.Equals(CardNames.Academy)).IsDiscounted = true;
-            var currentPlayer = game.CurrentPlayer;
+            var currentPlayer = game.CurrentPlayerId;
             game.Players.ElementAt(currentPlayer).Coins = 30;
 
             game.CurrentPlayerBuysCard(2);
@@ -132,7 +132,7 @@ namespace SanktPetersburg.UnitTests
         public void Player_can_pass()
         {
             game.Players = fixture.CreateMany<Player>().ToList();
-            var playerId = game.CurrentPlayer;
+            var playerId = game.CurrentPlayerId;
             game.Players.ElementAt(playerId).HasPassed = false;
 
             game.CurrentPlayerPasses();
@@ -144,7 +144,7 @@ namespace SanktPetersburg.UnitTests
         public void When_a_player_begins_his_turn_he_has_not_passed_yet()
         {
             game.Players = fixture.CreateMany<Player>(3).ToList();
-            game.CurrentPlayer = 2;
+            game.CurrentPlayerId = 2;
             game.Players.ElementAt(0).HasPassed = true;
 
             game.CurrentPlayerPasses();
@@ -156,50 +156,90 @@ namespace SanktPetersburg.UnitTests
         public void Current_player_changes_after_an_action()
         {
             game.Players = new List<Player> { new Player(), new Player { Cards = new List<Card>(), Coins = 23 } };
-            game.CurrentPlayer = 0;
+            game.CurrentPlayerId = 0;
             game.CardsToBuy = new List<Card> { new Card() };
-            game.Players.ElementAt(game.CurrentPlayer).HasPassed = false;
+            game.Players.ElementAt(game.CurrentPlayerId).HasPassed = false;
 
             game.CurrentPlayerPasses();
-            Check.That(game.CurrentPlayer).IsEqualTo(1);
+            Check.That(game.CurrentPlayerId).IsEqualTo(1);
 
             game.CurrentPlayerBuysCard(0);
-            Check.That(game.CurrentPlayer).IsEqualTo(0);
+            Check.That(game.CurrentPlayerId).IsEqualTo(0);
         }
 
         [TestMethod]
         public void When_drawing_a_card_player_can_draw_from_the_craftmen_drawpile()
         {
-            throw new NotImplementedException();
+            game.CurrentPhase = GamePhases.Buildings;
+            game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
+
+            game.CurrentPlayerUsesHisObservatory(() => CardTypes.Craftsmen, card => PlayerAction.Discard);
+
+            A.CallTo(() => craftmenDrawPile.DrawCard()).MustHaveHappened(Repeated.Exactly.Once);
         }
 
         [TestMethod]
         public void When_drawing_a_card_player_can_draw_from_the_buildings_drawpile()
         {
-            throw new NotImplementedException();
+            game.CurrentPhase = GamePhases.Buildings;
+            game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
+
+            game.CurrentPlayerUsesHisObservatory(() => CardTypes.Buildings, card => PlayerAction.Discard);
+
+            A.CallTo(() => buildingsDrawPile.DrawCard()).MustHaveHappened(Repeated.Exactly.Once);
         }
 
         [TestMethod]
         public void When_drawing_a_card_player_can_draw_from_the_nobles_drawpile()
         {
-            throw new NotImplementedException();
+            game.CurrentPhase = GamePhases.Buildings;
+            game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
+
+            game.CurrentPlayerUsesHisObservatory(() => CardTypes.Nobles, card => PlayerAction.Discard);
+
+            A.CallTo(() => noblesDrawPile.DrawCard()).MustHaveHappened(Repeated.Exactly.Once);
         }
 
         [TestMethod]
         public void When_drawing_a_card_player_can_choose_to_play_the_drawn_card()
         {
-            throw new NotImplementedException();
+            game.CurrentPhase = GamePhases.Buildings;
+            game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
+            game.Players.First().Coins = 5;
+            var playerId = game.CurrentPlayerId;
+            A.CallTo(() => craftmenDrawPile.DrawCard()).Returns(CardFactory.CreateLumberjack());
+
+            game.CurrentPlayerUsesHisObservatory(() => CardTypes.Craftsmen, card => PlayerAction.Play);
+
+            Check.That(game.Players.ElementAt(playerId).Cards).HasSize(2);
+            Check.That(game.Players.ElementAt(playerId).Coins).IsEqualTo(2);
         }
 
         [TestMethod]
         public void When_drawing_a_card_player_can_choose_to_take_the_drawn_card_in_hand()
         {
+            game.CurrentPhase = GamePhases.Buildings;
+            game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
+            game.Players.First().CardsInHand = new List<Card>();
+            var playerId = game.CurrentPlayerId;
 
-            throw new NotImplementedException();
+            game.CurrentPlayerUsesHisObservatory(() => CardTypes.Craftsmen, card => PlayerAction.Take);
+
+            Check.That(game.Players.ElementAt(playerId).CardsInHand).HasSize(1);
         }
 
         [TestMethod]
         public void When_drawing_a_card_player_can_choose_to_discard_the_drawn_card()
+        {
+            game.CurrentPhase = GamePhases.Buildings;
+            game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
+
+            Check.ThatCode(() => game.CurrentPlayerUsesHisObservatory(() => CardTypes.Craftsmen, card => PlayerAction.Discard)).DoesNotThrow();
+            //TODO: check that discard pile has grown
+        }
+
+        [TestMethod, Ignore]
+        public void Player_can_only_use_his_observatory_during_buildings_phase()
         {
             throw new NotImplementedException();
         }
@@ -207,15 +247,25 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void When_a_player_draws_a_card_it_uses_one_observatory()
         {
+            game.CurrentPhase = GamePhases.Buildings;
+            game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
 
-            throw new NotImplementedException();
+            game.CurrentPlayerUsesHisObservatory(() => CardTypes.Craftsmen, card => PlayerAction.Discard);
+
+            Check.That(game.Players.First().Cards.OfType<Observatory>().Any(observatory => observatory.HasBeenUsed))
+                .IsTrue();
         }
 
         [TestMethod]
         public void When_a_player_draws_a_card_it_uses_only_one_observatory()
         {
+            game.CurrentPhase = GamePhases.Buildings;
+            game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory(), CardFactory.CreateObservatory() };
 
-            throw new NotImplementedException();
+            game.CurrentPlayerUsesHisObservatory(() => CardTypes.Craftsmen, card => PlayerAction.Discard);
+
+            Check.That(game.Players.First().Cards.OfType<Observatory>().Count(observatory => observatory.HasBeenUsed))
+                .IsEqualTo(1);
         }
 
         [TestMethod]
@@ -223,11 +273,11 @@ namespace SanktPetersburg.UnitTests
         {
             game.CurrentPhase = GamePhases.Buildings;
             game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
-            (game.Players.First().Cards.Single() as Observatory).HasBeenUsed = true;
+            game.Players.First().Cards.OfType<Observatory>().Single().HasBeenUsed = true;
 
             game.EndCurrentPhase();
 
-            Check.That((game.Players.First().Cards.Single() as Observatory).HasBeenUsed).IsFalse();
+            Check.That(game.Players.First().Cards.OfType<Observatory>().Single().HasBeenUsed).IsFalse();
         }
 
         [TestMethod, Ignore]
@@ -259,6 +309,7 @@ namespace SanktPetersburg.UnitTests
         {
             game.CurrentPhase = GamePhases.Craftsmen;
             game.Players = new List<Player> { new Player(), new Player(), new Player() };
+            game.Players.ForEach(player => player.Cards = new List<Card>());
             game.EndCurrentPhase();
 
             A.CallTo(() => scoring.ProcessScoringPhase(A<Player>.Ignored, GamePhases.Craftsmen)).MustHaveHappened(Repeated.Exactly.Times(3));
@@ -335,7 +386,8 @@ namespace SanktPetersburg.UnitTests
         {
             game.Players = fixture.CreateMany<Player>(3).ToList();
             game.Players.Take(2).ToList().ForEach(player => player.HasPassed = true);
-            game.CurrentPlayer = 2;
+            game.Players.ForEach(player => player.Cards = new List<Card>());
+            game.CurrentPlayerId = 2;
             game.CurrentPhase = GamePhases.Craftsmen;
 
             game.CurrentPlayerPasses();
@@ -349,7 +401,7 @@ namespace SanktPetersburg.UnitTests
             game.Players = fixture.CreateMany<Player>(4).ToList();
             game.Players.Take(2).ToList().ForEach(player => player.HasPassed = true);
             game.Players.ElementAt(2).HasPassed = false;
-            game.CurrentPlayer = 3;
+            game.CurrentPlayerId = 3;
             game.CurrentPhase = GamePhases.Craftsmen;
 
             game.CurrentPlayerPasses();
@@ -376,6 +428,7 @@ namespace SanktPetersburg.UnitTests
         {
             game.CurrentPhase = GamePhases.Buildings;
             game.Players = new List<Player> { new Player(), new Player(), new Player(), new Player() };
+            game.Players.ForEach(player => player.Cards = new List<Card>());
             game.EndCurrentPhase();
 
             A.CallTo(() => scoring.ProcessScoringPhase(A<Player>.Ignored, GamePhases.Buildings)).MustHaveHappened(Repeated.Exactly.Times(4));
@@ -453,7 +506,8 @@ namespace SanktPetersburg.UnitTests
         {
             game.Players = fixture.CreateMany<Player>(3).ToList();
             game.Players.Take(2).ToList().ForEach(player => player.HasPassed = true);
-            game.CurrentPlayer = 2;
+            game.Players.ForEach(player => player.Cards = new List<Card>());
+            game.CurrentPlayerId = 2;
             game.CurrentPhase = GamePhases.Buildings;
 
             game.CurrentPlayerPasses();
@@ -467,7 +521,7 @@ namespace SanktPetersburg.UnitTests
             game.Players = fixture.CreateMany<Player>(4).ToList();
             game.Players.Take(2).ToList().ForEach(player => player.HasPassed = true);
             game.Players.ElementAt(2).HasPassed = false;
-            game.CurrentPlayer = 3;
+            game.CurrentPlayerId = 3;
             game.CurrentPhase = GamePhases.Buildings;
 
             game.CurrentPlayerPasses();
@@ -494,6 +548,7 @@ namespace SanktPetersburg.UnitTests
         {
             game.CurrentPhase = GamePhases.Nobles;
             game.Players = new List<Player> { new Player(), new Player() };
+            game.Players.ForEach(player => player.Cards = new List<Card>());
             game.EndCurrentPhase();
 
             A.CallTo(() => scoring.ProcessScoringPhase(A<Player>.Ignored, GamePhases.Nobles)).MustHaveHappened(Repeated.Exactly.Twice);
@@ -595,7 +650,8 @@ namespace SanktPetersburg.UnitTests
         {
             game.Players = fixture.CreateMany<Player>(3).ToList();
             game.Players.Take(2).ToList().ForEach(player => player.HasPassed = true);
-            game.CurrentPlayer = 2;
+            game.Players.ForEach(player => player.Cards = new List<Card>());
+            game.CurrentPlayerId = 2;
             game.CurrentPhase = GamePhases.Nobles;
 
             game.CurrentPlayerPasses();
@@ -609,7 +665,7 @@ namespace SanktPetersburg.UnitTests
             game.Players = fixture.CreateMany<Player>(4).ToList();
             game.Players.Take(2).ToList().ForEach(player => player.HasPassed = true);
             game.Players.ElementAt(2).HasPassed = false;
-            game.CurrentPlayer = 3;
+            game.CurrentPlayerId = 3;
             game.CurrentPhase = GamePhases.Nobles;
 
             game.CurrentPlayerPasses();
@@ -627,7 +683,9 @@ namespace SanktPetersburg.UnitTests
             game.CurrentPhase = GamePhases.Nobles;
             game.GameTurn = 3;
             game.Players = fixture.CreateMany<Player>(2).ToList();
+            game.Players.ForEach(player => player.Cards = new List<Card>());
             game.LastTurn = true;
+            A.CallTo(() => scoring.ProcessFinalScoringPhase(A<Player>.Ignored)).Returns(new Player { Cards = new List<Card>() });
 
             game.EndCurrentPhase();
 

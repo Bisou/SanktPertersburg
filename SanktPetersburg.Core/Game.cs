@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -14,7 +15,7 @@ namespace SanktPetersburg.Core
         internal GamePhases CurrentPhase;
         internal int GameTurn;
         internal IScoring scoring;
-        public int CurrentPlayer;
+        public int CurrentPlayerId;
         internal bool LastTurn;
 
         internal void EndCurrentPhase()
@@ -146,7 +147,7 @@ namespace SanktPetersburg.Core
         //sortir une classe actions?
         public void CurrentPlayerPasses()
         {
-            Players.ElementAt(CurrentPlayer).HasPassed = true;
+            Players.ElementAt(CurrentPlayerId).HasPassed = true;
             if (Players.TrueForAll(player => player.HasPassed))
             {
                 EndCurrentPhase();
@@ -157,19 +158,24 @@ namespace SanktPetersburg.Core
 
         private void ChangePlayer()
         {
-            CurrentPlayer++;
-            if (CurrentPlayer >= Players.Count)
+            CurrentPlayerId++;
+            if (CurrentPlayerId >= Players.Count)
             {
-                CurrentPlayer = 0;
+                CurrentPlayerId = 0;
             }
-            Players.ElementAt(CurrentPlayer).HasPassed = false;
+            Players.ElementAt(CurrentPlayerId).HasPassed = false;
         }
 
         public void CurrentPlayerBuysCard(int cardPosition)
         {
             var boughtCard = CardsToBuy.ElementAt(cardPosition);
             CardsToBuy.RemoveAt(cardPosition);
-            Players.ElementAt(CurrentPlayer).BuyCard(boughtCard);
+            CurrentPlayerBuysCard(boughtCard);
+        }
+
+        private void CurrentPlayerBuysCard(Card boughtCard)
+        {
+            Players.ElementAt(CurrentPlayerId).BuyCard(boughtCard);
             ChangePlayer();
         }
 
@@ -186,16 +192,69 @@ namespace SanktPetersburg.Core
 
         public void CurrentPlayerTakesCardInHand(int cardPosition)
         {
-            var boughtCard = CardsToBuy.ElementAt(cardPosition);
+            var card = CardsToBuy.ElementAt(cardPosition);
             CardsToBuy.RemoveAt(cardPosition);
-            Players.ElementAt(CurrentPlayer).TakeCardInHand(boughtCard);
+            CurrentPlayerTakesCardInHand(card);
+        }
+
+        private void CurrentPlayerTakesCardInHand(Card card)
+        {
+            Players.ElementAt(CurrentPlayerId).TakeCardInHand(card);
             ChangePlayer();
         }
 
         public void CurrentPlayerPlaysCardFromHand(int cardPosition)
         {
-            var cardToPlay = Players.ElementAt(CurrentPlayer).CardsInHand.ElementAt(cardPosition);
-            Players.ElementAt(CurrentPlayer).PlayCardFromHand(cardToPlay);
+            var cardToPlay = Players.ElementAt(CurrentPlayerId).CardsInHand.ElementAt(cardPosition);
+            Players.ElementAt(CurrentPlayerId).PlayCardFromHand(cardToPlay);
+        }
+        
+        public void CurrentPlayerUsesHisObservatory(Func<CardTypes> chooseDrawPile, Func<Card, PlayerAction> chooseActionForDrawnCard)
+        {
+            var cardType = chooseDrawPile();
+            var cardDrawn = DrawCardOfTheChoosenType(cardType);
+
+            if (cardDrawn == null)
+            {
+                throw new ApplicationException("This draw pile is empty!");
+            }
+
+            var action = chooseActionForDrawnCard(cardDrawn);
+            CurrentPlayerPerformsAction(action, cardDrawn);
+            Players.ElementAt(CurrentPlayerId).Cards.OfType<Observatory>().First().HasBeenUsed = true;
+        }
+
+        private Card DrawCardOfTheChoosenType(CardTypes cardType)
+        {
+            Card cardDrawn = null;
+            switch (cardType)
+            {
+                case CardTypes.Craftsmen:
+                    cardDrawn = CraftsmenDrawPile.DrawCard();
+                    break;
+                case CardTypes.Buildings:
+                    cardDrawn = BuildingsDrawPile.DrawCard();
+                    break;
+                case CardTypes.Nobles:
+                    cardDrawn = NoblesDrawPile.DrawCard();
+                    break;
+            }
+            return cardDrawn;
+        }
+
+        private void CurrentPlayerPerformsAction(PlayerAction action, Card cardDrawn)
+        {
+            switch (action)
+            {
+                case PlayerAction.Discard:
+                    break;
+                case PlayerAction.Play:
+                    CurrentPlayerBuysCard(cardDrawn);
+                    break;
+                case PlayerAction.Take:
+                    CurrentPlayerTakesCardInHand(cardDrawn);
+                    break;
+            }
         }
     }
 }

@@ -1,11 +1,11 @@
 ﻿using System;
 using System.Linq;
+using System.Text;
 using SanktPetersburg.Core;
 
 namespace SanktPetersburg.ConsoleApplication
 {
-    //TODO: replace white with grey for player actions
-    //text color = phase
+
     class Program
     {
         static void Main(string[] args)
@@ -17,7 +17,7 @@ namespace SanktPetersburg.ConsoleApplication
             while (true)
             {
                 DisplayGame(game);
-                AskForAction();
+                AskForAction(game.Players.ElementAt(game.CurrentPlayerId));
                 var action = Console.ReadLine();
                 PlayAction(game, action);
             }
@@ -38,6 +38,12 @@ namespace SanktPetersburg.ConsoleApplication
                 WriteAction("You passed");
                 return;
             }
+            if (action == "Draw")
+            {
+                game.CurrentPlayerUsesHisObservatory(ChooseDrawPile, ChooseActionForDrawnCard);
+                WriteAction("You used your observatory");
+                return;
+            }
             if (action.StartsWith("Buy"))
             {
                 var cardIdText = action.Substring(4);
@@ -49,7 +55,6 @@ namespace SanktPetersburg.ConsoleApplication
                         var cardName = game.CardsToBuy.ElementAt(cardId - 1).Name;
                         game.CurrentPlayerBuysCard(cardId - 1);
                         WriteAction(string.Format("You bought a {0}", cardName));
-
                     }
                     catch (ApplicationException exception)
                     {
@@ -104,7 +109,7 @@ namespace SanktPetersburg.ConsoleApplication
                 {
                     try
                     {
-                        var cardName = game.Players.ElementAt(game.CurrentPlayer).CardsInHand.ElementAt(cardId - 1).Name;
+                        var cardName = game.Players.ElementAt(game.CurrentPlayerId).CardsInHand.ElementAt(cardId - 1).Name;
                         game.CurrentPlayerPlaysCardFromHand(cardId - 1);
                         WriteAction(string.Format("You played a {0} from your hand", cardName));
                     }
@@ -127,6 +132,49 @@ namespace SanktPetersburg.ConsoleApplication
             WriteError("I did not understand what you wanted to do. Please try again");
         }
 
+        private static PlayerAction ChooseActionForDrawnCard(Card card)
+        {
+            while (true)
+            {
+                WriteAction(string.Format("You drew a {0}", card));
+                WriteAction("What do you want to do with it? Type 'Buy' to buy it. Type 'Take' to take it in hand. Type 'Discard' to discard it.");
+                var action = Console.ReadLine();
+                switch (action.Trim())
+                {
+                    case "Buy":
+                        return PlayerAction.Play;
+                    case "Take":
+                        return PlayerAction.Take;
+                    case "Discard":
+                        return PlayerAction.Discard;
+                    default:
+                        WriteError("I did not understand what you wanted to do with the drawn card. Please try again");
+                        break;
+                } 
+            }
+        }
+
+        private static CardTypes ChooseDrawPile()
+        {
+            while (true)
+            {
+                WriteAction("From which pile do yo uwant to draw your card? Type 'Craftmen', 'Buildings' or 'Nobles'.");
+                var drawPile = Console.ReadLine();
+                switch (drawPile.Trim())
+                {
+                    case "Craftmen":
+                        return CardTypes.Craftsmen;
+                    case "Buildings":
+                        return CardTypes.Buildings;
+                    case "Nobles":
+                        return CardTypes.Nobles;
+                    default:
+                        WriteError("I did not understand from which draw pile you wanted to draw. Please try again");
+                        break;
+                } 
+            }
+        }
+
         private static void WriteError(string error)
         {
             Console.ForegroundColor = ConsoleColor.Red;
@@ -139,9 +187,17 @@ namespace SanktPetersburg.ConsoleApplication
             Console.WriteLine(action);
         }
 
-        private static void AskForAction()
+        private static void AskForAction(Player player)
         {
-            WriteAction("What do you want to do? Type 'Pass' for passing. Type 'Buy #' to buy the card number #. Type 'Take #' to take the card number # in hand. Type 'Play #' to play the card number # from your hand.");
+            var possibleActions = new StringBuilder();
+            possibleActions.Append("What do you want to do? ");
+            possibleActions.Append(
+                "Type 'Pass' for passing. Type 'Buy #' to buy the card number #. Type 'Take #' to take the card number # in hand. Type 'Play #' to play the card number # from your hand.");
+            if (player.CanDrawCard())
+            {
+                possibleActions.Append(" Type 'Draw' to use your oObservatory.");
+            }
+            WriteAction(possibleActions.ToString());
         }
 
         private static Game CreateGame()
@@ -171,8 +227,8 @@ namespace SanktPetersburg.ConsoleApplication
             Console.WriteLine("We have {0} players", game.Players.Count);
             Console.WriteLine("We are in the {0} phase", game.GetPhase());
             Console.WriteLine("We have {0} cards to buy", game.CardsToBuy.Count);
-            Console.WriteLine("CurrentPlayer is {0}", game.Players.ElementAt(game.CurrentPlayer));
-            int cardId = 1;
+            Console.WriteLine("CurrentPlayer is {0}", game.Players.ElementAt(game.CurrentPlayerId));
+            var cardId = 1;
             game.CardsToBuy.ForEach(card => DisplayCard(card, ref cardId));
         }
 
@@ -197,7 +253,5 @@ namespace SanktPetersburg.ConsoleApplication
             cardId++;
         }
 
-        //TODO: display cards in hand
-        //TODO: play card from hand
     }
 }

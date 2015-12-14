@@ -100,12 +100,6 @@ namespace SanktPetersburg.Core
             CardsInHand.Remove(card);
         }
 
-        public Card DrawCard<T>()
-        {
-            throw new NotImplementedException();
-
-        }
-
         public bool CanDrawCard()
         {
             return Cards.Any(card => card.Name.Equals(CardNames.Observatory));
