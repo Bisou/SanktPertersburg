@@ -7,11 +7,14 @@ namespace SanktPetersburg.Core
     public interface IDrawPile
     {
         Card DrawCard();
+        event EventHandler IsEmpty;
+        void AddCard(Card card);
     }
 
     public class DrawPile : IDrawPile
     {
         internal readonly List<Card> Cards = new List<Card>();
+        public event EventHandler IsEmpty;
 
         //Lookatallcards (for extension when looking in discard pile)
 
@@ -29,13 +32,25 @@ namespace SanktPetersburg.Core
         {
             if (Count == 0)
             {                
-                return null;
+                throw new ApplicationException("the draw pile is empty");
             }
             var random = new Random();
             var cardId = random.Next(Count);
             var card = Cards.ElementAt(cardId);
             Cards.RemoveAt(cardId);
+            if (Count == 0)
+            {
+                RaiseIsEmptyEvent();
+            }
             return card;
+        }
+
+        private void RaiseIsEmptyEvent()
+        {
+            if (IsEmpty != null)
+            {
+                IsEmpty(this, EventArgs.Empty);
+            }
         }
     }
 }

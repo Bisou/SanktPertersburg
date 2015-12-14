@@ -22,11 +22,9 @@ namespace SanktPetersburg.Core
             };
 
             AddPlayers(numberOfPlayers, game);
-
             AddCards(game);
-
             DrawFirstCards(numberOfPlayers, game);
-
+            game.Start();
             return game;
         }
 

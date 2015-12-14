@@ -303,7 +303,17 @@ namespace SanktPetersburg.UnitTests
         {
             player.Cards = new List<Card> { CardFactory.CreateObservatory() };
 
-            Check.That(player.CanDrawCard()).IsTrue();
+            Check.That(player.CanUseObservatory()).IsTrue();
+        }
+        
+        [TestMethod]
+        public void Player_with_an_used_observatory_cannot_draw_a_card()
+        {
+            var observatory = CardFactory.CreateObservatory();
+            observatory.HasBeenUsed = true;
+            player.Cards = new List<Card> { observatory };
+
+            Check.That(player.CanUseObservatory()).IsFalse();
         }
 
         [TestMethod]
@@ -311,7 +321,7 @@ namespace SanktPetersburg.UnitTests
         {
             player.Cards = new List<Card>();
 
-            Check.That(player.CanDrawCard()).IsFalse();
+            Check.That(player.CanUseObservatory()).IsFalse();
         }
         
     }

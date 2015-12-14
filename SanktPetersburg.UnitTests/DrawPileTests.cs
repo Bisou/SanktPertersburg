@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using NFluent;
@@ -10,10 +11,12 @@ namespace SanktPetersburg.UnitTests
     public class DrawPileTests
     {
         private DrawPile drawPile;
+        private bool eventRaised;
 
         public DrawPileTests()
         {
             drawPile = CardFactory.CreateCraftsmenDrawPile();
+            eventRaised = false;
         }
 
         [TestMethod]
@@ -58,9 +61,24 @@ namespace SanktPetersburg.UnitTests
         {
             drawPile = new DrawPile();
 
-            var card = drawPile.DrawCard();
+            Check.ThatCode(() => drawPile.DrawCard()).Throws<ApplicationException>();
+        }
 
-            Check.That(card).IsNull();
+        [TestMethod]
+        public void Drawing_the_last_card_raises_the_is_empty_event()
+        {
+            drawPile = new DrawPile();
+            drawPile.AddCard(CardFactory.CreateLumberjack());
+            drawPile.IsEmpty += CatchIsEmptyEvent;
+
+            drawPile.DrawCard();
+
+            Check.That(eventRaised).IsTrue();
+        }
+
+        private void CatchIsEmptyEvent(object sender, EventArgs e)
+        {
+            eventRaised = true;
         }
     }
 }

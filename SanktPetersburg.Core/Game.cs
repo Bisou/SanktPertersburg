@@ -44,9 +44,16 @@ namespace SanktPetersburg.Core
 
         private void RefillCardsToBuy()
         {
-            for (int i = CardsToBuy.Count; i < MaxNumberOfCardsToBuy; i++)
+            try
             {
-                DrawACardToBuy();
+                for (int i = CardsToBuy.Count; i < MaxNumberOfCardsToBuy; i++)
+                {
+                    DrawACardToBuy();
+                }
+            }
+            catch (ApplicationException exception)
+            {
+                //No more cards to draw
             }
         }
 
@@ -64,17 +71,8 @@ namespace SanktPetersburg.Core
                     DrawANobleToBuy();
                     break;
             }
-            CheckIfOneDrawPileIsEmpty();
         }
-
-        private void CheckIfOneDrawPileIsEmpty()
-        {
-            if (CardsToBuy.Last() == null)
-            {
-                LastTurn = true;
-            }
-        }
-
+        
         private void DrawACraftsmanToBuy()
         {
             CardsToBuy.Add(CraftsmenDrawPile.DrawCard());
@@ -214,13 +212,19 @@ namespace SanktPetersburg.Core
             var cardType = chooseDrawPile();
             var cardDrawn = DrawCardOfTheChoosenType(cardType);
 
-            if (cardDrawn == null)
+            while (true)
             {
-                throw new ApplicationException("This draw pile is empty!");
+                try
+                {
+                    var action = chooseActionForDrawnCard(cardDrawn);
+                    CurrentPlayerPerformsAction(action, cardDrawn);
+                    break;
+                }
+                catch (Exception)
+                {
+                    //Pas génial ça
+                }
             }
-
-            var action = chooseActionForDrawnCard(cardDrawn);
-            CurrentPlayerPerformsAction(action, cardDrawn);
             Players.ElementAt(CurrentPlayerId).Cards.OfType<Observatory>().First().HasBeenUsed = true;
         }
 
@@ -255,6 +259,18 @@ namespace SanktPetersburg.Core
                     CurrentPlayerTakesCardInHand(cardDrawn);
                     break;
             }
+        }
+
+        public void Start()
+        {
+            CraftsmenDrawPile.IsEmpty += OneDrawPileIsEmpty;
+            BuildingsDrawPile.IsEmpty += OneDrawPileIsEmpty;
+            NoblesDrawPile.IsEmpty += OneDrawPileIsEmpty;
+        }
+
+        private void OneDrawPileIsEmpty(object sender, EventArgs e)
+        {
+            LastTurn = true;
         }
     }
 }

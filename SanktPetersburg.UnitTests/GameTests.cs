@@ -699,6 +699,8 @@ namespace SanktPetersburg.UnitTests
             game.CurrentPhase = GamePhases.Craftsmen;
             game.LastTurn = false;
             game.CraftsmenDrawPile = new DrawPile();
+            game.CraftsmenDrawPile.AddCard(CardFactory.CreateLumberjack());
+            game.Start();
 
             game.DrawACardToBuy();
 

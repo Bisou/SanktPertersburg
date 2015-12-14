@@ -259,6 +259,16 @@ namespace SanktPetersburg.UnitTests
         public void Warehouse_allows_to_pay_to_score_points_during_buildings_scoring()
         {
             //TODO: warehouse, on paye 2 sous pour 1 point (max 5)
+            var playerWithWarehouse = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card> { CardFactory.CreateWarehouse() },
+                CardsInHand = new List<Card>()
+            };
+
+            playerWithWarehouse = scoring.ProcessScoringPhase(playerWithWarehouse, GamePhases.Buildings);
+
             throw new NotImplementedException();
         }
 

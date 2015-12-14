@@ -193,9 +193,9 @@ namespace SanktPetersburg.ConsoleApplication
             possibleActions.Append("What do you want to do? ");
             possibleActions.Append(
                 "Type 'Pass' for passing. Type 'Buy #' to buy the card number #. Type 'Take #' to take the card number # in hand. Type 'Play #' to play the card number # from your hand.");
-            if (player.CanDrawCard())
+            if (player.CanUseObservatory())
             {
-                possibleActions.Append(" Type 'Draw' to use your oObservatory.");
+                possibleActions.Append(" Type 'Draw' to use your Observatory.");
             }
             WriteAction(possibleActions.ToString());
         }
