@@ -7,7 +7,7 @@ namespace SanktPetersburg.Core
     public class Game
     {
         private const int MaxNumberOfCardsToBuy = 8;
-        public List<Player> Players;
+        internal List<Player> Players;
         public IDrawPile CraftsmenDrawPile;
         public IDrawPile BuildingsDrawPile;
         public IDrawPile NoblesDrawPile;
@@ -17,6 +17,27 @@ namespace SanktPetersburg.Core
         internal IScoring scoring;
         public int CurrentPlayerId;
         internal bool LastTurn;
+
+        public int NumberOfPlayers
+        {
+            get
+            {
+                return Players.Count;
+            } 
+        }
+
+        public Player CurrentPlayer
+        {
+            get
+            {
+                return Players.ElementAt(CurrentPlayerId);
+            } 
+        }
+
+        public Player GetPlayer(int playerId)
+        {
+            return Players.ElementAt(playerId);
+        }
 
         internal void EndCurrentPhase()
         {
@@ -145,7 +166,7 @@ namespace SanktPetersburg.Core
         //sortir une classe actions?
         public void CurrentPlayerPasses()
         {
-            Players.ElementAt(CurrentPlayerId).HasPassed = true;
+            CurrentPlayer.HasPassed = true;
             if (Players.TrueForAll(player => player.HasPassed))
             {
                 EndCurrentPhase();
@@ -161,7 +182,7 @@ namespace SanktPetersburg.Core
             {
                 CurrentPlayerId = 0;
             }
-            Players.ElementAt(CurrentPlayerId).HasPassed = false;
+            CurrentPlayer.HasPassed = false;
         }
 
         public void CurrentPlayerBuysCard(int cardPosition)
@@ -173,7 +194,7 @@ namespace SanktPetersburg.Core
 
         private void CurrentPlayerBuysCard(Card boughtCard)
         {
-            Players.ElementAt(CurrentPlayerId).BuyCard(boughtCard);
+            CurrentPlayer.BuyCard(boughtCard);
             ChangePlayer();
         }
 
@@ -197,14 +218,14 @@ namespace SanktPetersburg.Core
 
         private void CurrentPlayerTakesCardInHand(Card card)
         {
-            Players.ElementAt(CurrentPlayerId).TakeCardInHand(card);
+            CurrentPlayer.TakeCardInHand(card);
             ChangePlayer();
         }
 
         public void CurrentPlayerPlaysCardFromHand(int cardPosition)
         {
-            var cardToPlay = Players.ElementAt(CurrentPlayerId).CardsInHand.ElementAt(cardPosition);
-            Players.ElementAt(CurrentPlayerId).PlayCardFromHand(cardToPlay);
+            var cardToPlay = CurrentPlayer.CardsInHand.ElementAt(cardPosition);
+            CurrentPlayer.PlayCardFromHand(cardToPlay);
         }
         
         public void CurrentPlayerUsesHisObservatory(Func<CardTypes> chooseDrawPile, Func<Card, PlayerAction> chooseActionForDrawnCard)
@@ -225,7 +246,7 @@ namespace SanktPetersburg.Core
                     //Pas génial ça
                 }
             }
-            Players.ElementAt(CurrentPlayerId).Cards.OfType<Observatory>().First().HasBeenUsed = true;
+            CurrentPlayer.Cards.OfType<Observatory>().First().HasBeenUsed = true;
         }
 
         private Card DrawCardOfTheChoosenType(CardTypes cardType)

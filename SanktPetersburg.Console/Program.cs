@@ -17,7 +17,7 @@ namespace SanktPetersburg.ConsoleApplication
             while (true)
             {
                 DisplayGame(game);
-                AskForAction(game.Players.ElementAt(game.CurrentPlayerId));
+                AskForAction(game.CurrentPlayer);
                 var action = Console.ReadLine();
                 PlayAction(game, action);
             }
@@ -109,7 +109,7 @@ namespace SanktPetersburg.ConsoleApplication
                 {
                     try
                     {
-                        var cardName = game.Players.ElementAt(game.CurrentPlayerId).CardsInHand.ElementAt(cardId - 1).Name;
+                        var cardName = game.CurrentPlayer.CardsInHand.ElementAt(cardId - 1).Name;
                         game.CurrentPlayerPlaysCardFromHand(cardId - 1);
                         WriteAction(string.Format("You played a {0} from your hand", cardName));
                     }
@@ -224,10 +224,10 @@ namespace SanktPetersburg.ConsoleApplication
         private static void DisplayGame(Game game)
         {
             Console.ForegroundColor = GetPhaseColor(game.GetPhase());
-            Console.WriteLine("We have {0} players", game.Players.Count);
+            Console.WriteLine("We have {0} players", game.NumberOfPlayers);
             Console.WriteLine("We are in the {0} phase", game.GetPhase());
             Console.WriteLine("We have {0} cards to buy", game.CardsToBuy.Count);
-            Console.WriteLine("CurrentPlayer is {0}", game.Players.ElementAt(game.CurrentPlayerId));
+            Console.WriteLine("CurrentPlayer is {0}", game.CurrentPlayer);
             var cardId = 1;
             game.CardsToBuy.ForEach(card => DisplayCard(card, ref cardId));
         }

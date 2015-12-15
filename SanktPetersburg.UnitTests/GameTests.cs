@@ -46,7 +46,7 @@ namespace SanktPetersburg.UnitTests
             game.CardsToBuy.Add(CardFactory.CreateWarehouse());
             game.CardsToBuy.Add(CardFactory.CreateAcademy());
             var currentPlayer = game.CurrentPlayerId;
-            game.Players.ElementAt(currentPlayer).Coins = 30;
+            game.CurrentPlayer.Coins = 30;
 
             game.CurrentPlayerBuysCard(2);
 
@@ -54,7 +54,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(game.CardsToBuy.Any(card => card.Name.Equals(CardNames.Academy))).IsFalse();
             Check.That(game.Players.First().Cards).HasSize(1);
             Check.That(game.Players.First().Cards.First().Name).IsEqualTo(CardNames.Academy);
-            Check.That(game.Players.ElementAt(currentPlayer).Coins).Equals(7);
+            Check.That(game.GetPlayer(currentPlayer).Coins).Equals(7);
         }
 
         [TestMethod]
@@ -64,7 +64,7 @@ namespace SanktPetersburg.UnitTests
             game.CardsToBuy.Add(CardFactory.CreateWarehouse());
             game.CardsToBuy.Add(CardFactory.CreateAcademy());
             var currentPlayer = game.CurrentPlayerId;
-            game.Players.ElementAt(currentPlayer).Coins = 30;
+            game.CurrentPlayer.Coins = 30;
 
             game.CurrentPlayerTakesCardInHand(2);
 
@@ -73,26 +73,26 @@ namespace SanktPetersburg.UnitTests
             Check.That(game.Players.First().Cards).HasSize(0);
             Check.That(game.Players.First().CardsInHand).HasSize(1);
             Check.That(game.Players.First().CardsInHand.First().Name).IsEqualTo(CardNames.Academy);
-            Check.That(game.Players.ElementAt(currentPlayer).Coins).Equals(30);
+            Check.That(game.GetPlayer(currentPlayer).Coins).Equals(30);
         }
 
         [TestMethod]
         public void Player_can_play_a_card_from_his_hand()
         {
             var currentPlayer = game.CurrentPlayerId;
-            game.Players.ElementAt(currentPlayer).Coins = 30;
-            game.Players.ElementAt(currentPlayer).CardsInHand = new List<Card> { CardFactory.CreateMarket(), CardFactory.CreateWriter(), CardFactory.CreateLumberjack() };
+            game.CurrentPlayer.Coins = 30;
+            game.CurrentPlayer.CardsInHand = new List<Card> { CardFactory.CreateMarket(), CardFactory.CreateWriter(), CardFactory.CreateLumberjack() };
 
             game.CurrentPlayerPlaysCardFromHand(1);
 
-            var cardsStillInHand = game.Players.ElementAt(currentPlayer).CardsInHand;
-            var cardsPlayed = game.Players.ElementAt(currentPlayer).Cards;
+            var cardsStillInHand = game.GetPlayer(currentPlayer).CardsInHand;
+            var cardsPlayed = game.GetPlayer(currentPlayer).Cards;
             Check.That(cardsStillInHand).HasSize(2);
             Check.That(cardsStillInHand.Any(card => card.Name.Equals(CardNames.Writer))).IsFalse();
             Check.That(cardsPlayed).HasSize(1);
             Check.That(cardsStillInHand).HasSize(2);
             Check.That(cardsPlayed.First().Name).IsEqualTo(CardNames.Writer);
-            Check.That(game.Players.ElementAt(currentPlayer).Coins).Equals(26);
+            Check.That(game.GetPlayer(currentPlayer).Coins).Equals(26);
         }
 
         [TestMethod]
@@ -103,7 +103,7 @@ namespace SanktPetersburg.UnitTests
             game.CardsToBuy.Add(CardFactory.CreateAcademy());
             game.CardsToBuy.Single(card => card.Name.Equals(CardNames.Academy)).IsDiscounted = true;
             var currentPlayer = game.CurrentPlayerId;
-            game.Players.ElementAt(currentPlayer).Coins = 30;
+            game.CurrentPlayer.Coins = 30;
 
             game.CurrentPlayerBuysCard(2);
 
@@ -111,7 +111,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(game.CardsToBuy.Any(card => card.Name.Equals(CardNames.Academy))).IsFalse();
             Check.That(game.Players.First().Cards).HasSize(1);
             Check.That(game.Players.First().Cards.First().Name).IsEqualTo(CardNames.Academy);
-            Check.That(game.Players.ElementAt(currentPlayer).Coins).Equals(8);
+            Check.That(game.GetPlayer(currentPlayer).Coins).Equals(8);
         }
 
         [TestMethod]
@@ -133,11 +133,11 @@ namespace SanktPetersburg.UnitTests
         {
             game.Players = fixture.CreateMany<Player>().ToList();
             var playerId = game.CurrentPlayerId;
-            game.Players.ElementAt(playerId).HasPassed = false;
+            game.CurrentPlayer.HasPassed = false;
 
             game.CurrentPlayerPasses();
 
-            Check.That(game.Players.ElementAt(playerId).HasPassed).IsTrue();
+            Check.That(game.GetPlayer(playerId).HasPassed).IsTrue();
         }
 
         [TestMethod]
@@ -145,11 +145,11 @@ namespace SanktPetersburg.UnitTests
         {
             game.Players = fixture.CreateMany<Player>(3).ToList();
             game.CurrentPlayerId = 2;
-            game.Players.ElementAt(0).HasPassed = true;
+            game.GetPlayer(0).HasPassed = true;
 
             game.CurrentPlayerPasses();
 
-            Check.That(game.Players.ElementAt(0).HasPassed).IsFalse();
+            Check.That(game.GetPlayer(0).HasPassed).IsFalse();
         }
 
         [TestMethod]
@@ -158,7 +158,7 @@ namespace SanktPetersburg.UnitTests
             game.Players = new List<Player> { new Player(), new Player { Cards = new List<Card>(), Coins = 23 } };
             game.CurrentPlayerId = 0;
             game.CardsToBuy = new List<Card> { new Card() };
-            game.Players.ElementAt(game.CurrentPlayerId).HasPassed = false;
+            game.CurrentPlayer.HasPassed = false;
 
             game.CurrentPlayerPasses();
             Check.That(game.CurrentPlayerId).IsEqualTo(1);
@@ -211,8 +211,8 @@ namespace SanktPetersburg.UnitTests
 
             game.CurrentPlayerUsesHisObservatory(() => CardTypes.Craftsmen, card => PlayerAction.Play);
 
-            Check.That(game.Players.ElementAt(playerId).Cards).HasSize(2);
-            Check.That(game.Players.ElementAt(playerId).Coins).IsEqualTo(2);
+            Check.That(game.GetPlayer(playerId).Cards).HasSize(2);
+            Check.That(game.GetPlayer(playerId).Coins).IsEqualTo(2);
         }
 
         [TestMethod]
@@ -225,7 +225,7 @@ namespace SanktPetersburg.UnitTests
 
             game.CurrentPlayerUsesHisObservatory(() => CardTypes.Craftsmen, card => PlayerAction.Take);
 
-            Check.That(game.Players.ElementAt(playerId).CardsInHand).HasSize(1);
+            Check.That(game.GetPlayer(playerId).CardsInHand).HasSize(1);
         }
 
         [TestMethod]
@@ -400,7 +400,7 @@ namespace SanktPetersburg.UnitTests
         {
             game.Players = fixture.CreateMany<Player>(4).ToList();
             game.Players.Take(2).ToList().ForEach(player => player.HasPassed = true);
-            game.Players.ElementAt(2).HasPassed = false;
+            game.GetPlayer(2).HasPassed = false;
             game.CurrentPlayerId = 3;
             game.CurrentPhase = GamePhases.Craftsmen;
 
@@ -520,7 +520,7 @@ namespace SanktPetersburg.UnitTests
         {
             game.Players = fixture.CreateMany<Player>(4).ToList();
             game.Players.Take(2).ToList().ForEach(player => player.HasPassed = true);
-            game.Players.ElementAt(2).HasPassed = false;
+            game.GetPlayer(2).HasPassed = false;
             game.CurrentPlayerId = 3;
             game.CurrentPhase = GamePhases.Buildings;
 
@@ -664,7 +664,7 @@ namespace SanktPetersburg.UnitTests
         {
             game.Players = fixture.CreateMany<Player>(4).ToList();
             game.Players.Take(2).ToList().ForEach(player => player.HasPassed = true);
-            game.Players.ElementAt(2).HasPassed = false;
+            game.GetPlayer(2).HasPassed = false;
             game.CurrentPlayerId = 3;
             game.CurrentPhase = GamePhases.Nobles;
 
