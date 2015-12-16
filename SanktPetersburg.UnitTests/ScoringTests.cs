@@ -193,7 +193,7 @@ namespace SanktPetersburg.UnitTests
             {
                 Coins = 4,
                 VictoryPoints = 6,
-                Cards = new List<Card> { CardFactory.CreateMarket(), new Building{ Coins = 6 } },
+                Cards = new List<Card> { CardFactory.CreateMarket(), new Building{ Coins = 6, Name = "Fake Building"} },
                 CardsInHand = new List<Card>()
             };
 
@@ -258,7 +258,6 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void Warehouse_allows_to_pay_to_score_points_during_buildings_scoring()
         {
-            //TODO: warehouse, on paye 2 sous pour 1 point (max 5)
             var playerWithWarehouse = new Player
             {
                 Coins = 4,
@@ -267,16 +266,157 @@ namespace SanktPetersburg.UnitTests
                 CardsInHand = new List<Card>()
             };
 
+            scoring.InitializeWarehouseScoring(() => 2);
+
             playerWithWarehouse = scoring.ProcessScoringPhase(playerWithWarehouse, GamePhases.Buildings);
 
-            throw new NotImplementedException();
+            Check.That(playerWithWarehouse.Coins).IsEqualTo(0);
+            Check.That(playerWithWarehouse.VictoryPoints).IsEqualTo(8);
         }
 
         [TestMethod]
-        public void Warehouse_payment_is_limited_to_10_coins()
+        public void Warehouse_payment_can_go_up_to_5_points()
         {
-            //TODO: warehouse, on paye 2 sous pour 1 point (max 5)
-            throw new NotImplementedException();
+            var playerWithWarehouse = new Player
+            {
+                Coins = 12,
+                VictoryPoints = 6,
+                Cards = new List<Card> { CardFactory.CreateWarehouse() },
+                CardsInHand = new List<Card>()
+            };
+
+            scoring.InitializeWarehouseScoring(() => 5);
+
+            playerWithWarehouse = scoring.ProcessScoringPhase(playerWithWarehouse, GamePhases.Buildings);
+
+            Check.That(playerWithWarehouse.Coins).IsEqualTo(2);
+            Check.That(playerWithWarehouse.VictoryPoints).IsEqualTo(11);
+        }
+
+        [TestMethod]
+        public void Warehouse_payment_is_limited_to_5_points()
+        {
+            var callsToAskForCoinsToSpendInWarehouse = 0;
+            var playerWithWarehouse = new Player
+            {
+                Coins = 14,
+                VictoryPoints = 6,
+                Cards = new List<Card> { CardFactory.CreateWarehouse() },
+                CardsInHand = new List<Card>()
+            };
+            scoring.InitializeWarehouseScoring(() =>
+            {
+                callsToAskForCoinsToSpendInWarehouse++;
+                if (callsToAskForCoinsToSpendInWarehouse <= 1)
+                {
+                    return 6;
+                }
+                return 4;
+            });
+           
+            playerWithWarehouse = scoring.ProcessScoringPhase(playerWithWarehouse, GamePhases.Buildings);
+
+            Check.That(playerWithWarehouse.Coins).IsEqualTo(6);
+            Check.That(playerWithWarehouse.VictoryPoints).IsEqualTo(10);
+            Check.That(callsToAskForCoinsToSpendInWarehouse).IsEqualTo(2);
+        }
+        
+        [TestMethod]
+        public void With_2_warehouses_payment_can_go_up_to_20_coins()
+        {
+            var playerWithWarehouse = new Player
+            {
+                Coins = 25,
+                VictoryPoints = 6,
+                Cards = new List<Card> { CardFactory.CreateWarehouse(), CardFactory.CreateWarehouse() },
+                CardsInHand = new List<Card>()
+            };
+
+            scoring.InitializeWarehouseScoring(() => 10);
+
+            playerWithWarehouse = scoring.ProcessScoringPhase(playerWithWarehouse, GamePhases.Buildings);
+            Check.That(playerWithWarehouse.Coins).IsEqualTo(5);
+            Check.That(playerWithWarehouse.VictoryPoints).IsEqualTo(16);
+        }
+        
+        [TestMethod]
+        public void With_2_warehouses_payment_is_limited_to_20_coins()
+        {
+            var callsToAskForCoinsToSpendInWarehouse = 0;
+            var playerWithWarehouse = new Player
+            {
+                Coins = 25,
+                VictoryPoints = 6,
+                Cards = new List<Card> { CardFactory.CreateWarehouse(), CardFactory.CreateWarehouse() },
+                CardsInHand = new List<Card>()
+            };
+            scoring.InitializeWarehouseScoring(() =>
+            {
+                callsToAskForCoinsToSpendInWarehouse++;
+                if (callsToAskForCoinsToSpendInWarehouse <= 1)
+                {
+                    return 11;
+                }
+                return 8;
+            });
+
+            playerWithWarehouse = scoring.ProcessScoringPhase(playerWithWarehouse, GamePhases.Buildings);
+
+            Check.That(playerWithWarehouse.Coins).IsEqualTo(9);
+            Check.That(playerWithWarehouse.VictoryPoints).IsEqualTo(14);
+            Check.That(callsToAskForCoinsToSpendInWarehouse).IsEqualTo(2);
+        }
+        
+        [TestMethod]
+        public void Without_enough_coins_player_cannot_use_his_warehouse()
+        {
+            var callsToAskForCoinsToSpendInWarehouse = 0;
+            var playerWithWarehouse = new Player
+            {
+                Coins = 2,
+                VictoryPoints = 6,
+                Cards = new List<Card> { CardFactory.CreateWarehouse() },
+                CardsInHand = new List<Card>()
+            };
+            scoring.InitializeWarehouseScoring(() =>
+            {
+                callsToAskForCoinsToSpendInWarehouse++;
+                if (callsToAskForCoinsToSpendInWarehouse <= 1)
+                {
+                    return 4;
+                }
+                return 0;
+            });
+
+            playerWithWarehouse = scoring.ProcessScoringPhase(playerWithWarehouse, GamePhases.Buildings);
+            Check.That(playerWithWarehouse.Coins).IsEqualTo(2);
+            Check.That(playerWithWarehouse.VictoryPoints).IsEqualTo(6);
+            Check.That(callsToAskForCoinsToSpendInWarehouse).IsEqualTo(2);
+        }
+        
+        [TestMethod]
+        public void Without_warehouse_player_cannot_pay_to_score_points()
+        {
+            var playerWithoutWarehouse = new Player
+            {
+                Coins = 2,
+                VictoryPoints = 6,
+                Cards = new List<Card> { CardFactory.CreateAcademy() },
+                CardsInHand = new List<Card>()
+            };
+            var warehouseScoringHasBeenTriggered = false;
+
+            scoring.InitializeWarehouseScoring(() =>
+            {
+                warehouseScoringHasBeenTriggered = true;
+                return 1;
+            });
+
+            playerWithoutWarehouse = scoring.ProcessScoringPhase(playerWithoutWarehouse, GamePhases.Buildings);
+
+            Check.That(playerWithoutWarehouse.Coins).IsEqualTo(2);
+            Check.That(playerWithoutWarehouse.VictoryPoints).IsEqualTo(13);
+            Check.That(warehouseScoringHasBeenTriggered).IsFalse();
         }
         
         #endregion
@@ -628,8 +768,5 @@ namespace SanktPetersburg.UnitTests
         #endregion
 
 
-
-        //TODO: buildings scoring
-        //TODO: nobles scoring
     }
 }

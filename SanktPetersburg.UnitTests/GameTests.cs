@@ -700,7 +700,7 @@ namespace SanktPetersburg.UnitTests
             game.LastTurn = false;
             game.CraftsmenDrawPile = new DrawPile();
             game.CraftsmenDrawPile.AddCard(CardFactory.CreateLumberjack());
-            game.Start();
+            game.InitializeEvents();
 
             game.DrawACardToBuy();
 

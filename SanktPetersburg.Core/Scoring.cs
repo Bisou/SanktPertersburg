@@ -7,12 +7,19 @@ namespace SanktPetersburg.Core
     {
         Player ProcessScoringPhase(Player player, GamePhases currentPhase);
         Player ProcessFinalScoringPhase(Player player);
+        void InitializeWarehouseScoring(Func<int> callbackToAskUserHowManyPointsHeWantsToGainForWarehouseScoring);
     }
 
     internal class Scoring : IScoring
     {
         private const int PenaltyPointPerCardInHand = 5;
         private const int NumberOfCoinsNeededForOnePoint = 10;
+        private Func<int> askUserHowManyPointsHeWantsToGainForWarehouseScoring;
+
+        public void InitializeWarehouseScoring(Func<int> callbackToAskUserHowManyPointsHeWantsToGainForWarehouseScoring)
+        {
+            this.askUserHowManyPointsHeWantsToGainForWarehouseScoring = callbackToAskUserHowManyPointsHeWantsToGainForWarehouseScoring;
+        }
 
         public Player ProcessScoringPhase(Player player, GamePhases currentPhase)
         {
@@ -33,9 +40,31 @@ namespace SanktPetersburg.Core
         {
             player.Coins += player.Cards.OfType<T>().Sum(card => card.Coins);
             player.VictoryPoints += player.Cards.OfType<T>().Sum(card => card.GetPoints());
+            if (typeof(T) == typeof(Building) && player.Cards.Any(card => card.Name.Equals(CardNames.Warehouse)))
+            {
+                player = ProcessWarehouseScoring(player);
+            }
             return player;
         }
-        
+
+        private Player ProcessWarehouseScoring(Player player)
+        {
+            var numberOfWarehouses = player.Cards.Count(card => card.Name.Equals(CardNames.Warehouse));
+            var maximumPoints = numberOfWarehouses * 5;
+            int points;
+            while (true)
+            {
+                points = askUserHowManyPointsHeWantsToGainForWarehouseScoring();
+                if (points * 2 <= player.Coins && points <= maximumPoints && points >= 0)
+                {
+                    break;
+                }
+            }
+            player.Coins -= points * 2;
+            player.VictoryPoints += points;
+            return player;
+        }
+
         public Player ProcessFinalScoringPhase(Player player)
         {
             player.VictoryPoints += CalculateFinalPointsForDistinctNobles(player);

@@ -12,7 +12,7 @@ namespace SanktPetersburg.ConsoleApplication
         {
             Console.ForegroundColor = ConsoleColor.Gray;
             Console.WriteLine("Welcome to Sankt Petersburg Version 1");
-            var game = CreateGame();
+            var game = CreateGame();           
             DisplayFeatures(game);
             while (true)
             {
@@ -218,7 +218,23 @@ namespace SanktPetersburg.ConsoleApplication
                     WriteError(string.Format("We cannot create a game for {0} players", numberOfPlayers));
                 }
             }
+            game.InitializeCallbacks(ChoosePointsForWarehouse);
             return game;
+        }
+
+        private static int ChoosePointsForWarehouse()
+        {
+            while (true)
+            {
+                WriteAction("How many points do you want to gain with your warehouse(s)?");
+                var pointsString = Console.ReadLine();
+                int points;
+                if (Int32.TryParse(pointsString, out points))
+                {
+                    return points;
+                }
+                WriteError("I did not understand how many points you wanted. Please try again");
+            }
         }
 
         private static void DisplayGame(Game game)
