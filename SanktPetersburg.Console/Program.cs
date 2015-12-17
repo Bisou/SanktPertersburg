@@ -8,29 +8,31 @@ namespace SanktPetersburg.ConsoleApplication
 
     class Program
     {
+        static Game game;
+
         static void Main(string[] args)
         {
             Console.ForegroundColor = ConsoleColor.Gray;
             Console.WriteLine("Welcome to Sankt Petersburg Version 1");
-            var game = CreateGame();           
-            DisplayFeatures(game);
+            game = CreateGame();           
+            DisplayFeatures();
             while (true)
             {
-                DisplayGame(game);
+                DisplayGame();
                 AskForAction(game.CurrentPlayer);
                 var action = Console.ReadLine();
-                PlayAction(game, action);
+                PlayAction(action);
             }
         }
 
-        private static void DisplayFeatures(Game game)
+        private static void DisplayFeatures()
         {
             Console.ForegroundColor = ConsoleColor.Gray;
             Console.WriteLine("Specific rules for this game:");
             game.Features().ForEach(Console.WriteLine);
         }
 
-        private static void PlayAction(Game game, string action)
+        private static void PlayAction(string action)
         {
             if (action == "Pass")
             {
@@ -219,7 +221,19 @@ namespace SanktPetersburg.ConsoleApplication
                 }
             }
             game.InitializeCallbacks(ChoosePointsForWarehouse);
+            game.GameIsEnded += EndGame;
             return game;
+        }
+
+        private static void EndGame(object sender, EventArgs e)
+        {
+            WriteAction("The game is finished");
+            for (var i = 0; i < game.NumberOfPlayers; i++)
+            {
+                var player = game.GetPlayer(i)
+                WriteAction(string.Format("{0} has {1} points",player.Name, player.VictoryPoints));
+            }
+            
         }
 
         private static int ChoosePointsForWarehouse()
@@ -237,7 +251,7 @@ namespace SanktPetersburg.ConsoleApplication
             }
         }
 
-        private static void DisplayGame(Game game)
+        private static void DisplayGame()
         {
             Console.ForegroundColor = GetPhaseColor(game.GetPhase());
             Console.WriteLine("We have {0} players", game.NumberOfPlayers);

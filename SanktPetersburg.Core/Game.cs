@@ -17,6 +17,15 @@ namespace SanktPetersburg.Core
         internal IScoring scoring;
         public int CurrentPlayerId;
         internal bool LastTurn;
+        public event EventHandler GameIsEnded;
+
+        private void RaiseGameIsEndedEvent()
+        {
+            if (GameIsEnded != null)
+            {
+                GameIsEnded(this, EventArgs.Empty);
+            }
+        }
 
         public int NumberOfPlayers
         {
@@ -140,6 +149,7 @@ namespace SanktPetersburg.Core
             if (LastTurn)
             {
                 CalculateFinalScoring();
+                RaiseGameIsEndedEvent();
                 return;
             }
             StartNewTurn();

@@ -17,6 +17,7 @@ namespace SanktPetersburg.UnitTests
         private readonly IDrawPile craftmenDrawPile;
         private readonly IDrawPile buildingsDrawPile;
         private readonly IDrawPile noblesDrawPile;
+        private bool eventRaised;
 
         public GameTests()
         {
@@ -705,6 +706,24 @@ namespace SanktPetersburg.UnitTests
             game.DrawACardToBuy();
 
             Check.That(game.LastTurn).IsTrue();
+        }
+
+        [TestMethod]
+        public void Ending_the_final_scoring_raises_the_game_is_ended_event()
+        {
+            game.GameIsEnded += CatchGameIsEndedEvent;
+            game.CurrentPhase = GamePhases.Nobles;
+            game.LastTurn = true; 
+            A.CallTo(() => scoring.ProcessFinalScoringPhase(A<Player>.Ignored)).Returns(new Player { Cards = new List<Card>() });
+
+            game.EndCurrentPhase();
+
+            Check.That(eventRaised).IsTrue();
+        }
+
+        private void CatchGameIsEndedEvent(object sender, EventArgs e)
+        {
+            eventRaised = true;
         }
 
         #endregion
