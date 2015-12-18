@@ -242,25 +242,62 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void Player_can_use_his_observatory_during_buildings_phase()
         {
-            throw new NotImplementedException();
+            game.CurrentPhase = GamePhases.Buildings;
+            game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
+
+            Check.That(game.CurrentPlayerCanUseObservatory()).IsTrue();
         }
 
         [TestMethod]
         public void Player_cannot_use_his_observatory_to_draw_the_last_card_from_a_pile()
         {
-            throw new NotImplementedException();
+            var callsToChooseDrawPile = 0;
+            game.CurrentPhase = GamePhases.Buildings;
+            game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
+            A.CallTo(() => craftmenDrawPile.Count).Returns(1);
+            A.CallTo(() => noblesDrawPile.Count).Returns(2);
+
+            game.CurrentPlayerUsesHisObservatory(() =>
+            {
+                callsToChooseDrawPile++;
+                if (callsToChooseDrawPile <= 1)
+                {
+                    return CardTypes.Craftsmen;
+                }
+                return CardTypes.Nobles;
+            }, card => PlayerAction.Discard);
+
+            A.CallTo(() => noblesDrawPile.DrawCard()).MustHaveHappened(Repeated.Exactly.Once);
+            A.CallTo(() => craftmenDrawPile.DrawCard()).MustNotHaveHappened();
+            Check.That(callsToChooseDrawPile).IsEqualTo(2);
         }
 
         [TestMethod]
         public void Player_cannot_use_his_observatory_during_craftsmen_phase()
         {
-            throw new NotImplementedException();
+            game.CurrentPhase = GamePhases.Craftsmen;
+            game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
+
+            Check.That(game.CurrentPlayerCanUseObservatory()).IsFalse();
         }
 
         [TestMethod]
         public void Player_cannot_use_his_observatory_during_nobles_phase()
         {
+            game.CurrentPhase = GamePhases.Nobles;
+            game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
+
+            Check.That(game.CurrentPlayerCanUseObservatory()).IsFalse();
+        }
+
+        [TestMethod, Ignore]
+        public void Player_cannot_use_his_observatory_during_upgrade_phase()
+        {
             throw new NotImplementedException();
+            game.CurrentPhase = GamePhases.Nobles;
+            game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
+
+            Check.That(game.CurrentPlayerCanUseObservatory()).IsFalse();
         }
 
         [TestMethod]

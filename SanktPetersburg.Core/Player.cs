@@ -100,7 +100,7 @@ namespace SanktPetersburg.Core
             CardsInHand.Remove(card);
         }
 
-        public bool CanUseObservatory()
+        internal bool CanUseObservatory()
         {
             return Cards.OfType<Observatory>().Any(observatory => !observatory.HasBeenUsed);
         }

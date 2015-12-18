@@ -239,8 +239,17 @@ namespace SanktPetersburg.Core
         
         public void CurrentPlayerUsesHisObservatory(Func<CardTypes> chooseDrawPile, Func<Card, PlayerAction> chooseActionForDrawnCard)
         {
-            var cardType = chooseDrawPile();
-            var cardDrawn = DrawCardOfTheChoosenType(cardType);
+            Card cardDrawn;
+            while (true)
+            {
+                var cardType = chooseDrawPile();
+                var drawPile = GetDrawPile(cardType);
+                if (drawPile.Count > 1)
+                {
+                    cardDrawn = DrawCardOfTheChoosenType(cardType);
+                    break;
+                }
+            }
 
             while (true)
             {
@@ -260,20 +269,26 @@ namespace SanktPetersburg.Core
 
         private Card DrawCardOfTheChoosenType(CardTypes cardType)
         {
-            Card cardDrawn = null;
+            var drawPile = GetDrawPile(cardType);
+            if (drawPile == null)
+            {
+                return null;
+            }
+            return drawPile.DrawCard();
+        }
+
+        private IDrawPile GetDrawPile(CardTypes cardType)
+        {
             switch (cardType)
             {
                 case CardTypes.Craftsmen:
-                    cardDrawn = CraftsmenDrawPile.DrawCard();
-                    break;
+                    return CraftsmenDrawPile;
                 case CardTypes.Buildings:
-                    cardDrawn = BuildingsDrawPile.DrawCard();
-                    break;
+                    return BuildingsDrawPile;
                 case CardTypes.Nobles:
-                    cardDrawn = NoblesDrawPile.DrawCard();
-                    break;
+                    return NoblesDrawPile;
             }
-            return cardDrawn;
+            return null;
         }
 
         private void CurrentPlayerPerformsAction(PlayerAction action, Card cardDrawn)
@@ -306,6 +321,12 @@ namespace SanktPetersburg.Core
         private void OneDrawPileIsEmpty(object sender, EventArgs e)
         {
             LastTurn = true;
+        }
+
+        public bool CurrentPlayerCanUseObservatory()
+        {
+            return CurrentPhase.Equals(GamePhases.Buildings) 
+                && CurrentPlayer.CanUseObservatory();
         }
     }
 }

@@ -9,6 +9,7 @@ namespace SanktPetersburg.Core
         Card DrawCard();
         event EventHandler IsEmpty;
         void AddCard(Card card);
+        int Count { get; }
     }
 
     public class DrawPile : IDrawPile
@@ -25,7 +26,7 @@ namespace SanktPetersburg.Core
         
         public int Count
         {
-            get { return Cards.Count; }
+            get { return Cards.Count; } 
         }
 
         public Card DrawCard()
