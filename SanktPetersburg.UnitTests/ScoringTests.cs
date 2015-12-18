@@ -115,6 +115,25 @@ namespace SanktPetersburg.UnitTests
             Check.That(playerWithCraftsmen.Coins).IsEqualTo(10);
             Check.That(playerWithCraftsmen.VictoryPoints).IsEqualTo(8);
         }
+
+        [TestMethod, Ignore]
+        public void Craftsmen_scoring_earns_coins_and_points_for_upgraded_craftsmen_cards()
+        {
+            throw new NotImplementedException();
+            var playerWithUpgradedCraftsmen = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card> { CardFactory.CreateLumberjack(), CardFactory.CreateShepherd() },
+                CardsInHand = new List<Card>()
+            };
+
+            playerWithUpgradedCraftsmen = scoring.ProcessScoringPhase(playerWithUpgradedCraftsmen, GamePhases.Craftsmen);
+
+            Check.That(playerWithUpgradedCraftsmen.Coins).IsEqualTo(10);
+            Check.That(playerWithUpgradedCraftsmen.VictoryPoints).IsEqualTo(6);
+        }
+        
         #endregion
 
         #region Buildings Scoring
@@ -218,6 +237,23 @@ namespace SanktPetersburg.UnitTests
 
             Check.That(playerWithBuildings.Coins).IsEqualTo(4);
             Check.That(playerWithBuildings.VictoryPoints).IsEqualTo(14);
+        }
+        
+        [TestMethod]
+        public void Buildings_scoring_earns_coins_and_points_for_upgraded_buildings_cards()
+        {
+            var playerWithUpgradedBuildings = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card> { CardFactory.CreateBank() },
+                CardsInHand = new List<Card>()
+            };
+
+            playerWithUpgradedBuildings = scoring.ProcessScoringPhase(playerWithUpgradedBuildings, GamePhases.Buildings);
+
+            Check.That(playerWithUpgradedBuildings.Coins).IsEqualTo(9);
+            Check.That(playerWithUpgradedBuildings.VictoryPoints).IsEqualTo(7);
         }
         
         [TestMethod]
@@ -523,6 +559,25 @@ namespace SanktPetersburg.UnitTests
             Check.That(playerWithNobles.Coins).IsEqualTo(14);
             Check.That(playerWithNobles.VictoryPoints).IsEqualTo(9);
         }
+
+        [TestMethod, Ignore]
+        public void Nobles_scoring_earns_coins_and_points_for_upgraded_nobles_cards()
+        {
+            throw new NotImplementedException();
+            var playerWithUpgradedNobles = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card> { CardFactory.CreateWriter(), CardFactory.CreateMistressOfCeremonies() },
+                CardsInHand = new List<Card>()
+            };
+
+            playerWithUpgradedNobles = scoring.ProcessScoringPhase(playerWithUpgradedNobles, GamePhases.Nobles);
+
+            Check.That(playerWithUpgradedNobles.Coins).IsEqualTo(11);
+            Check.That(playerWithUpgradedNobles.VictoryPoints).IsEqualTo(9);
+        }
+
         #endregion
 
         #region Final Scoring
@@ -596,7 +651,7 @@ namespace SanktPetersburg.UnitTests
         }
         
         [TestMethod]
-        public void Final_scoring_earns_4_points_for_2_different_noble_cards()
+        public void Final_scoring_earns_3_points_for_2_different_noble_cards()
         {
             var playerWithNobles = new Player
             {
@@ -609,11 +664,11 @@ namespace SanktPetersburg.UnitTests
             playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
 
             Check.That(playerWithNobles.Coins).IsEqualTo(4);
-            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(10);
+            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(9);
         }
 
         [TestMethod]
-        public void Final_scoring_earns_9_points_for_3_different_noble_cards()
+        public void Final_scoring_earns_6_points_for_3_different_noble_cards()
         {
             var playerWithNobles = new Player
             {
@@ -626,11 +681,11 @@ namespace SanktPetersburg.UnitTests
             playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
 
             Check.That(playerWithNobles.Coins).IsEqualTo(4);
-            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(15);
+            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(12);
         }
 
         [TestMethod]
-        public void Final_scoring_earns_16_points_for_4_different_noble_cards()
+        public void Final_scoring_earns_10_points_for_4_different_noble_cards()
         {
             var playerWithNobles = new Player
             {
@@ -643,11 +698,11 @@ namespace SanktPetersburg.UnitTests
             playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
 
             Check.That(playerWithNobles.Coins).IsEqualTo(4);
-            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(22);
+            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(16);
         }
 
         [TestMethod]
-        public void Final_scoring_earns_25_points_for_5_different_noble_cards()
+        public void Final_scoring_earns_15_points_for_5_different_noble_cards()
         {
             var playerWithNobles = new Player
             {
@@ -660,11 +715,11 @@ namespace SanktPetersburg.UnitTests
             playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
 
             Check.That(playerWithNobles.Coins).IsEqualTo(4);
-            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(31);
+            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(21);
         }
 
         [TestMethod]
-        public void Final_scoring_earns_36_points_for_6_different_noble_cards()
+        public void Final_scoring_earns_21_points_for_6_different_noble_cards()
         {
             var playerWithNobles = new Player
             {
@@ -677,11 +732,11 @@ namespace SanktPetersburg.UnitTests
             playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
 
             Check.That(playerWithNobles.Coins).IsEqualTo(4);
-            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(42);
+            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(27);
         }
 
         [TestMethod]
-        public void Final_scoring_earns_49_points_for_7_different_noble_cards()
+        public void Final_scoring_earns_28_points_for_7_different_noble_cards()
         {
             var playerWithNobles = new Player
             {
@@ -694,7 +749,79 @@ namespace SanktPetersburg.UnitTests
             playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
 
             Check.That(playerWithNobles.Coins).IsEqualTo(4);
-            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(55);
+            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(34);
+        }
+
+        [TestMethod]
+        public void Final_scoring_earns_36_points_for_8_different_noble_cards()
+        {
+            throw new NotImplementedException();
+            var playerWithNobles = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card> { CardFactory.CreateWriter(), CardFactory.CreateAdministrator(), CardFactory.CreateSecretary(), CardFactory.CreateWarehouseManager(), CardFactory.CreateControler(), CardFactory.CreateJudge(), CardFactory.CreateMistressOfCeremonies() },
+                CardsInHand = new List<Card>()
+            };
+
+            playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
+
+            Check.That(playerWithNobles.Coins).IsEqualTo(4);
+            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(34);
+        }
+
+        [TestMethod]
+        public void Final_scoring_earns_45_points_for_9_different_noble_cards()
+        {
+            throw new NotImplementedException();
+            var playerWithNobles = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card> { CardFactory.CreateWriter(), CardFactory.CreateAdministrator(), CardFactory.CreateSecretary(), CardFactory.CreateWarehouseManager(), CardFactory.CreateControler(), CardFactory.CreateJudge(), CardFactory.CreateMistressOfCeremonies() },
+                CardsInHand = new List<Card>()
+            };
+
+            playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
+
+            Check.That(playerWithNobles.Coins).IsEqualTo(4);
+            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(34);
+        }
+
+        [TestMethod]
+        public void Final_scoring_earns_55_points_for_10_different_noble_cards()
+        {
+            throw new NotImplementedException();
+            var playerWithNobles = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card> { CardFactory.CreateWriter(), CardFactory.CreateAdministrator(), CardFactory.CreateSecretary(), CardFactory.CreateWarehouseManager(), CardFactory.CreateControler(), CardFactory.CreateJudge(), CardFactory.CreateMistressOfCeremonies() },
+                CardsInHand = new List<Card>()
+            };
+
+            playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
+
+            Check.That(playerWithNobles.Coins).IsEqualTo(4);
+            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(34);
+        }
+        
+        [TestMethod]
+        public void Final_scoring_earns_55_points_for_11_different_noble_cards()
+        {
+            throw new NotImplementedException();
+            var playerWithNobles = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card> { CardFactory.CreateWriter(), CardFactory.CreateAdministrator(), CardFactory.CreateSecretary(), CardFactory.CreateWarehouseManager(), CardFactory.CreateControler(), CardFactory.CreateJudge(), CardFactory.CreateMistressOfCeremonies() },
+                CardsInHand = new List<Card>()
+            };
+
+            playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
+
+            Check.That(playerWithNobles.Coins).IsEqualTo(4);
+            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(34);
         }
         
         [TestMethod]

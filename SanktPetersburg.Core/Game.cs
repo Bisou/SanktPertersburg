@@ -212,7 +212,6 @@ namespace SanktPetersburg.Core
         {
             return new List<string>
             {
-                "Some special buildings are not special yet (warehouse and Potjemkine's Village)",
                 "Does not contain the tokens for starting players yet",
                 "Does not contain the upgrade cards yet",
                 "Contains only the base game (no extension yet)"

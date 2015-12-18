@@ -22,12 +22,15 @@
         public const string Warehouse = "Warehouse";
         public const string Observatory = "Observatory";
 
+        public const string Bank = "Bank";
+
         public const string Writer = "Writer";
         public const string Administrator = "Administrator";
         public const string WarehouseManager = "WarehouseManager";
         public const string Secretary = "Secretary";
         public const string Controller = "Controller";
         public const string Judge = "Judge";
-        public const string MistressOfCeremonies = "Mistress of Ceremonies";        
+        public const string MistressOfCeremonies = "Mistress of Ceremonies";
+        
     }
 }

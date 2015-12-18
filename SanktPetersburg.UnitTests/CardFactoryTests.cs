@@ -391,7 +391,21 @@ namespace SanktPetersburg.UnitTests
             Check.That(noblesDrawPile.Cards.Where(x => x.Name.Equals(CardNames.MistressOfCeremonies))).HasSize(2);
         }
         #endregion
-        
+
+
+        [TestMethod]
+        public void We_can_create_bank()
+        {
+            var bank = CardFactory.CreateBank();
+
+            Check.That(bank).IsInstanceOf<UpgradedBuilding>();
+            Check.That(bank).InheritsFrom<Building>();
+            Check.That(bank.Name).IsEqualTo(CardNames.Bank);
+            Check.That(bank.Price).IsEqualTo(13);
+            Check.That(bank.Points).IsEqualTo(1);
+            Check.That(bank.Coins).IsEqualTo(5);
+            Check.That(bank.IsDiscounted).IsFalse();
+        }
         //TODO: upgrade draw pile + upgrade cards + check that upgrade cards are nobles... 
         //pioche upgrade: 30 cartes
         [TestMethod, Ignore]

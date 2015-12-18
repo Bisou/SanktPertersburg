@@ -239,8 +239,26 @@ namespace SanktPetersburg.UnitTests
             //TODO: check that discard pile has grown
         }
 
-        [TestMethod, Ignore]
-        public void Player_can_only_use_his_observatory_during_buildings_phase()
+        [TestMethod]
+        public void Player_can_use_his_observatory_during_buildings_phase()
+        {
+            throw new NotImplementedException();
+        }
+
+        [TestMethod]
+        public void Player_cannot_use_his_observatory_to_draw_the_last_card_from_a_pile()
+        {
+            throw new NotImplementedException();
+        }
+
+        [TestMethod]
+        public void Player_cannot_use_his_observatory_during_craftsmen_phase()
+        {
+            throw new NotImplementedException();
+        }
+
+        [TestMethod]
+        public void Player_cannot_use_his_observatory_during_nobles_phase()
         {
             throw new NotImplementedException();
         }
@@ -292,6 +310,21 @@ namespace SanktPetersburg.UnitTests
         {
             throw new NotImplementedException();
         }
+
+
+        [TestMethod]
+        public void Player_can_upgrade_a_building()
+        {
+            throw new NotImplementedException();
+        }
+
+        [TestMethod]
+        public void Player_cannot_upgrade_an_upgraded_building()
+        {
+            throw new NotImplementedException();
+        }
+
+        
 
         #region Craftsmen Phase
 

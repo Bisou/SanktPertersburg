@@ -386,5 +386,16 @@ namespace SanktPetersburg.Core
             return drawPile;
         }
         #endregion
+
+        internal static Card CreateBank()
+        {
+            return new UpgradedBuilding
+            {
+                Price = 13,
+                Points = 1,
+                Coins = 5,
+                Name = CardNames.Bank
+            }; 
+        }
     }
 }

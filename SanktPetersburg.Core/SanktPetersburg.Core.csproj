@@ -48,6 +48,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="UpgradedBuilding.cs" />
     <Compile Include="CardTypes.cs" />
     <Compile Include="GamePhases.cs" />
     <Compile Include="Noble.cs" />

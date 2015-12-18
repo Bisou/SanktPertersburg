@@ -77,7 +77,12 @@ namespace SanktPetersburg.Core
         private static int CalculateFinalPointsForDistinctNobles(Player player)
         {
             var numberOfDistinctNobles = player.Cards.OfType<Noble>().Distinct().Count();
-            return numberOfDistinctNobles * numberOfDistinctNobles;
+            var points = 0;
+            for (var i = 1; i <= numberOfDistinctNobles; i++)
+            {
+                points += i;
+            }
+            return points;
         }
 
         private int CalculatePenaltyPointsForCardsInHand(Player player)
