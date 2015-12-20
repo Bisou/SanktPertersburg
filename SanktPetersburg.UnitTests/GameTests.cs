@@ -173,8 +173,11 @@ namespace SanktPetersburg.UnitTests
         {
             game.CurrentPhase = GamePhases.Buildings;
             game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
+            A.CallTo(() => craftmenDrawPile.Count).Returns(32);
+            game.PlayerChoosesDrawPileForObservatory = () => CardTypes.Craftsmen;
+            game.PlayerChoosesActionForDrawnCard = card => PlayerAction.Discard;
 
-            game.CurrentPlayerUsesHisObservatory(() => CardTypes.Craftsmen, card => PlayerAction.Discard);
+            game.CurrentPlayerUsesHisObservatory();
 
             A.CallTo(() => craftmenDrawPile.DrawCard()).MustHaveHappened(Repeated.Exactly.Once);
         }
@@ -184,8 +187,11 @@ namespace SanktPetersburg.UnitTests
         {
             game.CurrentPhase = GamePhases.Buildings;
             game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
+            A.CallTo(() => buildingsDrawPile.Count).Returns(32);
+            game.PlayerChoosesDrawPileForObservatory = () => CardTypes.Buildings;
+            game.PlayerChoosesActionForDrawnCard = card => PlayerAction.Discard;
 
-            game.CurrentPlayerUsesHisObservatory(() => CardTypes.Buildings, card => PlayerAction.Discard);
+            game.CurrentPlayerUsesHisObservatory();
 
             A.CallTo(() => buildingsDrawPile.DrawCard()).MustHaveHappened(Repeated.Exactly.Once);
         }
@@ -195,8 +201,11 @@ namespace SanktPetersburg.UnitTests
         {
             game.CurrentPhase = GamePhases.Buildings;
             game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
+            A.CallTo(() => noblesDrawPile.Count).Returns(32);
+            game.PlayerChoosesDrawPileForObservatory = () => CardTypes.Nobles;
+            game.PlayerChoosesActionForDrawnCard = card => PlayerAction.Discard;
 
-            game.CurrentPlayerUsesHisObservatory(() => CardTypes.Nobles, card => PlayerAction.Discard);
+            game.CurrentPlayerUsesHisObservatory();
 
             A.CallTo(() => noblesDrawPile.DrawCard()).MustHaveHappened(Repeated.Exactly.Once);
         }
@@ -209,8 +218,11 @@ namespace SanktPetersburg.UnitTests
             game.Players.First().Coins = 5;
             var playerId = game.CurrentPlayerId;
             A.CallTo(() => craftmenDrawPile.DrawCard()).Returns(CardFactory.CreateLumberjack());
+            A.CallTo(() => craftmenDrawPile.Count).Returns(32);
+            game.PlayerChoosesDrawPileForObservatory = () => CardTypes.Craftsmen;
+            game.PlayerChoosesActionForDrawnCard = card => PlayerAction.Play;
 
-            game.CurrentPlayerUsesHisObservatory(() => CardTypes.Craftsmen, card => PlayerAction.Play);
+            game.CurrentPlayerUsesHisObservatory();
 
             Check.That(game.GetPlayer(playerId).Cards).HasSize(2);
             Check.That(game.GetPlayer(playerId).Coins).IsEqualTo(2);
@@ -223,8 +235,11 @@ namespace SanktPetersburg.UnitTests
             game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
             game.Players.First().CardsInHand = new List<Card>();
             var playerId = game.CurrentPlayerId;
+            A.CallTo(() => craftmenDrawPile.Count).Returns(32);
+            game.PlayerChoosesDrawPileForObservatory = () => CardTypes.Craftsmen;
+            game.PlayerChoosesActionForDrawnCard = card => PlayerAction.Take;
 
-            game.CurrentPlayerUsesHisObservatory(() => CardTypes.Craftsmen, card => PlayerAction.Take);
+            game.CurrentPlayerUsesHisObservatory();
 
             Check.That(game.GetPlayer(playerId).CardsInHand).HasSize(1);
         }
@@ -234,8 +249,11 @@ namespace SanktPetersburg.UnitTests
         {
             game.CurrentPhase = GamePhases.Buildings;
             game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
+            A.CallTo(() => craftmenDrawPile.Count).Returns(32);
+            game.PlayerChoosesDrawPileForObservatory = () => CardTypes.Craftsmen;
+            game.PlayerChoosesActionForDrawnCard = card => PlayerAction.Discard;
 
-            Check.ThatCode(() => game.CurrentPlayerUsesHisObservatory(() => CardTypes.Craftsmen, card => PlayerAction.Discard)).DoesNotThrow();
+            Check.ThatCode(() => game.CurrentPlayerUsesHisObservatory()).DoesNotThrow();
             //TODO: check that discard pile has grown
         }
 
@@ -256,8 +274,7 @@ namespace SanktPetersburg.UnitTests
             game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
             A.CallTo(() => craftmenDrawPile.Count).Returns(1);
             A.CallTo(() => noblesDrawPile.Count).Returns(2);
-
-            game.CurrentPlayerUsesHisObservatory(() =>
+            game.PlayerChoosesDrawPileForObservatory = () =>
             {
                 callsToChooseDrawPile++;
                 if (callsToChooseDrawPile <= 1)
@@ -265,7 +282,10 @@ namespace SanktPetersburg.UnitTests
                     return CardTypes.Craftsmen;
                 }
                 return CardTypes.Nobles;
-            }, card => PlayerAction.Discard);
+            };
+            game.PlayerChoosesActionForDrawnCard = card => PlayerAction.Discard;
+
+            game.CurrentPlayerUsesHisObservatory();
 
             A.CallTo(() => noblesDrawPile.DrawCard()).MustHaveHappened(Repeated.Exactly.Once);
             A.CallTo(() => craftmenDrawPile.DrawCard()).MustNotHaveHappened();
@@ -305,8 +325,11 @@ namespace SanktPetersburg.UnitTests
         {
             game.CurrentPhase = GamePhases.Buildings;
             game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
+            A.CallTo(() => craftmenDrawPile.Count).Returns(32);
+            game.PlayerChoosesDrawPileForObservatory = () => CardTypes.Craftsmen;
+            game.PlayerChoosesActionForDrawnCard = card => PlayerAction.Discard;
 
-            game.CurrentPlayerUsesHisObservatory(() => CardTypes.Craftsmen, card => PlayerAction.Discard);
+            game.CurrentPlayerUsesHisObservatory();
 
             Check.That(game.Players.First().Cards.OfType<Observatory>().Any(observatory => observatory.HasBeenUsed))
                 .IsTrue();
@@ -317,8 +340,11 @@ namespace SanktPetersburg.UnitTests
         {
             game.CurrentPhase = GamePhases.Buildings;
             game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory(), CardFactory.CreateObservatory() };
+            A.CallTo(() => craftmenDrawPile.Count).Returns(32);
+            game.PlayerChoosesDrawPileForObservatory = () => CardTypes.Craftsmen;
+            game.PlayerChoosesActionForDrawnCard = card => PlayerAction.Discard;
 
-            game.CurrentPlayerUsesHisObservatory(() => CardTypes.Craftsmen, card => PlayerAction.Discard);
+            game.CurrentPlayerUsesHisObservatory();
 
             Check.That(game.Players.First().Cards.OfType<Observatory>().Count(observatory => observatory.HasBeenUsed))
                 .IsEqualTo(1);
@@ -350,18 +376,58 @@ namespace SanktPetersburg.UnitTests
 
 
         [TestMethod]
-        public void Player_can_upgrade_a_building()
+        public void When_playing_an_upgraded_building_player_must_select_a_building_to_upgrade()
         {
             throw new NotImplementedException();
         }
 
         [TestMethod]
-        public void Player_cannot_upgrade_an_upgraded_building()
+        public void When_playing_an_upgraded_building_player_cannot_select_an_upgraded_building_to_upgrade()
         {
             throw new NotImplementedException();
         }
 
+        [TestMethod]
+        public void When_playing_an_upgraded_building_player_must_discard_the_building_to_upgrade()
+        {
+            throw new NotImplementedException();
+        }
+
+        [TestMethod]
+        public void When_upgrading_a_building_player_must_pay_only_the_difference()
+        {
+            throw new NotImplementedException();
+        }
+
+        [TestMethod, Ignore]
+        public void Upgrading_a_craftman_is_cheaper_if_player_already_has_the_same_card()
+        {
+            throw new NotImplementedException();
+        }
         
+        [TestMethod]
+        public void Upgrading_a_building_is_cheaper_if_it_is_discounted()
+        {
+            throw new NotImplementedException();
+        }
+
+        [TestMethod]
+        public void Upgrading_a_building_cannot_be_cheaper_than_1_coin()
+        {
+            throw new NotImplementedException();
+        }
+
+        [TestMethod, Ignore]
+        public void Player_can_upgrade_a_craftsman()
+        {
+            throw new NotImplementedException();
+        }
+
+        [TestMethod, Ignore]
+        public void Player_can_upgrade_a_noble()
+        {
+            throw new NotImplementedException();
+        }
 
         #region Craftsmen Phase
 

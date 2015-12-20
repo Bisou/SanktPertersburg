@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SanktPetersburg.UnitTests",
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SanktPetersburg.ConsoleApplication", "SanktPetersburg.Console\SanktPetersburg.ConsoleApplication.csproj", "{ECC8777B-97F8-44C4-924A-0437C0E98A98}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SanktPetersburg.WinFormPourrie", "SanktPetersburg.WinFormPourrie\SanktPetersburg.WinFormPourrie.csproj", "{9E50E5F5-B6E3-40E4-BC53-CF9ACAB1E67D}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -29,6 +31,10 @@ Global
 		{ECC8777B-97F8-44C4-924A-0437C0E98A98}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{ECC8777B-97F8-44C4-924A-0437C0E98A98}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{ECC8777B-97F8-44C4-924A-0437C0E98A98}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9E50E5F5-B6E3-40E4-BC53-CF9ACAB1E67D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9E50E5F5-B6E3-40E4-BC53-CF9ACAB1E67D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9E50E5F5-B6E3-40E4-BC53-CF9ACAB1E67D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9E50E5F5-B6E3-40E4-BC53-CF9ACAB1E67D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

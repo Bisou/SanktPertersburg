@@ -18,6 +18,9 @@ namespace SanktPetersburg.Core
         public int CurrentPlayerId;
         internal bool LastTurn;
         public event EventHandler GameIsEnded;
+        internal Func<CardTypes, Card> PlayerChoosesCardToUpgrade;
+        internal Func<Card, PlayerAction> PlayerChoosesActionForDrawnCard;
+        internal Func<CardTypes> PlayerChoosesDrawPileForObservatory;
 
         private void RaiseGameIsEndedEvent()
         {
@@ -198,8 +201,8 @@ namespace SanktPetersburg.Core
         public void CurrentPlayerBuysCard(int cardPosition)
         {
             var boughtCard = CardsToBuy.ElementAt(cardPosition);
-            CardsToBuy.RemoveAt(cardPosition);
             CurrentPlayerBuysCard(boughtCard);
+            CardsToBuy.RemoveAt(cardPosition);
         }
 
         private void CurrentPlayerBuysCard(Card boughtCard)
@@ -237,12 +240,12 @@ namespace SanktPetersburg.Core
             CurrentPlayer.PlayCardFromHand(cardToPlay);
         }
         
-        public void CurrentPlayerUsesHisObservatory(Func<CardTypes> chooseDrawPile, Func<Card, PlayerAction> chooseActionForDrawnCard)
+        public void CurrentPlayerUsesHisObservatory()
         {
             Card cardDrawn;
             while (true)
             {
-                var cardType = chooseDrawPile();
+                var cardType = PlayerChoosesDrawPileForObservatory();
                 var drawPile = GetDrawPile(cardType);
                 if (drawPile.Count > 1)
                 {
@@ -255,7 +258,7 @@ namespace SanktPetersburg.Core
             {
                 try
                 {
-                    var action = chooseActionForDrawnCard(cardDrawn);
+                    var action = PlayerChoosesActionForDrawnCard(cardDrawn);
                     CurrentPlayerPerformsAction(action, cardDrawn);
                     break;
                 }
@@ -313,9 +316,15 @@ namespace SanktPetersburg.Core
             NoblesDrawPile.IsEmpty += OneDrawPileIsEmpty;
         }
 
-        public void InitializeCallbacks(Func<int> callbackToAskUserHowManyPointsHeWantsToGainForWarehouseScoring)
+        public void InitializeCallbacks(Func<int> callbackToAskUserHowManyPointsHeWantsToGainForWarehouseScoring,
+            Func<CardTypes> callbackToAskUserWhichDrawPileToUseForObservatory,
+            Func<Card, PlayerAction> callbackToAskUserWhichActionToDoWithDrawnCard,
+            Func<CardTypes, Card> callbackToAskUserWhichCardToUpgrade)
         {
             scoring.InitializeWarehouseScoring(callbackToAskUserHowManyPointsHeWantsToGainForWarehouseScoring);
+            PlayerChoosesDrawPileForObservatory = callbackToAskUserWhichDrawPileToUseForObservatory;
+            PlayerChoosesActionForDrawnCard = callbackToAskUserWhichActionToDoWithDrawnCard;
+            PlayerChoosesCardToUpgrade = callbackToAskUserWhichCardToUpgrade;
         }
 
         private void OneDrawPileIsEmpty(object sender, EventArgs e)
@@ -327,6 +336,11 @@ namespace SanktPetersburg.Core
         {
             return CurrentPhase.Equals(GamePhases.Buildings) 
                 && CurrentPlayer.CanUseObservatory();
+        }
+
+        public bool CurrentPlayerCanUpgrade<cardType>() where cardType : Card
+        {
+            throw new NotImplementedException();
         }
     }
 }

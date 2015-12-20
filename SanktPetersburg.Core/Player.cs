@@ -14,6 +14,11 @@ namespace SanktPetersburg.Core
         public string Name;
         public bool HasPassed;
 
+        public bool HasInn
+        {
+            get { return Cards.Any(card => card.Name.Equals(CardNames.Inn)); } 
+        }
+
         public void BuyCard(Card card)
         {
             var price = GetRealPrice(card);

@@ -19,7 +19,7 @@ namespace SanktPetersburg.ConsoleApplication
             while (true)
             {
                 DisplayGame();
-                AskForAction(game.CurrentPlayer);
+                AskForAction();
                 var action = Console.ReadLine();
                 PlayAction(action);
             }
@@ -42,7 +42,7 @@ namespace SanktPetersburg.ConsoleApplication
             }
             if (action == "Draw")
             {
-                game.CurrentPlayerUsesHisObservatory(ChooseDrawPile, ChooseActionForDrawnCard);
+                game.CurrentPlayerUsesHisObservatory();
                 WriteAction("You used your observatory");
                 return;
             }
@@ -189,7 +189,7 @@ namespace SanktPetersburg.ConsoleApplication
             Console.WriteLine(action);
         }
 
-        private static void AskForAction(Game game)
+        private static void AskForAction()
         {
             var possibleActions = new StringBuilder();
             possibleActions.Append("What do you want to do? ");
@@ -220,9 +220,17 @@ namespace SanktPetersburg.ConsoleApplication
                     WriteError(string.Format("We cannot create a game for {0} players", numberOfPlayers));
                 }
             }
-            game.InitializeCallbacks(ChoosePointsForWarehouse);
+            game.InitializeCallbacks(ChoosePointsForWarehouse,
+                ChooseDrawPile,
+                ChooseActionForDrawnCard,
+                ChooseCardToUpgrade);
             game.GameIsEnded += EndGame;
             return game;
+        }
+
+        private static Card ChooseCardToUpgrade(CardTypes arg)
+        {
+            throw new NotImplementedException();
         }
 
         private static void EndGame(object sender, EventArgs e)
@@ -230,7 +238,7 @@ namespace SanktPetersburg.ConsoleApplication
             WriteAction("The game is finished");
             for (var i = 0; i < game.NumberOfPlayers; i++)
             {
-                var player = game.GetPlayer(i)
+                var player = game.GetPlayer(i);
                 WriteAction(string.Format("{0} has {1} points",player.Name, player.VictoryPoints));
             }
             
