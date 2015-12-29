@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 using SanktPetersburg.Core;
@@ -42,88 +43,112 @@ namespace SanktPetersburg.WinFormPourrie
             BuildingsDrawPileButton.Text = string.Format("Buildings ({0})", game.BuildingsDrawPile.Count);
             NoblesDrawPileButton.Text = string.Format("Nobles ({0})", game.NoblesDrawPile.Count);
             Card1Button.Text = "No Card";
+            Card1Button.BackColor = Color.Gray;
             Card1Button.Enabled = false;
             Card2Button.Text = "No Card";
+            Card2Button.BackColor = Color.Gray;
             Card2Button.Enabled = false;
             Card3Button.Text = "No Card";
+            Card3Button.BackColor = Color.Gray;
             Card3Button.Enabled = false;
             Card4Button.Text = "No Card";
+            Card4Button.BackColor = Color.Gray;
             Card4Button.Enabled = false;
             Card5Button.Text = "No Card";
+            Card5Button.BackColor = Color.Gray;
             Card5Button.Enabled = false;
             Card6Button.Text = "No Card";
+            Card6Button.BackColor = Color.Gray;
             Card6Button.Enabled = false;
             Card7Button.Text = "No Card";
+            Card7Button.BackColor = Color.Gray;
             Card7Button.Enabled = false;
             Card8Button.Text = "No Card";
+            Card8Button.BackColor = Color.Gray;
             Card8Button.Enabled = false;
             if (game.CardsToBuy.Count > 0)
             {
                 Card1Button.Text = game.CardsToBuy.ElementAt(0).NiceToString();
+                Card1Button.BackColor = GetCardColor(game.CardsToBuy.ElementAt(0));
                 Card1Button.Enabled = true;
             }
             if (game.CardsToBuy.Count > 1)
             {
                 Card2Button.Text = game.CardsToBuy.ElementAt(1).NiceToString();
+                Card2Button.BackColor = GetCardColor(game.CardsToBuy.ElementAt(1));
                 Card2Button.Enabled = true;
             }
             if (game.CardsToBuy.Count > 2)
             {
                 Card3Button.Text = game.CardsToBuy.ElementAt(2).NiceToString();
+                Card3Button.BackColor = GetCardColor(game.CardsToBuy.ElementAt(2));
                 Card3Button.Enabled = true;
             }
             if (game.CardsToBuy.Count > 3)
             {
                 Card4Button.Text = game.CardsToBuy.ElementAt(3).NiceToString();
+                Card4Button.BackColor = GetCardColor(game.CardsToBuy.ElementAt(3));
                 Card4Button.Enabled = true;
             }
             if (game.CardsToBuy.Count > 4)
             {
                 Card5Button.Text = game.CardsToBuy.ElementAt(4).NiceToString();
+                Card5Button.BackColor = GetCardColor(game.CardsToBuy.ElementAt(4));
                 Card5Button.Enabled = true;
             }
             if (game.CardsToBuy.Count > 5)
             {
                 Card6Button.Text = game.CardsToBuy.ElementAt(5).NiceToString();
+                Card6Button.BackColor = GetCardColor(game.CardsToBuy.ElementAt(5));
                 Card6Button.Enabled = true;
             }
             if (game.CardsToBuy.Count > 6)
             {
                 Card7Button.Text = game.CardsToBuy.ElementAt(6).NiceToString();
+                Card7Button.BackColor = GetCardColor(game.CardsToBuy.ElementAt(6));
                 Card7Button.Enabled = true;
             }
             if (game.CardsToBuy.Count > 7)
             {
                 Card8Button.Text = game.CardsToBuy.ElementAt(7).NiceToString();
+                Card8Button.BackColor = GetCardColor(game.CardsToBuy.ElementAt(7));
                 Card8Button.Enabled = true;
             }
 
             CardInHand1Button.Text = "No Card in hand";
+            CardInHand1Button.BackColor = Color.Gray;
             CardInHand1Button.Enabled = false;
             CardInHand2Button.Text = "No Card in hand";
+            CardInHand2Button.BackColor = Color.Gray;
             CardInHand2Button.Enabled = false;
             CardInHand3Button.Text = "No Card in hand";
+            CardInHand3Button.BackColor = Color.Gray;
             CardInHand3Button.Enabled = false;
             CardInHand4Button.Text = "No Card in hand";
+            CardInHand4Button.BackColor = Color.Gray;
             CardInHand4Button.Enabled = false;
             if (game.CurrentPlayer.CardsInHand.Count > 0)
             {
                 CardInHand1Button.Text = game.CurrentPlayer.CardsInHand.ElementAt(0).NiceToString();
+                CardInHand1Button.BackColor = GetCardColor(game.CurrentPlayer.CardsInHand.ElementAt(0));
                 CardInHand1Button.Enabled = true;
             }
             if (game.CurrentPlayer.CardsInHand.Count > 1)
             {
                 CardInHand2Button.Text = game.CurrentPlayer.CardsInHand.ElementAt(1).NiceToString();
+                CardInHand2Button.BackColor = GetCardColor(game.CurrentPlayer.CardsInHand.ElementAt(1));
                 CardInHand2Button.Enabled = true;
             }
             if (game.CurrentPlayer.CardsInHand.Count > 2)
             {
                 CardInHand3Button.Text = game.CurrentPlayer.CardsInHand.ElementAt(2).NiceToString();
+                CardInHand3Button.BackColor = GetCardColor(game.CurrentPlayer.CardsInHand.ElementAt(2));
                 CardInHand3Button.Enabled = true;
             }
             if (game.CurrentPlayer.CardsInHand.Count > 3)
             {
                 CardInHand4Button.Text = game.CurrentPlayer.CardsInHand.ElementAt(3).NiceToString();
+                CardInHand4Button.BackColor = GetCardColor(game.CurrentPlayer.CardsInHand.ElementAt(3));
                 CardInHand4Button.Enabled = true;
             }
 
@@ -137,6 +162,23 @@ namespace SanktPetersburg.WinFormPourrie
             {
                 TakeButton.Enabled = false;
             }
+        }
+
+        private Color GetCardColor(Card card)
+        {
+            if (card is Craftsman)
+            {
+                return Color.Green;
+            }
+            if (card is Building)
+            {
+                return Color.Blue;
+            }
+            if (card is Noble)
+            {
+                return Color.OrangeRed;
+            }
+            return Color.Gray;
         }
 
         private void DescribeGame(string text)
@@ -189,6 +231,7 @@ namespace SanktPetersburg.WinFormPourrie
                 textToDisplay += Environment.NewLine + string.Format("{0} has {1} points", player.Name, player.VictoryPoints);
             }
             MessageBox.Show(textToDisplay);
+            Application.Exit();
         }
 
         private void Card1Button_Click(object sender, EventArgs e)
