@@ -376,27 +376,63 @@ namespace SanktPetersburg.UnitTests
 
 
         [TestMethod]
-        public void When_playing_an_upgraded_building_player_must_select_a_building_to_upgrade()
+        public void When_playing_an_upgraded_building_player_will_buy_it()
         {
-            throw new NotImplementedException();
+            game.CurrentPhase = GamePhases.Buildings;
+            game.Players.First().Cards = new List<Card> { CardFactory.CreateMarket() };
+            game.Players.First().CardsInHand = new List<Card>();
+            var playerId = game.CurrentPlayerId;
+            game.PlayerChoosesCardToUpgrade = type => game.CurrentPlayer.Cards.Single();
+            game.CardsToBuy = new List<Card> { CardFactory.CreateBank() };
+
+            game.CurrentPlayerBuysCard(0);
+
+            Check.That(game.GetPlayer(playerId).Cards.Select(card => card.Name)).Contains(CardNames.Bank);
         }
 
         [TestMethod]
         public void When_playing_an_upgraded_building_player_cannot_select_an_upgraded_building_to_upgrade()
         {
-            throw new NotImplementedException();
+            game.CurrentPhase = GamePhases.Buildings;
+            game.Players.First().Cards = new List<Card> { CardFactory.CreateBank() };
+            game.Players.First().CardsInHand = new List<Card>();
+            game.Players.First().Coins = 20;
+            game.PlayerChoosesCardToUpgrade = type => game.CurrentPlayer.Cards.Single();
+            game.CardsToBuy = new List<Card> { CardFactory.CreateBank() };
+
+            Check.ThatCode(() => game.CurrentPlayerBuysCard(0)).Throws<ApplicationException>();
         }
 
         [TestMethod]
         public void When_playing_an_upgraded_building_player_must_discard_the_building_to_upgrade()
         {
-            throw new NotImplementedException();
+            game.CurrentPhase = GamePhases.Buildings;
+            game.Players.First().Cards = new List<Card> { CardFactory.CreateMarket() };
+            game.Players.First().CardsInHand = new List<Card>();
+            var playerId = game.CurrentPlayerId;
+            game.PlayerChoosesCardToUpgrade = type => game.CurrentPlayer.Cards.Single();
+            game.CardsToBuy = new List<Card> { CardFactory.CreateBank() };
+
+            game.CurrentPlayerBuysCard(0);
+
+            Check.That(game.GetPlayer(playerId).Cards.Select(card => card.Name)).ContainsExactly(CardNames.Bank);
+            Check.That(game.GetPlayer(playerId).Cards).HasSize(1);
         }
 
         [TestMethod]
         public void When_upgrading_a_building_player_must_pay_only_the_difference()
         {
-            throw new NotImplementedException();
+            game.CurrentPhase = GamePhases.Buildings;
+            game.Players.First().Cards = new List<Card> { CardFactory.CreateMarket() };
+            game.Players.First().CardsInHand = new List<Card>();
+            game.Players.First().Coins = 10;
+            var playerId = game.CurrentPlayerId;
+            game.PlayerChoosesCardToUpgrade = type => game.CurrentPlayer.Cards.Single();
+            game.CardsToBuy = new List<Card> { CardFactory.CreateBank() };
+
+            game.CurrentPlayerBuysCard(0);
+
+            Check.That(game.GetPlayer(playerId).Coins).IsEqualTo(2);
         }
 
         [TestMethod, Ignore]
@@ -408,13 +444,35 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void Upgrading_a_building_is_cheaper_if_it_is_discounted()
         {
-            throw new NotImplementedException();
+            game.CurrentPhase = GamePhases.Buildings;
+            game.Players.First().Cards = new List<Card> { CardFactory.CreateMarket() };
+            game.Players.First().CardsInHand = new List<Card>();
+            game.Players.First().Coins = 10;
+            var playerId = game.CurrentPlayerId;
+            game.PlayerChoosesCardToUpgrade = type => game.CurrentPlayer.Cards.Single();
+            game.CardsToBuy = new List<Card> { CardFactory.CreateBank() };
+            game.CardsToBuy.Single().IsDiscounted = true;
+
+            game.CurrentPlayerBuysCard(0);
+
+            Check.That(game.GetPlayer(playerId).Coins).IsEqualTo(3);
         }
 
         [TestMethod]
         public void Upgrading_a_building_cannot_be_cheaper_than_1_coin()
         {
-            throw new NotImplementedException();
+            game.CurrentPhase = GamePhases.Buildings;
+            game.Players.First().Cards = new List<Card> { CardFactory.CreateAcademy() };
+            game.Players.First().CardsInHand = new List<Card>();
+            game.Players.First().Coins = 10;
+            var playerId = game.CurrentPlayerId;
+            game.PlayerChoosesCardToUpgrade = type => game.CurrentPlayer.Cards.Single();
+            game.CardsToBuy = new List<Card> { CardFactory.CreateBank() };
+            game.CardsToBuy.Single().IsDiscounted = true;
+
+            game.CurrentPlayerBuysCard(0);
+
+            Check.That(game.GetPlayer(playerId).Coins).IsEqualTo(9);
         }
 
         [TestMethod, Ignore]
