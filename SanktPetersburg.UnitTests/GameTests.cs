@@ -376,11 +376,72 @@ namespace SanktPetersburg.UnitTests
 
 
         [TestMethod]
+        public void A_craftsman_is_of_type_craftsmen()
+        {
+            var craftsman = CardFactory.CreateFurTrapper();
+
+            var cardType = game.GetCardType(craftsman);
+
+            Check.That(cardType).IsEqualTo(CardTypes.Craftsmen);
+        }
+
+        [TestMethod]
+        public void A_building_is_of_type_buildings()
+        {
+            var building = CardFactory.CreateMarket();
+
+            var cardType = game.GetCardType(building);
+
+            Check.That(cardType).IsEqualTo(CardTypes.Buildings);
+        }
+
+        [TestMethod]
+        public void A_noble_is_of_type_nobles()
+        {
+            var noble = CardFactory.CreateWarehouseManager();
+
+            var cardType = game.GetCardType(noble);
+
+            Check.That(cardType).IsEqualTo(CardTypes.Nobles);
+        }
+
+        [TestMethod]
+        public void An_upgraded_building_is_of_type_upgrades()
+        {
+            var upgradedBuilding = CardFactory.CreateBank();
+
+            var cardType = game.GetCardType(upgradedBuilding);
+
+            Check.That(cardType).IsEqualTo(CardTypes.Upgrades);
+        }
+
+        [TestMethod, Ignore]
+        public void An_upgraded_craftsman_is_of_type_upgrades()
+        {
+            var upgradedBuilding = CardFactory.CreateBank();
+
+            var cardType = game.GetCardType(upgradedBuilding);
+
+            Check.That(cardType).IsEqualTo(CardTypes.Upgrades);
+        }
+
+        [TestMethod, Ignore]
+        public void An_upgraded_noble_is_of_type_upgrades()
+        {
+            var upgradedBuilding = CardFactory.CreateBank();
+
+            var cardType = game.GetCardType(upgradedBuilding);
+
+            Check.That(cardType).IsEqualTo(CardTypes.Upgrades);
+        }
+
+        [TestMethod]
         public void When_playing_an_upgraded_building_player_will_buy_it()
         {
             game.CurrentPhase = GamePhases.Buildings;
             game.Players.First().Cards = new List<Card> { CardFactory.CreateMarket() };
             game.Players.First().CardsInHand = new List<Card>();
+            game.Players.First().Coins = 20; 
             var playerId = game.CurrentPlayerId;
             game.PlayerChoosesCardToUpgrade = type => game.CurrentPlayer.Cards.Single();
             game.CardsToBuy = new List<Card> { CardFactory.CreateBank() };
@@ -409,6 +470,7 @@ namespace SanktPetersburg.UnitTests
             game.CurrentPhase = GamePhases.Buildings;
             game.Players.First().Cards = new List<Card> { CardFactory.CreateMarket() };
             game.Players.First().CardsInHand = new List<Card>();
+            game.Players.First().Coins = 20;
             var playerId = game.CurrentPlayerId;
             game.PlayerChoosesCardToUpgrade = type => game.CurrentPlayer.Cards.Single();
             game.CardsToBuy = new List<Card> { CardFactory.CreateBank() };

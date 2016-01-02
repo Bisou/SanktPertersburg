@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 
 namespace SanktPetersburg.Core
@@ -201,8 +202,44 @@ namespace SanktPetersburg.Core
         public void CurrentPlayerBuysCard(int cardPosition)
         {
             var boughtCard = CardsToBuy.ElementAt(cardPosition);
-            CurrentPlayerBuysCard(boughtCard);
+            if (boughtCard is UpgradedBuilding)
+            {
+                CurrentPlayerPlaysUpgradedCard(boughtCard);
+            }
+            else
+            {
+                CurrentPlayerBuysCard(boughtCard);
+            }
             CardsToBuy.RemoveAt(cardPosition);
+        }
+
+        private void CurrentPlayerPlaysUpgradedCard(Card cardToPlay)
+        {
+            Card cardToUpgrade = PlayerChoosesCardToUpgrade(GetCardType(cardToPlay));
+            CheckCardToUpgrade(cardToPlay, cardToUpgrade);
+            CurrentPlayer.UpgradeCard(cardToUpgrade, cardToPlay);
+        }
+
+        private void CheckCardToUpgrade(Card cardToPlay, Card cardToUpgrade)
+        {
+            var typeOfCardToPlay = GetCardType(cardToPlay);
+            if (typeOfCardToPlay != CardTypes.Upgrades)
+            {
+                throw new ApplicationException("This card is not an upgrade card!");
+            }
+            var typeOfCardToUpgrade = GetCardType(cardToUpgrade);
+            if (typeOfCardToUpgrade == CardTypes.Upgrades)
+            {
+                throw new ApplicationException("You cannot upgrade an upgrade card!");
+            }
+            if (cardToPlay is Building && !(cardToUpgrade is Building))
+            {
+                throw new ApplicationException("You can only upgrade a building into a " + cardToPlay.Name);
+            }
+            if (cardToPlay is Noble && !(cardToUpgrade is Noble))
+            {
+                throw new ApplicationException("You can only upgrade a noble into a " + cardToPlay.Name);
+            }
         }
 
         private void CurrentPlayerBuysCard(Card boughtCard)
@@ -292,6 +329,27 @@ namespace SanktPetersburg.Core
                     return NoblesDrawPile;
             }
             return null;
+        }
+
+        internal CardTypes GetCardType(Card card)
+        {
+            if (card is UpgradedBuilding)
+            {
+                return CardTypes.Upgrades;
+            }
+            if (card is Craftsman)
+            {
+                return CardTypes.Craftsmen;
+            }
+            if (card is Building)
+            {
+                return CardTypes.Buildings;
+            }
+            if (card is Noble)
+            {
+                return CardTypes.Nobles;
+            }
+            throw new InvalidEnumArgumentException("Unknown card");
         }
 
         private void CurrentPlayerPerformsAction(PlayerAction action, Card cardDrawn)

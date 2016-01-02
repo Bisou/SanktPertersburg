@@ -22,6 +22,11 @@ namespace SanktPetersburg.Core
         public void BuyCard(Card card)
         {
             var price = GetRealPrice(card);
+            BuyCard(card, price);
+        }
+
+        private void BuyCard(Card card, int price)
+        {
             if (Coins < price)
             {
                 throw new ApplicationException("You do not have enough money to buy this card");
@@ -30,9 +35,13 @@ namespace SanktPetersburg.Core
             Cards.Add(card);
         }
 
-        private int GetRealPrice(Card cardToBuy)
+        private int GetRealPrice(Card cardToBuy, Card cardToUpgrade = null)
         {
             var discount = Cards.Count(card => card.Name.Equals(cardToBuy.Name));
+            if (cardToUpgrade != null)
+            {
+                discount += cardToUpgrade.Price;
+            }
             if (cardToBuy.IsDiscounted)
             {
                 discount++;
@@ -95,19 +104,21 @@ namespace SanktPetersburg.Core
             {
                 throw new ApplicationException("You do not have this card in your hand");
             }
-            var price = GetRealPrice(card);
-            if (Coins < price)
-            {
-                throw new ApplicationException("You do not have enough money to play this card");
-            }
-            Coins -= price;
-            Cards.Add(card);
+            BuyCard(card);
             CardsInHand.Remove(card);
         }
 
         internal bool CanUseObservatory()
         {
             return Cards.OfType<Observatory>().Any(observatory => !observatory.HasBeenUsed);
+        }
+
+        public void UpgradeCard(Card cardToUpgrade, Card cardToPlay)
+        {
+            //TODO: add a Pricer Class?
+            var price = GetRealPrice(cardToPlay, cardToUpgrade);
+            BuyCard(cardToPlay, price);
+            Cards.Remove(cardToUpgrade);
         }
     }
 }
