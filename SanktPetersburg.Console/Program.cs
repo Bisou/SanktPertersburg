@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using SanktPetersburg.Core;
@@ -14,7 +15,7 @@ namespace SanktPetersburg.ConsoleApplication
         {
             Console.ForegroundColor = ConsoleColor.Gray;
             Console.WriteLine("Welcome to Sankt Petersburg Version 1");
-            game = CreateGame();           
+            CreateGame();
             DisplayFeatures();
             while (true)
             {
@@ -152,7 +153,7 @@ namespace SanktPetersburg.ConsoleApplication
                     default:
                         WriteError("I did not understand what you wanted to do with the drawn card. Please try again");
                         break;
-                } 
+                }
             }
         }
 
@@ -173,7 +174,7 @@ namespace SanktPetersburg.ConsoleApplication
                     default:
                         WriteError("I did not understand from which draw pile you wanted to draw. Please try again");
                         break;
-                } 
+                }
             }
         }
 
@@ -202,12 +203,12 @@ namespace SanktPetersburg.ConsoleApplication
             WriteAction(possibleActions.ToString());
         }
 
-        private static Game CreateGame()
+        private static void CreateGame()
         {
-            Game game = null;
+            game = null;
             while (game == null)
             {
-               WriteAction("How many players will play?");
+                WriteAction("How many players will play?");
                 int numberOfPlayers;
                 if (!int.TryParse(Console.ReadLine(), out numberOfPlayers))
                 {
@@ -225,12 +226,36 @@ namespace SanktPetersburg.ConsoleApplication
                 ChooseActionForDrawnCard,
                 ChooseCardToUpgrade);
             game.GameIsEnded += EndGame;
-            return game;
         }
 
-        private static Card ChooseCardToUpgrade(CardTypes arg)
+        private static Card ChooseCardToUpgrade(List<Card> cardsThatCanBeUpgraded)
         {
-            throw new NotImplementedException();
+            while (true)
+            {
+                WriteAction("Which card do you want to upgrade? Type its number to upgrade it");
+                DisplayListOfCards(cardsThatCanBeUpgraded);
+                var cardIdText = Console.ReadLine();
+                int cardId;
+                if (int.TryParse(cardIdText, out cardId))
+                {
+                    try
+                    {
+                        return cardsThatCanBeUpgraded.ElementAt(cardId - 1);
+                    }
+                    catch (ApplicationException exception)
+                    {
+                        WriteError(string.Format("{0}. Please try something else", exception.Message));
+                    }
+                    catch (Exception)
+                    {
+                        WriteError("I did not understand which card you wanted to upgrade. Please try again");
+                    }
+                }
+                else
+                {
+                    WriteError("I did not understand which card you wanted to upgrade. Please try again");
+                }
+            }
         }
 
         private static void EndGame(object sender, EventArgs e)
@@ -239,9 +264,9 @@ namespace SanktPetersburg.ConsoleApplication
             for (var i = 0; i < game.NumberOfPlayers; i++)
             {
                 var player = game.GetPlayer(i);
-                WriteAction(string.Format("{0} has {1} points",player.Name, player.VictoryPoints));
+                WriteAction(string.Format("{0} has {1} points", player.Name, player.VictoryPoints));
             }
-            
+
         }
 
         private static int ChoosePointsForWarehouse()
@@ -266,8 +291,13 @@ namespace SanktPetersburg.ConsoleApplication
             Console.WriteLine("We are in the {0} phase", game.GetPhase());
             Console.WriteLine("We have {0} cards to buy", game.CardsToBuy.Count);
             Console.WriteLine("CurrentPlayer is {0}", game.CurrentPlayer);
+            DisplayListOfCards(game.CardsToBuy);
+        }
+
+        private static void DisplayListOfCards(List<Card> cardsToDisplay)
+        {
             var cardId = 1;
-            game.CardsToBuy.ForEach(card => DisplayCard(card, ref cardId));
+            cardsToDisplay.ForEach(card => DisplayCard(card, ref cardId));
         }
 
         private static ConsoleColor GetPhaseColor(string phase)

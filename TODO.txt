@@ -16,7 +16,7 @@ Smolny Cloister: 17 / 4 / 3
 Hermitage: 18 / 3 / 4
 Winter Palace: 19 / 2 / 5
 
-10 Upgrade artisans:
+10 Upgrade artisans:??? où est le 10me?
 1 Carpenter: 4 / 3 / 0. Les bâtiments coutent 1 de moins. Ne se pose que sur un bois
 1 Goldsmith: 6 / 3 / 0. Les nobles coutent 1 de moins. Ne se pose que sur un or
 2 Weaver: 8 / 6 / 0. Ne se pose que sur un berger

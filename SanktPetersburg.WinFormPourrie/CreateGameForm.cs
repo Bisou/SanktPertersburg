@@ -37,7 +37,7 @@ namespace SanktPetersburg.WinFormPourrie
             {
                 numberOfPlayers = 4;
             }
-            var game = GameFactory.CreateGame(numberOfPlayers);
+            var game = GameFactory.CreateGame(numberOfPlayers, false);
             var gameForm = new GameForm(game);
             gameForm.Show();
             Close();

@@ -5,7 +5,7 @@ namespace SanktPetersburg.Core
 {
     public static class GameFactory
     {
-        public static Game CreateGame(int numberOfPlayers)
+        public static Game CreateGame(int numberOfPlayers, bool addUpgradeCards = true)
         {
             if (NumberOfPlayersIsNotValid(numberOfPlayers))
             {

@@ -19,7 +19,7 @@ namespace SanktPetersburg.Core
         public int CurrentPlayerId;
         internal bool LastTurn;
         public event EventHandler GameIsEnded;
-        internal Func<CardTypes, Card> PlayerChoosesCardToUpgrade;
+        internal Func<List<Card>, Card> PlayerChoosesCardToUpgrade;
         internal Func<Card, PlayerAction> PlayerChoosesActionForDrawnCard;
         internal Func<CardTypes> PlayerChoosesDrawPileForObservatory;
 
@@ -213,11 +213,12 @@ namespace SanktPetersburg.Core
             CardsToBuy.RemoveAt(cardPosition);
         }
 
-        private void CurrentPlayerPlaysUpgradedCard(Card cardToPlay)
+        private void CurrentPlayerPlaysUpgradedCard(Card upgradedCardToPlay)
         {
-            Card cardToUpgrade = PlayerChoosesCardToUpgrade(GetCardType(cardToPlay));
-            CheckCardToUpgrade(cardToPlay, cardToUpgrade);
-            CurrentPlayer.UpgradeCard(cardToUpgrade, cardToPlay);
+            var possibleCardsToUpgrade = CurrentPlayer.GetUpgradableCards(upgradedCardToPlay);
+            var cardToUpgrade = PlayerChoosesCardToUpgrade(possibleCardsToUpgrade);
+            CheckCardToUpgrade(upgradedCardToPlay, cardToUpgrade);
+            CurrentPlayer.UpgradeCard(cardToUpgrade, upgradedCardToPlay);
         }
 
         private void CheckCardToUpgrade(Card cardToPlay, Card cardToUpgrade)
@@ -377,7 +378,7 @@ namespace SanktPetersburg.Core
         public void InitializeCallbacks(Func<int> callbackToAskUserHowManyPointsHeWantsToGainForWarehouseScoring,
             Func<CardTypes> callbackToAskUserWhichDrawPileToUseForObservatory,
             Func<Card, PlayerAction> callbackToAskUserWhichActionToDoWithDrawnCard,
-            Func<CardTypes, Card> callbackToAskUserWhichCardToUpgrade)
+            Func<List<Card>, Card> callbackToAskUserWhichCardToUpgrade)
         {
             scoring.InitializeWarehouseScoring(callbackToAskUserHowManyPointsHeWantsToGainForWarehouseScoring);
             PlayerChoosesDrawPileForObservatory = callbackToAskUserWhichDrawPileToUseForObservatory;

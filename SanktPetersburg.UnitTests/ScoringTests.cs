@@ -755,73 +755,69 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void Final_scoring_earns_36_points_for_8_different_noble_cards()
         {
-            throw new NotImplementedException();
             var playerWithNobles = new Player
             {
                 Coins = 4,
                 VictoryPoints = 6,
-                Cards = new List<Card> { CardFactory.CreateWriter(), CardFactory.CreateAdministrator(), CardFactory.CreateSecretary(), CardFactory.CreateWarehouseManager(), CardFactory.CreateControler(), CardFactory.CreateJudge(), CardFactory.CreateMistressOfCeremonies() },
+                Cards = new List<Card> { CardFactory.CreateWriter(), CardFactory.CreateAdministrator(), CardFactory.CreateSecretary(), CardFactory.CreateWarehouseManager(), CardFactory.CreateControler(), CardFactory.CreateJudge(), CardFactory.CreateMistressOfCeremonies(), CardFactory.CreateAbbot() },
                 CardsInHand = new List<Card>()
             };
 
             playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
 
             Check.That(playerWithNobles.Coins).IsEqualTo(4);
-            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(34);
+            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(42);
         }
 
         [TestMethod]
         public void Final_scoring_earns_45_points_for_9_different_noble_cards()
         {
-            throw new NotImplementedException();
             var playerWithNobles = new Player
             {
                 Coins = 4,
                 VictoryPoints = 6,
-                Cards = new List<Card> { CardFactory.CreateWriter(), CardFactory.CreateAdministrator(), CardFactory.CreateSecretary(), CardFactory.CreateWarehouseManager(), CardFactory.CreateControler(), CardFactory.CreateJudge(), CardFactory.CreateMistressOfCeremonies() },
+                Cards = new List<Card> { CardFactory.CreateWriter(), CardFactory.CreateAdministrator(), CardFactory.CreateSecretary(), CardFactory.CreateWarehouseManager(), CardFactory.CreateControler(), CardFactory.CreateJudge(), CardFactory.CreateMistressOfCeremonies(), CardFactory.CreateAbbot(), CardFactory.CreateHerald() },
                 CardsInHand = new List<Card>()
             };
 
             playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
 
             Check.That(playerWithNobles.Coins).IsEqualTo(4);
-            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(34);
+            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(51);
         }
 
         [TestMethod]
         public void Final_scoring_earns_55_points_for_10_different_noble_cards()
         {
-            throw new NotImplementedException();
             var playerWithNobles = new Player
             {
                 Coins = 4,
                 VictoryPoints = 6,
-                Cards = new List<Card> { CardFactory.CreateWriter(), CardFactory.CreateAdministrator(), CardFactory.CreateSecretary(), CardFactory.CreateWarehouseManager(), CardFactory.CreateControler(), CardFactory.CreateJudge(), CardFactory.CreateMistressOfCeremonies() },
+                Cards = new List<Card> { CardFactory.CreateWriter(), CardFactory.CreateAdministrator(), CardFactory.CreateSecretary(), CardFactory.CreateWarehouseManager(), CardFactory.CreateControler(), CardFactory.CreateJudge(), CardFactory.CreateMistressOfCeremonies(), CardFactory.CreateAbbot(), CardFactory.CreateHerald(), CardFactory.CreateAdmiral() },
                 CardsInHand = new List<Card>()
             };
 
             playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
 
             Check.That(playerWithNobles.Coins).IsEqualTo(4);
-            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(34);
+            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(61);
         }
         
         [TestMethod]
         public void Final_scoring_earns_55_points_for_11_different_noble_cards()
         {
-            throw new NotImplementedException();
             var playerWithNobles = new Player
             {
                 Coins = 4,
                 VictoryPoints = 6,
-                Cards = new List<Card> { CardFactory.CreateWriter(), CardFactory.CreateAdministrator(), CardFactory.CreateSecretary(), CardFactory.CreateWarehouseManager(), CardFactory.CreateControler(), CardFactory.CreateJudge(), CardFactory.CreateMistressOfCeremonies() },
+                Cards = new List<Card> { CardFactory.CreateWriter(), CardFactory.CreateAdministrator(), CardFactory.CreateSecretary(), CardFactory.CreateWarehouseManager(), CardFactory.CreateControler(), CardFactory.CreateJudge(), CardFactory.CreateMistressOfCeremonies(), CardFactory.CreateAbbot(), CardFactory.CreateHerald(), CardFactory.CreateAdmiral(), CardFactory.CreateForeignMinister() },
                 CardsInHand = new List<Card>()
             };
 
             playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
 
             Check.That(playerWithNobles.Coins).IsEqualTo(4);
-            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(34);
+            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(61);
         }
         
         [TestMethod]

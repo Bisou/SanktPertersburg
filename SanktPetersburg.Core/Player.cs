@@ -120,5 +120,19 @@ namespace SanktPetersburg.Core
             BuyCard(cardToPlay, price);
             Cards.Remove(cardToUpgrade);
         }
+
+        public List<Card> GetUpgradableCards(Card upgradedCard)
+        {
+            if (upgradedCard is Building)
+            {
+                return Cards.OfType<Building>().Where(IsNotUpgraded).Cast<Card>().ToList();
+            }
+            throw new NotImplementedException();
+        }
+
+        private bool IsNotUpgraded(Building card)
+        {
+            return !(card is UpgradedBuilding);
+        }
     }
 }

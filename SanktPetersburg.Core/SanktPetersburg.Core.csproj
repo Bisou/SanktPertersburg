@@ -48,6 +48,8 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="UpgradedCraftsman.cs" />
+    <Compile Include="UpgradedNoble.cs" />
     <Compile Include="UpgradedBuilding.cs" />
     <Compile Include="CardTypes.cs" />
     <Compile Include="GamePhases.cs" />

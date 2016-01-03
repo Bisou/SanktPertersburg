@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
@@ -186,7 +187,7 @@ namespace SanktPetersburg.WinFormPourrie
             GameDescriptionLabel.Text = text;
         }
 
-        private static Card ChooseCardToUpgrade(CardTypes arg)
+        private static Card ChooseCardToUpgrade(List<Card> cardsThatCanBeUpgraded)
         {
             throw new NotImplementedException();
         }
