@@ -17,6 +17,7 @@ namespace SanktPetersburg.UnitTests
         private readonly IDrawPile craftmenDrawPile;
         private readonly IDrawPile buildingsDrawPile;
         private readonly IDrawPile noblesDrawPile;
+        private readonly IDrawPile upgradesDrawPile;
         private bool eventRaised;
 
         public GameTests()
@@ -27,12 +28,14 @@ namespace SanktPetersburg.UnitTests
             craftmenDrawPile = A.Fake<IDrawPile>();
             buildingsDrawPile = A.Fake<IDrawPile>();
             noblesDrawPile = A.Fake<IDrawPile>();
+            upgradesDrawPile = A.Fake<IDrawPile>();
             game = new Game
             {
                 scoring = scoring,
                 CraftsmenDrawPile = craftmenDrawPile,
                 BuildingsDrawPile = buildingsDrawPile,
                 NoblesDrawPile = noblesDrawPile,
+                UpgradesDrawPile = upgradesDrawPile,
                 CardsToBuy = new List<Card>(),
                 Players = new List<Player> { new Player { Cards = new List<Card>(), CardsInHand = new List<Card>() } },
                 CurrentPlayerId = 0
@@ -211,6 +214,20 @@ namespace SanktPetersburg.UnitTests
         }
 
         [TestMethod]
+        public void When_drawing_a_card_player_can_draw_from_the_upgrades_drawpile()
+        {
+            game.CurrentPhase = GamePhases.Buildings;
+            game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
+            A.CallTo(() => upgradesDrawPile.Count).Returns(32);
+            game.PlayerChoosesDrawPileForObservatory = () => CardTypes.Upgrades;
+            game.PlayerChoosesActionForDrawnCard = card => PlayerAction.Discard;
+
+            game.CurrentPlayerUsesHisObservatory();
+
+            A.CallTo(() => upgradesDrawPile.DrawCard()).MustHaveHappened(Repeated.Exactly.Once);
+        }
+
+        [TestMethod]
         public void When_drawing_a_card_player_can_choose_to_play_the_drawn_card()
         {
             game.CurrentPhase = GamePhases.Buildings;
@@ -310,11 +327,10 @@ namespace SanktPetersburg.UnitTests
             Check.That(game.CurrentPlayerCanUseObservatory()).IsFalse();
         }
 
-        [TestMethod, Ignore]
+        [TestMethod]
         public void Player_cannot_use_his_observatory_during_upgrade_phase()
         {
-            throw new NotImplementedException();
-            game.CurrentPhase = GamePhases.Nobles;
+            game.CurrentPhase = GamePhases.Upgrades;
             game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
 
             Check.That(game.CurrentPlayerCanUseObservatory()).IsFalse();
@@ -362,19 +378,6 @@ namespace SanktPetersburg.UnitTests
             Check.That(game.Players.First().Cards.OfType<Observatory>().Single().HasBeenUsed).IsFalse();
         }
 
-        [TestMethod, Ignore]
-        public void If_all_players_except_one_have_passed_we_do_not_end_the_upgrade_phase()
-        {
-            throw new NotImplementedException();
-        }
-
-        [TestMethod, Ignore]
-        public void Once_all_players_have_passed_we_end_the_upgrade_phase()
-        {
-            throw new NotImplementedException();
-        }
-
-
         [TestMethod]
         public void A_craftsman_is_of_type_craftsmen()
         {
@@ -415,20 +418,20 @@ namespace SanktPetersburg.UnitTests
             Check.That(cardType).IsEqualTo(CardTypes.Upgrades);
         }
 
-        [TestMethod, Ignore]
+        [TestMethod]
         public void An_upgraded_craftsman_is_of_type_upgrades()
         {
-            var upgradedBuilding = CardFactory.CreateBank();
+            var upgradedBuilding = CardFactory.CreateCarpenter();
 
             var cardType = game.GetCardType(upgradedBuilding);
 
             Check.That(cardType).IsEqualTo(CardTypes.Upgrades);
         }
 
-        [TestMethod, Ignore]
+        [TestMethod]
         public void An_upgraded_noble_is_of_type_upgrades()
         {
-            var upgradedBuilding = CardFactory.CreateBank();
+            var upgradedBuilding = CardFactory.CreateLadyInWaiting();
 
             var cardType = game.GetCardType(upgradedBuilding);
 
@@ -443,7 +446,7 @@ namespace SanktPetersburg.UnitTests
             game.Players.First().CardsInHand = new List<Card>();
             game.Players.First().Coins = 20; 
             var playerId = game.CurrentPlayerId;
-            game.PlayerChoosesCardToUpgrade = type => game.CurrentPlayer.Cards.Single();
+            game.PlayerChoosesCardToUpgrade = cards => game.CurrentPlayer.Cards.Single();
             game.CardsToBuy = new List<Card> { CardFactory.CreateBank() };
 
             game.CurrentPlayerBuysCard(0);
@@ -458,7 +461,7 @@ namespace SanktPetersburg.UnitTests
             game.Players.First().Cards = new List<Card> { CardFactory.CreateBank() };
             game.Players.First().CardsInHand = new List<Card>();
             game.Players.First().Coins = 20;
-            game.PlayerChoosesCardToUpgrade = type => game.CurrentPlayer.Cards.Single();
+            game.PlayerChoosesCardToUpgrade = cards => game.CurrentPlayer.Cards.Single();
             game.CardsToBuy = new List<Card> { CardFactory.CreateBank() };
 
             Check.ThatCode(() => game.CurrentPlayerBuysCard(0)).Throws<ApplicationException>();
@@ -472,7 +475,7 @@ namespace SanktPetersburg.UnitTests
             game.Players.First().CardsInHand = new List<Card>();
             game.Players.First().Coins = 20;
             var playerId = game.CurrentPlayerId;
-            game.PlayerChoosesCardToUpgrade = type => game.CurrentPlayer.Cards.Single();
+            game.PlayerChoosesCardToUpgrade = cards => game.CurrentPlayer.Cards.Single();
             game.CardsToBuy = new List<Card> { CardFactory.CreateBank() };
 
             game.CurrentPlayerBuysCard(0);
@@ -489,7 +492,7 @@ namespace SanktPetersburg.UnitTests
             game.Players.First().CardsInHand = new List<Card>();
             game.Players.First().Coins = 10;
             var playerId = game.CurrentPlayerId;
-            game.PlayerChoosesCardToUpgrade = type => game.CurrentPlayer.Cards.Single();
+            game.PlayerChoosesCardToUpgrade = cards => game.CurrentPlayer.Cards.Single();
             game.CardsToBuy = new List<Card> { CardFactory.CreateBank() };
 
             game.CurrentPlayerBuysCard(0);
@@ -497,7 +500,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(game.GetPlayer(playerId).Coins).IsEqualTo(2);
         }
 
-        [TestMethod, Ignore]
+        [TestMethod]
         public void Upgrading_a_craftman_is_cheaper_if_player_already_has_the_same_card()
         {
             throw new NotImplementedException();
@@ -537,13 +540,19 @@ namespace SanktPetersburg.UnitTests
             Check.That(game.GetPlayer(playerId).Coins).IsEqualTo(9);
         }
 
-        [TestMethod, Ignore]
+        [TestMethod]
+        public void When_upgrading_player_is_proposed_only_the_possible_cards()
+        {
+            throw new NotImplementedException();
+        }
+
+        [TestMethod]
         public void Player_can_upgrade_a_craftsman()
         {
             throw new NotImplementedException();
         }
 
-        [TestMethod, Ignore]
+        [TestMethod]
         public void Player_can_upgrade_a_noble()
         {
             throw new NotImplementedException();
@@ -624,6 +633,7 @@ namespace SanktPetersburg.UnitTests
             A.CallTo(() => craftmenDrawPile.DrawCard()).MustNotHaveHappened();
             A.CallTo(() => buildingsDrawPile.DrawCard()).MustHaveHappened(Repeated.Exactly.Times(6));
             A.CallTo(() => noblesDrawPile.DrawCard()).MustNotHaveHappened();
+            A.CallTo(() => upgradesDrawPile.DrawCard()).MustNotHaveHappened();
             Check.That(game.CardsToBuy).HasSize(8);
         }
 
@@ -744,6 +754,7 @@ namespace SanktPetersburg.UnitTests
             A.CallTo(() => craftmenDrawPile.DrawCard()).MustNotHaveHappened();
             A.CallTo(() => buildingsDrawPile.DrawCard()).MustNotHaveHappened();
             A.CallTo(() => noblesDrawPile.DrawCard()).MustHaveHappened(Repeated.Exactly.Times(2));
+            A.CallTo(() => upgradesDrawPile.DrawCard()).MustNotHaveHappened();
             Check.That(game.CardsToBuy).HasSize(8);
         }
 
@@ -842,52 +853,28 @@ namespace SanktPetersburg.UnitTests
         }
 
         [TestMethod]
-        public void After_the_nobles_phase_we_begin_a_new_turn()
+        public void After_the_nobles_phase_we_do_not_begin_a_new_turn()
         {
             game.CurrentPhase = GamePhases.Nobles;
             game.GameTurn = 3;
 
             game.EndCurrentPhase();
 
-            Check.That(game.GameTurn).IsEqualTo(4);
+            Check.That(game.GameTurn).IsEqualTo(3);
         }
 
         [TestMethod]
-        public void We_draw_only_craftmen_cards_to_get_back_to_8_cards_at_the_end_of_the_nobles_phase()
+        public void We_draw_only_upgrades_cards_to_get_back_to_8_cards_at_the_end_of_the_nobles_phase()
         {
             game.CurrentPhase = GamePhases.Nobles;
             game.CardsToBuy = fixture.Build<Card>().With(card => card.IsDiscounted, false).CreateMany(2).ToList();
 
             game.EndCurrentPhase();
 
-            A.CallTo(() => craftmenDrawPile.DrawCard()).MustHaveHappened(Repeated.Exactly.Times(6));
+            A.CallTo(() => craftmenDrawPile.DrawCard()).MustNotHaveHappened();
             A.CallTo(() => buildingsDrawPile.DrawCard()).MustNotHaveHappened();
             A.CallTo(() => noblesDrawPile.DrawCard()).MustNotHaveHappened();
-            Check.That(game.CardsToBuy).HasSize(8);
-        }
-
-        [TestMethod]
-        public void All_cards_to_buy_become_discounted_at_the_end_of_the_turn()
-        {
-            game.CurrentPhase = GamePhases.Nobles;
-            game.CardsToBuy = new List<Card> { CardFactory.CreateLumberjack(), CardFactory.CreateHospital(), CardFactory.CreateAdministrator() };
-
-            game.EndCurrentPhase();
-
-            Check.That(game.CardsToBuy).HasSize(8);
-            Check.That(game.CardsToBuy.Count(card => card.IsDiscounted)).IsEqualTo(3);
-        }
-
-        [TestMethod]
-        public void All_discounted_cards_to_buy_are_discarded_at_the_end_of_the_turn()
-        {
-            game.CurrentPhase = GamePhases.Nobles;
-            game.CardsToBuy = fixture.CreateMany<Card>(5).ToList();
-            game.CardsToBuy.ForEach(card => card.IsDiscounted = true);
-
-            game.EndCurrentPhase();
-
-            Check.That(game.CardsToBuy.Count(card => card.IsDiscounted)).IsEqualTo(0);
+            A.CallTo(() => upgradesDrawPile.DrawCard()).MustHaveHappened(Repeated.Exactly.Times(6));
             Check.That(game.CardsToBuy).HasSize(8);
         }
 
@@ -932,6 +919,135 @@ namespace SanktPetersburg.UnitTests
 
         #endregion
 
+        [TestMethod]
+        public void Craftmen_scoring_does_not_happen_at_the_end_of_the_upgrades_phase()
+        {
+            game.CurrentPhase = GamePhases.Upgrades;
+
+            game.EndCurrentPhase();
+
+            A.CallTo(() => scoring.ProcessScoringPhase(A<Player>.Ignored, GamePhases.Craftsmen)).MustNotHaveHappened();
+        }
+
+        [TestMethod]
+        public void Buildings_scoring_does_not_happen_at_the_end_of_the_upgrades_phase()
+        {
+            game.CurrentPhase = GamePhases.Upgrades;
+
+            game.EndCurrentPhase();
+
+            A.CallTo(() => scoring.ProcessScoringPhase(A<Player>.Ignored, GamePhases.Buildings)).MustNotHaveHappened();
+        }
+
+        [TestMethod]
+        public void Nobles_scoring_does_not_happen_at_the_end_of_the_upgrades_phase()
+        {
+            game.CurrentPhase = GamePhases.Upgrades;
+
+            game.EndCurrentPhase();
+
+            A.CallTo(() => scoring.ProcessScoringPhase(A<Player>.Ignored, GamePhases.Nobles)).MustNotHaveHappened();
+        }
+
+        [TestMethod]
+        public void After_the_upgrades_phase_we_have_the_craftmen_phase()
+        {
+            game.CurrentPhase = GamePhases.Upgrades;
+
+            game.EndCurrentPhase();
+
+            Check.That(game.CurrentPhase).IsEqualTo(GamePhases.Craftsmen);
+        }
+
+        [TestMethod]
+        public void After_the_upgrades_phase_we_begin_a_new_turn()
+        {
+            game.CurrentPhase = GamePhases.Upgrades;
+            game.GameTurn = 3;
+
+            game.EndCurrentPhase();
+
+            Check.That(game.GameTurn).IsEqualTo(4);
+        }
+
+        [TestMethod]
+        public void We_draw_only_craftmen_cards_to_get_back_to_8_cards_at_the_end_of_the_upgrades_phase()
+        {
+            game.CurrentPhase = GamePhases.Upgrades;
+            game.CardsToBuy = fixture.Build<Card>().With(card => card.IsDiscounted, false).CreateMany(2).ToList();
+
+            game.EndCurrentPhase();
+
+            A.CallTo(() => craftmenDrawPile.DrawCard()).MustHaveHappened(Repeated.Exactly.Times(6));
+            A.CallTo(() => buildingsDrawPile.DrawCard()).MustNotHaveHappened();
+            A.CallTo(() => noblesDrawPile.DrawCard()).MustNotHaveHappened();
+            A.CallTo(() => upgradesDrawPile.DrawCard()).MustNotHaveHappened();
+            Check.That(game.CardsToBuy).HasSize(8);
+        }
+
+        [TestMethod]
+        public void All_cards_to_buy_become_discounted_at_the_end_of_the_turn()
+        {
+            game.CurrentPhase = GamePhases.Upgrades;
+            game.CardsToBuy = new List<Card> { CardFactory.CreateLumberjack(), CardFactory.CreateHospital(), CardFactory.CreateAdministrator() };
+
+            game.EndCurrentPhase();
+
+            Check.That(game.CardsToBuy).HasSize(8);
+            Check.That(game.CardsToBuy.Count(card => card.IsDiscounted)).IsEqualTo(3);
+        }
+
+        [TestMethod]
+        public void All_discounted_cards_to_buy_are_discarded_at_the_end_of_the_turn()
+        {
+            game.CurrentPhase = GamePhases.Upgrades;
+            game.CardsToBuy = fixture.CreateMany<Card>(5).ToList();
+            game.CardsToBuy.ForEach(card => card.IsDiscounted = true);
+
+            game.EndCurrentPhase();
+
+            Check.That(game.CardsToBuy.Count(card => card.IsDiscounted)).IsEqualTo(0);
+            Check.That(game.CardsToBuy).HasSize(8);
+        }
+
+        [TestMethod]
+        public void After_the_end_of_the_upgrades_phase_no_player_has_already_passed()
+        {
+            game.CurrentPhase = GamePhases.Upgrades;
+            game.Players.First().HasPassed = true;
+
+            game.EndCurrentPhase();
+
+            Check.That(game.Players.First().HasPassed).IsFalse();
+        }
+
+        [TestMethod]
+        public void Once_all_players_have_passed_we_end_the_upgrades_phase()
+        {
+            game.Players = fixture.CreateMany<Player>(3).ToList();
+            game.Players.Take(2).ToList().ForEach(player => player.HasPassed = true);
+            game.Players.ForEach(player => player.Cards = new List<Card>());
+            game.CurrentPlayerId = 2;
+            game.CurrentPhase = GamePhases.Upgrades;
+
+            game.CurrentPlayerPasses();
+
+            Check.That(game.CurrentPhase).IsEqualTo(GamePhases.Craftsmen);
+        }
+
+        [TestMethod]
+        public void If_all_players_except_one_have_passed_we_do_not_end_the_upgrades_phase()
+        {
+            game.Players = fixture.CreateMany<Player>(4).ToList();
+            game.Players.Take(2).ToList().ForEach(player => player.HasPassed = true);
+            game.GetPlayer(2).HasPassed = false;
+            game.CurrentPlayerId = 3;
+            game.CurrentPhase = GamePhases.Upgrades;
+
+            game.CurrentPlayerPasses();
+
+            Check.That(game.CurrentPhase).IsEqualTo(GamePhases.Upgrades);
+        }
         #region End of Game
 
         [TestMethod]

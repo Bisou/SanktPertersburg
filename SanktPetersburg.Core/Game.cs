@@ -12,6 +12,7 @@ namespace SanktPetersburg.Core
         public IDrawPile CraftsmenDrawPile;
         public IDrawPile BuildingsDrawPile;
         public IDrawPile NoblesDrawPile;
+        public IDrawPile UpgradesDrawPile;
         public List<Card> CardsToBuy;
         internal GamePhases CurrentPhase;
         internal int GameTurn;

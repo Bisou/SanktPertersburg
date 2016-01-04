@@ -4,6 +4,7 @@ namespace SanktPetersburg.Core
     {
         Craftsmen,
         Buildings,
-        Nobles
+        Nobles,
+        Upgrades
     }
 }

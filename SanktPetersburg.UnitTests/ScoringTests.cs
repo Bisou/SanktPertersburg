@@ -116,22 +116,21 @@ namespace SanktPetersburg.UnitTests
             Check.That(playerWithCraftsmen.VictoryPoints).IsEqualTo(8);
         }
 
-        [TestMethod, Ignore]
+        [TestMethod]
         public void Craftsmen_scoring_earns_coins_and_points_for_upgraded_craftsmen_cards()
         {
-            throw new NotImplementedException();
             var playerWithUpgradedCraftsmen = new Player
             {
                 Coins = 4,
                 VictoryPoints = 6,
-                Cards = new List<Card> { CardFactory.CreateLumberjack(), CardFactory.CreateShepherd() },
+                Cards = new List<Card> { CardFactory.CreateWeaver(), CardFactory.CreateDockyard() },
                 CardsInHand = new List<Card>()
             };
 
             playerWithUpgradedCraftsmen = scoring.ProcessScoringPhase(playerWithUpgradedCraftsmen, GamePhases.Craftsmen);
 
-            Check.That(playerWithUpgradedCraftsmen.Coins).IsEqualTo(10);
-            Check.That(playerWithUpgradedCraftsmen.VictoryPoints).IsEqualTo(6);
+            Check.That(playerWithUpgradedCraftsmen.Coins).IsEqualTo(16);
+            Check.That(playerWithUpgradedCraftsmen.VictoryPoints).IsEqualTo(7);
         }
         
         #endregion
@@ -560,22 +559,21 @@ namespace SanktPetersburg.UnitTests
             Check.That(playerWithNobles.VictoryPoints).IsEqualTo(9);
         }
 
-        [TestMethod, Ignore]
+        [TestMethod]
         public void Nobles_scoring_earns_coins_and_points_for_upgraded_nobles_cards()
         {
-            throw new NotImplementedException();
             var playerWithUpgradedNobles = new Player
             {
                 Coins = 4,
                 VictoryPoints = 6,
-                Cards = new List<Card> { CardFactory.CreateWriter(), CardFactory.CreateMistressOfCeremonies() },
+                Cards = new List<Card> { CardFactory.CreateAbbot(), CardFactory.CreatePatriarch() },
                 CardsInHand = new List<Card>()
             };
 
             playerWithUpgradedNobles = scoring.ProcessScoringPhase(playerWithUpgradedNobles, GamePhases.Nobles);
 
-            Check.That(playerWithUpgradedNobles.Coins).IsEqualTo(11);
-            Check.That(playerWithUpgradedNobles.VictoryPoints).IsEqualTo(9);
+            Check.That(playerWithUpgradedNobles.Coins).IsEqualTo(5);
+            Check.That(playerWithUpgradedNobles.VictoryPoints).IsEqualTo(11);
         }
 
         #endregion
