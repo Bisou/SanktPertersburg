@@ -105,6 +105,9 @@ namespace SanktPetersburg.Core
                 case GamePhases.Nobles:
                     DrawANobleToBuy();
                     break;
+                case GamePhases.Upgrades:
+                    DrawAnUpgradeToBuy();
+                    break;
             }
         }
         
@@ -123,6 +126,11 @@ namespace SanktPetersburg.Core
             CardsToBuy.Add(NoblesDrawPile.DrawCard());
         }
 
+        private void DrawAnUpgradeToBuy()
+        {
+            CardsToBuy.Add(UpgradesDrawPile.DrawCard());
+        }
+
         private void SetNextPhase()
         {
             switch (CurrentPhase)
@@ -135,6 +143,9 @@ namespace SanktPetersburg.Core
                     return;
                 case GamePhases.Nobles:
                     EndNoblesPhase();
+                    return;
+                case GamePhases.Upgrades:
+                    EndUpgradesPhase();
                     return;
             }
         }
@@ -150,6 +161,11 @@ namespace SanktPetersburg.Core
         }
 
         private void EndNoblesPhase()
+        {
+            CurrentPhase = GamePhases.Upgrades;
+        }
+        
+        private void EndUpgradesPhase()
         {
             if (LastTurn)
             {
@@ -203,7 +219,7 @@ namespace SanktPetersburg.Core
         public void CurrentPlayerBuysCard(int cardPosition)
         {
             var boughtCard = CardsToBuy.ElementAt(cardPosition);
-            if (boughtCard is UpgradedBuilding)
+            if (boughtCard is IUpgradedCard)
             {
                 CurrentPlayerPlaysUpgradedCard(boughtCard);
             }
@@ -329,13 +345,15 @@ namespace SanktPetersburg.Core
                     return BuildingsDrawPile;
                 case CardTypes.Nobles:
                     return NoblesDrawPile;
+                case CardTypes.Upgrades:
+                    return UpgradesDrawPile;
             }
             return null;
         }
 
         internal CardTypes GetCardType(Card card)
         {
-            if (card is UpgradedBuilding)
+            if (card is IUpgradedCard)
             {
                 return CardTypes.Upgrades;
             }

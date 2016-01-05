@@ -82,6 +82,10 @@ namespace SanktPetersburg.Core
             {
                 points += i;
             }
+            if (points >= 55)
+            {
+                points = 55;
+            }
             return points;
         }
 

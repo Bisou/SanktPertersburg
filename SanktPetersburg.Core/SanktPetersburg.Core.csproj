@@ -48,6 +48,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="IUpgradedCard.cs" />
     <Compile Include="UpgradedCraftsman.cs" />
     <Compile Include="UpgradedNoble.cs" />
     <Compile Include="UpgradedBuilding.cs" />

@@ -1,7 +1,7 @@
 ﻿namespace SanktPetersburg.Core
 {
     [Equals, ToString]
-    public class UpgradedBuilding : Building
+    public class UpgradedBuilding : Building, IUpgradedCard
     {
         
     }

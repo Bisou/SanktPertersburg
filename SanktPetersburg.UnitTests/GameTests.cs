@@ -441,7 +441,6 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void When_playing_an_upgraded_building_player_will_buy_it()
         {
-            game.CurrentPhase = GamePhases.Buildings;
             game.Players.First().Cards = new List<Card> { CardFactory.CreateMarket() };
             game.Players.First().CardsInHand = new List<Card>();
             game.Players.First().Coins = 20; 
@@ -457,7 +456,6 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void When_playing_an_upgraded_building_player_cannot_select_an_upgraded_building_to_upgrade()
         {
-            game.CurrentPhase = GamePhases.Buildings;
             game.Players.First().Cards = new List<Card> { CardFactory.CreateBank() };
             game.Players.First().CardsInHand = new List<Card>();
             game.Players.First().Coins = 20;
@@ -470,7 +468,6 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void When_playing_an_upgraded_building_player_must_discard_the_building_to_upgrade()
         {
-            game.CurrentPhase = GamePhases.Buildings;
             game.Players.First().Cards = new List<Card> { CardFactory.CreateMarket() };
             game.Players.First().CardsInHand = new List<Card>();
             game.Players.First().Coins = 20;
@@ -487,7 +484,6 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void When_upgrading_a_building_player_must_pay_only_the_difference()
         {
-            game.CurrentPhase = GamePhases.Buildings;
             game.Players.First().Cards = new List<Card> { CardFactory.CreateMarket() };
             game.Players.First().CardsInHand = new List<Card>();
             game.Players.First().Coins = 10;
@@ -503,13 +499,21 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void Upgrading_a_craftman_is_cheaper_if_player_already_has_the_same_card()
         {
-            throw new NotImplementedException();
+            game.Players.First().Cards = new List<Card> { CardFactory.CreateShepherd(), CardFactory.CreateWeaver() };
+            game.Players.First().CardsInHand = new List<Card>();
+            game.Players.First().Coins = 10;
+            var playerId = game.CurrentPlayerId;
+            game.PlayerChoosesCardToUpgrade = cards => game.CurrentPlayer.Cards.First();
+            game.CardsToBuy = new List<Card> { CardFactory.CreateWeaver() };
+
+            game.CurrentPlayerBuysCard(0);
+
+            Check.That(game.GetPlayer(playerId).Coins).IsEqualTo(8);
         }
         
         [TestMethod]
         public void Upgrading_a_building_is_cheaper_if_it_is_discounted()
         {
-            game.CurrentPhase = GamePhases.Buildings;
             game.Players.First().Cards = new List<Card> { CardFactory.CreateMarket() };
             game.Players.First().CardsInHand = new List<Card>();
             game.Players.First().Coins = 10;
@@ -526,7 +530,6 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void Upgrading_a_building_cannot_be_cheaper_than_1_coin()
         {
-            game.CurrentPhase = GamePhases.Buildings;
             game.Players.First().Cards = new List<Card> { CardFactory.CreateAcademy() };
             game.Players.First().CardsInHand = new List<Card>();
             game.Players.First().Coins = 10;
@@ -549,13 +552,31 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void Player_can_upgrade_a_craftsman()
         {
-            throw new NotImplementedException();
+            game.Players.First().Cards = new List<Card> { CardFactory.CreateLumberjack() };
+            game.Players.First().CardsInHand = new List<Card>();
+            game.Players.First().Coins = 10;
+            var playerId = game.CurrentPlayerId;
+            game.PlayerChoosesCardToUpgrade = cards => game.CurrentPlayer.Cards.First();
+            game.CardsToBuy = new List<Card> { CardFactory.CreateCarpenter() };
+
+            game.CurrentPlayerBuysCard(0);
+
+            Check.That(game.GetPlayer(playerId).Coins).IsEqualTo(9);
         }
 
         [TestMethod]
         public void Player_can_upgrade_a_noble()
         {
-            throw new NotImplementedException();
+            game.Players.First().Cards = new List<Card> { CardFactory.CreateSecretary() };
+            game.Players.First().CardsInHand = new List<Card>();
+            game.Players.First().Coins = 10;
+            var playerId = game.CurrentPlayerId;
+            game.PlayerChoosesCardToUpgrade = cards => game.CurrentPlayer.Cards.First();
+            game.CardsToBuy = new List<Card> { CardFactory.CreateAbbot() };
+
+            game.CurrentPlayerBuysCard(0);
+
+            Check.That(game.GetPlayer(playerId).Coins).IsEqualTo(9);
         }
 
         #region Craftsmen Phase
