@@ -5,6 +5,7 @@ namespace SanktPetersburg.Core
         Craftsmen,
         Buildings,
         Nobles,
-        Upgrades
+        Upgrades,
+        Unknown
     }
 }

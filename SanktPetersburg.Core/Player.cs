@@ -120,28 +120,5 @@ namespace SanktPetersburg.Core
             BuyCard(cardToPlay, price);
             Cards.Remove(cardToUpgrade);
         }
-
-        //TODO: move it to IUpgradedCard class (and take the list of cards of the player as argument
-        public List<Card> GetUpgradableCards(Card upgradedCard)
-        {
-            if (upgradedCard is Craftsman)
-            {
-                return Cards.OfType<Craftsman>().Where(IsNotUpgraded).Cast<Card>().ToList();
-            }
-            if (upgradedCard is Building)
-            {
-                return Cards.OfType<Building>().Where(IsNotUpgraded).Cast<Card>().ToList();
-            }
-            if (upgradedCard is Noble)
-            {
-                return Cards.OfType<Noble>().Where(IsNotUpgraded).Cast<Card>().ToList();
-            }
-            throw new NotImplementedException();
-        }
-
-        private bool IsNotUpgraded(Card card)
-        {
-            return !(card is IUpgradedCard);
-        }
     }
 }

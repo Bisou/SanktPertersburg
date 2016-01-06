@@ -60,7 +60,6 @@ namespace SanktPetersburg.UnitTests
             CheckGameBasicProperties(game);
             Check.That(game.Players).HasSize(1);
             Check.That(game.CardsToBuy).HasSize(2);
-            //TODO: check the right value
         }
     }
 }

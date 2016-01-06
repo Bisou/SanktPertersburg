@@ -175,7 +175,7 @@ namespace SanktPetersburg.UnitTests
         {
             game.Players = new List<Player> { new Player(), new Player { Cards = new List<Card>(), Coins = 23 } };
             game.CurrentPlayerId = 0;
-            game.CardsToBuy = new List<Card> { new Card() };
+            game.CardsToBuy = new List<Card> { CardFactory.CreateBank() };
             game.CurrentPlayer.HasPassed = false;
 
             game.CurrentPlayerPasses();
@@ -1198,7 +1198,7 @@ namespace SanktPetersburg.UnitTests
         public void We_draw_only_upgrades_cards_to_get_back_to_8_cards_at_the_end_of_the_nobles_phase()
         {
             game.CurrentPhase = GamePhases.Nobles;
-            game.CardsToBuy = fixture.Build<Card>().With(card => card.IsDiscounted, false).CreateMany(2).ToList();
+            game.CardsToBuy = fixture.Build<Noble>().With(card => card.IsDiscounted, false).CreateMany(2).Cast<Card>().ToList();
 
             game.EndCurrentPhase();
 
@@ -1296,7 +1296,7 @@ namespace SanktPetersburg.UnitTests
         public void We_draw_only_craftmen_cards_to_get_back_to_8_cards_at_the_end_of_the_upgrades_phase()
         {
             game.CurrentPhase = GamePhases.Upgrades;
-            game.CardsToBuy = fixture.Build<Card>().With(card => card.IsDiscounted, false).CreateMany(2).ToList();
+            game.CardsToBuy = fixture.Build<Building>().With(card => card.IsDiscounted, false).CreateMany(2).Cast<Card>().ToList();
 
             game.EndCurrentPhase();
 

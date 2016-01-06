@@ -1,10 +1,12 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel;
+using System.Linq;
 
 namespace SanktPetersburg.Core
 {
     [Equals, ToString]
-    public class Card
+    public abstract class Card
     {
         public int Price { get; set; }
         public int Points { get; set; }
@@ -41,8 +43,30 @@ namespace SanktPetersburg.Core
         {
             get
             {                
-                throw new NotImplementedException(string.Format("Impossible to get the card type for {0}", Name));
+                return CardTypes.Unknown;
             }
+        }
+
+        public List<Card> GetUpgradableCards(List<Card> playerCards)
+        {
+            if (this is Craftsman)
+            {
+                return playerCards.OfType<Craftsman>().Where(card => card.IsNotUpgraded).Cast<Card>().ToList();
+            }
+            if (this is Building)
+            {
+                return playerCards.OfType<Building>().Where(card => card.IsNotUpgraded).Cast<Card>().ToList();
+            }
+            if (this is Noble)
+            {
+                return playerCards.OfType<Noble>().Where(card => card.IsNotUpgraded).Cast<Card>().ToList();
+            }
+            throw new NotImplementedException();
+        }
+
+        public bool IsNotUpgraded
+        {
+            get { return !(this is IUpgradedCard); } 
         }
     }
 }

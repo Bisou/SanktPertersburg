@@ -232,7 +232,7 @@ namespace SanktPetersburg.Core
 
         private void CurrentPlayerPlaysUpgradedCard(Card upgradedCardToPlay)
         {
-            var possibleCardsToUpgrade = CurrentPlayer.GetUpgradableCards(upgradedCardToPlay);
+            var possibleCardsToUpgrade = upgradedCardToPlay.GetUpgradableCards(CurrentPlayer.Cards);
             var cardToUpgrade = PlayerChoosesCardToUpgrade(possibleCardsToUpgrade);
             CheckCardToUpgrade(upgradedCardToPlay, cardToUpgrade);
             CurrentPlayer.UpgradeCard(cardToUpgrade, upgradedCardToPlay);
