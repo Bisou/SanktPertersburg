@@ -453,7 +453,13 @@ namespace SanktPetersburg.UnitTests
             Check.That(playerWithoutWarehouse.VictoryPoints).IsEqualTo(13);
             Check.That(warehouseScoringHasBeenTriggered).IsFalse();
         }
-        
+
+        [TestMethod, Ignore]
+        public void Mariinskiy_theatre_scores_1_coin_per_noble()
+        {
+            throw new NotImplementedException();
+        }
+
         #endregion
 
         #region Nobles Scoring
@@ -575,7 +581,12 @@ namespace SanktPetersburg.UnitTests
             Check.That(playerWithUpgradedNobles.Coins).IsEqualTo(5);
             Check.That(playerWithUpgradedNobles.VictoryPoints).IsEqualTo(11);
         }
-
+        
+        [TestMethod, Ignore]
+        public void Tax_collector_scores_1_coin_per_craftsman()
+        {
+            throw new NotImplementedException();
+        }
         #endregion
 
         #region Final Scoring
@@ -887,7 +898,6 @@ namespace SanktPetersburg.UnitTests
         }
 
         #endregion
-
 
     }
 }

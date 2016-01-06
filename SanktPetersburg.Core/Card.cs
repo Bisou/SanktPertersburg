@@ -1,4 +1,7 @@
-﻿namespace SanktPetersburg.Core
+﻿using System;
+using System.ComponentModel;
+
+namespace SanktPetersburg.Core
 {
     [Equals, ToString]
     public class Card
@@ -23,7 +26,23 @@
         {
             return Points;
         }
+
+        public virtual int GetCoins()
+        {
+            return Coins;
+        }
+
+        public virtual int GetDiscountForUpgrade()
+        {
+            return Price;
+        }
+
+        public virtual CardTypes Type
+        {
+            get
+            {                
+                throw new NotImplementedException(string.Format("Impossible to get the card type for {0}", Name));
+            }
+        }
     }
-
-
 }

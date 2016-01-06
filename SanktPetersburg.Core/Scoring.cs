@@ -38,7 +38,7 @@ namespace SanktPetersburg.Core
 
         private Player ProcessScoringPhase<T>(Player player) where T : Card
         {
-            player.Coins += player.Cards.OfType<T>().Sum(card => card.Coins);
+            player.Coins += player.Cards.OfType<T>().Sum(card => card.GetCoins());
             player.VictoryPoints += player.Cards.OfType<T>().Sum(card => card.GetPoints());
             if (typeof(T) == typeof(Building) && player.Cards.Any(card => card.Name.Equals(CardNames.Warehouse)))
             {

@@ -43,6 +43,20 @@ namespace SanktPetersburg.UnitTests
         }
 
 
+        [TestMethod, Ignore]
+        public void Carpenter_gives_a_1_coin_discount_for_buildings()
+        {
+            throw new NotImplementedException();
+        }
+
+        [TestMethod, Ignore]
+        public void Goldsmith_gives_a_1_coin_discount_for_nobles()
+        {
+            throw new NotImplementedException();
+        }
+
+        #region Player Basic Actions
+
         [TestMethod]
         public void Player_can_buy_a_card()
         {
@@ -170,6 +184,10 @@ namespace SanktPetersburg.UnitTests
             game.CurrentPlayerBuysCard(0);
             Check.That(game.CurrentPlayerId).IsEqualTo(0);
         }
+
+        #endregion
+
+        #region Using Observatory
 
         [TestMethod]
         public void When_drawing_a_card_player_can_draw_from_the_craftmen_drawpile()
@@ -378,24 +396,24 @@ namespace SanktPetersburg.UnitTests
             Check.That(game.Players.First().Cards.OfType<Observatory>().Single().HasBeenUsed).IsFalse();
         }
 
+        #endregion
+        
+        #region Card Types
+
         [TestMethod]
         public void A_craftsman_is_of_type_craftsmen()
         {
             var craftsman = CardFactory.CreateFurTrapper();
 
-            var cardType = game.GetCardType(craftsman);
-
-            Check.That(cardType).IsEqualTo(CardTypes.Craftsmen);
+            Check.That(craftsman.Type).IsEqualTo(CardTypes.Craftsmen);
         }
 
         [TestMethod]
         public void A_building_is_of_type_buildings()
         {
             var building = CardFactory.CreateMarket();
-
-            var cardType = game.GetCardType(building);
-
-            Check.That(cardType).IsEqualTo(CardTypes.Buildings);
+            
+            Check.That(building.Type).IsEqualTo(CardTypes.Buildings);
         }
 
         [TestMethod]
@@ -403,9 +421,7 @@ namespace SanktPetersburg.UnitTests
         {
             var noble = CardFactory.CreateWarehouseManager();
 
-            var cardType = game.GetCardType(noble);
-
-            Check.That(cardType).IsEqualTo(CardTypes.Nobles);
+            Check.That(noble.Type).IsEqualTo(CardTypes.Nobles);
         }
 
         [TestMethod]
@@ -413,37 +429,35 @@ namespace SanktPetersburg.UnitTests
         {
             var upgradedBuilding = CardFactory.CreateBank();
 
-            var cardType = game.GetCardType(upgradedBuilding);
-
-            Check.That(cardType).IsEqualTo(CardTypes.Upgrades);
+            Check.That(upgradedBuilding.Type).IsEqualTo(CardTypes.Upgrades);
         }
 
         [TestMethod]
         public void An_upgraded_craftsman_is_of_type_upgrades()
         {
-            var upgradedBuilding = CardFactory.CreateCarpenter();
+            var upgradedCraftsman = CardFactory.CreateCarpenter();
 
-            var cardType = game.GetCardType(upgradedBuilding);
-
-            Check.That(cardType).IsEqualTo(CardTypes.Upgrades);
+            Check.That(upgradedCraftsman.Type).IsEqualTo(CardTypes.Upgrades);
         }
 
         [TestMethod]
         public void An_upgraded_noble_is_of_type_upgrades()
         {
-            var upgradedBuilding = CardFactory.CreateLadyInWaiting();
+            var upgradedNoble = CardFactory.CreateLadyInWaiting();
 
-            var cardType = game.GetCardType(upgradedBuilding);
-
-            Check.That(cardType).IsEqualTo(CardTypes.Upgrades);
+            Check.That(upgradedNoble.Type).IsEqualTo(CardTypes.Upgrades);
         }
+
+        #endregion
+
+        #region Upgrading a card
 
         [TestMethod]
         public void When_playing_an_upgraded_building_player_will_buy_it()
         {
             game.Players.First().Cards = new List<Card> { CardFactory.CreateMarket() };
             game.Players.First().CardsInHand = new List<Card>();
-            game.Players.First().Coins = 20; 
+            game.Players.First().Coins = 20;
             var playerId = game.CurrentPlayerId;
             game.PlayerChoosesCardToUpgrade = cards => game.CurrentPlayer.Cards.Single();
             game.CardsToBuy = new List<Card> { CardFactory.CreateBank() };
@@ -510,7 +524,7 @@ namespace SanktPetersburg.UnitTests
 
             Check.That(game.GetPlayer(playerId).Coins).IsEqualTo(8);
         }
-        
+
         [TestMethod]
         public void Upgrading_a_building_is_cheaper_if_it_is_discounted()
         {
@@ -544,9 +558,303 @@ namespace SanktPetersburg.UnitTests
         }
 
         [TestMethod]
-        public void When_upgrading_player_is_proposed_only_the_possible_cards()
+        public void Potjemkin_village_is_worth_6_for_upgrade()
         {
-            throw new NotImplementedException();
+            //TODO: create a new class that overrides getdiscount
+            game.Players.First().Cards = new List<Card> { CardFactory.CreatePotjemkinVillage() };
+            game.Players.First().CardsInHand = new List<Card>();
+            game.Players.First().Coins = 10;
+            var playerId = game.CurrentPlayerId;
+            game.PlayerChoosesCardToUpgrade = type => game.CurrentPlayer.Cards.Single();
+            game.CardsToBuy = new List<Card> { CardFactory.CreateBank() };
+            game.CardsToBuy.Single().IsDiscounted = true;
+
+            game.CurrentPlayerBuysCard(0);
+
+            Check.That(game.GetPlayer(playerId).Coins).IsEqualTo(3);
+        }
+
+        [TestMethod]
+        public void When_playing_an_upgraded_building_player_is_proposed_only_the_possible_cards()
+        {
+            game.Players.First().Cards = new List<Card>
+            {
+                CardFactory.CreateAcademy(), 
+                CardFactory.CreateChurchOfTheSaviorOnBlood(), 
+                CardFactory.CreateAdministrator(), 
+                CardFactory.CreateObservatory(),
+                CardFactory.CreateFurTrapper(),
+                CardFactory.CreateWarehouse()
+            };
+            game.Players.First().CardsInHand = new List<Card>();
+            game.Players.First().Coins = 10;
+            List<Card> cardsToUpgrade = null;
+            game.PlayerChoosesCardToUpgrade = cardList =>
+            {
+                cardsToUpgrade = cardList;
+                return game.CurrentPlayer.Cards.First();
+            };
+            game.CardsToBuy = new List<Card> { CardFactory.CreateBank() };
+            game.CardsToBuy.Single().IsDiscounted = true;
+
+            game.CurrentPlayerBuysCard(0);
+
+            Check.That(cardsToUpgrade).ContainsExactly(new List<Card>
+            {
+                CardFactory.CreateAcademy(),  
+                CardFactory.CreateObservatory(),
+                CardFactory.CreateWarehouse()
+            });
+        }
+
+        [TestMethod]
+        public void Player_cannot_upgrade_an_used_observatory()
+        {
+            game.Players.First().Cards = new List<Card>
+            {
+                CardFactory.CreateAcademy(), 
+                CardFactory.CreateChurchOfTheSaviorOnBlood(), 
+                CardFactory.CreateAdministrator(),
+                CardFactory.CreateFurTrapper(),
+                CardFactory.CreateWarehouse()
+            };
+            var observatory = CardFactory.CreateObservatory();
+            observatory.HasBeenUsed = true;
+            game.Players.First().Cards.Add(observatory);
+            game.Players.First().CardsInHand = new List<Card>();
+            game.Players.First().Coins = 10;
+            List<Card> cardsToUpgrade = null;
+            game.PlayerChoosesCardToUpgrade = cardList =>
+            {
+                cardsToUpgrade = cardList;
+                return game.CurrentPlayer.Cards.Single();
+            };
+            game.CardsToBuy = new List<Card> { CardFactory.CreateBank() };
+            game.CardsToBuy.Single().IsDiscounted = true;
+
+            game.CurrentPlayerBuysCard(0);
+
+            Check.That(cardsToUpgrade).ContainsExactly(new List<Card>
+            {
+                CardFactory.CreateAcademy(),  
+                CardFactory.CreateWarehouse()
+            });
+        }
+
+        [TestMethod]
+        public void When_playing_an_upgraded_noble_player_is_proposed_only_the_possible_cards()
+        {
+            game.Players.First().Cards = new List<Card>
+            {
+                CardFactory.CreateWriter(),
+                CardFactory.CreateAdmiral(), 
+                CardFactory.CreateChurchOfTheSaviorOnBlood(), 
+                CardFactory.CreateAdministrator(), 
+                CardFactory.CreateObservatory(),
+                CardFactory.CreateFurTrapper(),
+                CardFactory.CreateWriter(),
+                CardFactory.CreateSecretary()
+            };
+            game.Players.First().CardsInHand = new List<Card>();
+            game.Players.First().Coins = 10;
+            List<Card> cardsToUpgrade = null;
+            game.PlayerChoosesCardToUpgrade = cardList =>
+            {
+                cardsToUpgrade = cardList;
+                return game.CurrentPlayer.Cards.First();
+            };
+            game.CardsToBuy = new List<Card> { CardFactory.CreateAbbot() };
+            game.CardsToBuy.Single().IsDiscounted = true;
+
+            game.CurrentPlayerBuysCard(0);
+
+            Check.That(cardsToUpgrade).ContainsExactly(new List<Card>
+            {
+                CardFactory.CreateWriter(), 
+                CardFactory.CreateAdministrator(), 
+                CardFactory.CreateWriter(),
+                CardFactory.CreateSecretary()
+            });
+        }
+
+        [TestMethod]
+        public void When_playing_a_carpenter_player_is_proposed_only_the_possible_cards()
+        {
+            game.Players.First().Cards = new List<Card>
+            {
+                CardFactory.CreateAcademy(), 
+                CardFactory.CreateTzar(),
+                CardFactory.CreateChurchOfTheSaviorOnBlood(), 
+                CardFactory.CreateAdministrator(), 
+                CardFactory.CreateLumberjack(),
+                CardFactory.CreateObservatory(),
+                CardFactory.CreateFurTrapper(),
+                CardFactory.CreateLumberjack(),
+                CardFactory.CreateWarehouse()
+            };
+            game.Players.First().CardsInHand = new List<Card>();
+            game.Players.First().Coins = 10;
+            List<Card> cardsToUpgrade = null;
+            game.PlayerChoosesCardToUpgrade = cardList =>
+            {
+                cardsToUpgrade = cardList;
+                return game.CurrentPlayer.Cards.First();
+            };
+            game.CardsToBuy = new List<Card> { CardFactory.CreateCarpenter() };
+            game.CardsToBuy.Single().IsDiscounted = true;
+
+            game.CurrentPlayerBuysCard(0);
+
+            Check.That(cardsToUpgrade).ContainsExactly(new List<Card>
+            {
+                CardFactory.CreateTzar(), 
+                CardFactory.CreateLumberjack(),
+                CardFactory.CreateLumberjack(),
+            });
+        }
+
+        [TestMethod]
+        public void When_playing_a_goldsmith_player_is_proposed_only_the_possible_cards()
+        {
+            game.Players.First().Cards = new List<Card>
+            {
+                CardFactory.CreateGoldMiner(), 
+                CardFactory.CreateTzar(),
+                CardFactory.CreateChurchOfTheSaviorOnBlood(), 
+                CardFactory.CreateAdministrator(), 
+                CardFactory.CreateLumberjack(),
+                CardFactory.CreateObservatory(),
+                CardFactory.CreateGoldMiner(),
+                CardFactory.CreateLumberjack(),
+                CardFactory.CreateWarehouse()
+            };
+            game.Players.First().CardsInHand = new List<Card>();
+            game.Players.First().Coins = 10;
+            List<Card> cardsToUpgrade = null;
+            game.PlayerChoosesCardToUpgrade = cardList =>
+            {
+                cardsToUpgrade = cardList;
+                return game.CurrentPlayer.Cards.First();
+            };
+            game.CardsToBuy = new List<Card> { CardFactory.CreateGoldsmith() };
+            game.CardsToBuy.Single().IsDiscounted = true;
+
+            game.CurrentPlayerBuysCard(0);
+
+            Check.That(cardsToUpgrade).ContainsExactly(new List<Card>
+            {
+                CardFactory.CreateGoldMiner(), 
+                CardFactory.CreateTzar(),
+                CardFactory.CreateGoldMiner(),
+            });
+        }
+
+        [TestMethod]
+        public void When_playing_a_weaver_player_is_proposed_only_the_possible_cards()
+        {
+            game.Players.First().Cards = new List<Card>
+            {
+                CardFactory.CreateAcademy(), 
+                CardFactory.CreateTzar(),
+                CardFactory.CreateChurchOfTheSaviorOnBlood(), 
+                CardFactory.CreateAdministrator(), 
+                CardFactory.CreateShepherd(),
+                CardFactory.CreateObservatory(),
+                CardFactory.CreateFurTrapper(),
+                CardFactory.CreateShepherd(),
+                CardFactory.CreateWarehouse()
+            };
+            game.Players.First().CardsInHand = new List<Card>();
+            game.Players.First().Coins = 10;
+            List<Card> cardsToUpgrade = null;
+            game.PlayerChoosesCardToUpgrade = cardList =>
+            {
+                cardsToUpgrade = cardList;
+                return game.CurrentPlayer.Cards.First();
+            };
+            game.CardsToBuy = new List<Card> { CardFactory.CreateWeaver() };
+            game.CardsToBuy.Single().IsDiscounted = true;
+
+            game.CurrentPlayerBuysCard(0);
+
+            Check.That(cardsToUpgrade).ContainsExactly(new List<Card>
+            {
+                CardFactory.CreateTzar(), 
+                CardFactory.CreateShepherd(),
+                CardFactory.CreateShepherd(),
+            });
+        }
+
+        [TestMethod]
+        public void When_playing_a_fur_shop_player_is_proposed_only_the_possible_cards()
+        {
+            game.Players.First().Cards = new List<Card>
+            {
+                CardFactory.CreateFurTrapper(), 
+                CardFactory.CreateFurShop(), 
+                CardFactory.CreateAdministrator(), 
+                CardFactory.CreateLumberjack(),
+                CardFactory.CreateObservatory(),
+                CardFactory.CreateFurTrapper(),
+                CardFactory.CreateTzar(),
+                CardFactory.CreateLumberjack(),
+                CardFactory.CreateWarehouse()
+            };
+            game.Players.First().CardsInHand = new List<Card>();
+            game.Players.First().Coins = 10;
+            List<Card> cardsToUpgrade = null;
+            game.PlayerChoosesCardToUpgrade = cardList =>
+            {
+                cardsToUpgrade = cardList;
+                return game.CurrentPlayer.Cards.First();
+            };
+            game.CardsToBuy = new List<Card> { CardFactory.CreateFurShop() };
+            game.CardsToBuy.Single().IsDiscounted = true;
+
+            game.CurrentPlayerBuysCard(0);
+
+            Check.That(cardsToUpgrade).ContainsExactly(new List<Card>
+            {
+                CardFactory.CreateFurTrapper(), 
+                CardFactory.CreateFurTrapper(),
+                CardFactory.CreateTzar(),
+            });
+        }
+
+        [TestMethod]
+        public void When_playing_a_dockyard_player_is_proposed_only_the_possible_cards()
+        {
+            game.Players.First().Cards = new List<Card>
+            {
+                CardFactory.CreateAcademy(), 
+                CardFactory.CreateTzar(),
+                CardFactory.CreateChurchOfTheSaviorOnBlood(), 
+                CardFactory.CreateAdministrator(), 
+                CardFactory.CreateShipBuilder(),
+                CardFactory.CreateObservatory(),
+                CardFactory.CreateShipBuilder(),
+                CardFactory.CreateLumberjack(),
+                CardFactory.CreateWarehouse()
+            };
+            game.Players.First().CardsInHand = new List<Card>();
+            game.Players.First().Coins = 10;
+            List<Card> cardsToUpgrade = null;
+            game.PlayerChoosesCardToUpgrade = cardList =>
+            {
+                cardsToUpgrade = cardList;
+                return game.CurrentPlayer.Cards.First();
+            };
+            game.CardsToBuy = new List<Card> { CardFactory.CreateDockyard() };
+            game.CardsToBuy.Single().IsDiscounted = true;
+
+            game.CurrentPlayerBuysCard(0);
+
+            Check.That(cardsToUpgrade).ContainsExactly(new List<Card>
+            {
+                CardFactory.CreateTzar(), 
+                CardFactory.CreateShipBuilder(),
+                CardFactory.CreateShipBuilder(),
+            });
         }
 
         [TestMethod]
@@ -578,6 +886,8 @@ namespace SanktPetersburg.UnitTests
 
             Check.That(game.GetPlayer(playerId).Coins).IsEqualTo(9);
         }
+
+        #endregion
 
         #region Craftsmen Phase
 
@@ -864,13 +1174,13 @@ namespace SanktPetersburg.UnitTests
         }
 
         [TestMethod]
-        public void After_the_nobles_phase_we_have_the_craftmen_phase()
+        public void After_the_nobles_phase_we_have_the_upgrades_phase()
         {
             game.CurrentPhase = GamePhases.Nobles;
 
             game.EndCurrentPhase();
 
-            Check.That(game.CurrentPhase).IsEqualTo(GamePhases.Craftsmen);
+            Check.That(game.CurrentPhase).IsEqualTo(GamePhases.Upgrades);
         }
 
         [TestMethod]
@@ -921,7 +1231,7 @@ namespace SanktPetersburg.UnitTests
 
             game.CurrentPlayerPasses();
 
-            Check.That(game.CurrentPhase).IsEqualTo(GamePhases.Craftsmen);
+            Check.That(game.CurrentPhase).IsEqualTo(GamePhases.Upgrades);
         }
 
         [TestMethod]
@@ -939,6 +1249,8 @@ namespace SanktPetersburg.UnitTests
         }
 
         #endregion
+
+        #region Upgrades Phase
 
         [TestMethod]
         public void Craftmen_scoring_does_not_happen_at_the_end_of_the_upgrades_phase()
@@ -981,17 +1293,6 @@ namespace SanktPetersburg.UnitTests
         }
 
         [TestMethod]
-        public void After_the_upgrades_phase_we_begin_a_new_turn()
-        {
-            game.CurrentPhase = GamePhases.Upgrades;
-            game.GameTurn = 3;
-
-            game.EndCurrentPhase();
-
-            Check.That(game.GameTurn).IsEqualTo(4);
-        }
-
-        [TestMethod]
         public void We_draw_only_craftmen_cards_to_get_back_to_8_cards_at_the_end_of_the_upgrades_phase()
         {
             game.CurrentPhase = GamePhases.Upgrades;
@@ -1003,31 +1304,6 @@ namespace SanktPetersburg.UnitTests
             A.CallTo(() => buildingsDrawPile.DrawCard()).MustNotHaveHappened();
             A.CallTo(() => noblesDrawPile.DrawCard()).MustNotHaveHappened();
             A.CallTo(() => upgradesDrawPile.DrawCard()).MustNotHaveHappened();
-            Check.That(game.CardsToBuy).HasSize(8);
-        }
-
-        [TestMethod]
-        public void All_cards_to_buy_become_discounted_at_the_end_of_the_turn()
-        {
-            game.CurrentPhase = GamePhases.Upgrades;
-            game.CardsToBuy = new List<Card> { CardFactory.CreateLumberjack(), CardFactory.CreateHospital(), CardFactory.CreateAdministrator() };
-
-            game.EndCurrentPhase();
-
-            Check.That(game.CardsToBuy).HasSize(8);
-            Check.That(game.CardsToBuy.Count(card => card.IsDiscounted)).IsEqualTo(3);
-        }
-
-        [TestMethod]
-        public void All_discounted_cards_to_buy_are_discarded_at_the_end_of_the_turn()
-        {
-            game.CurrentPhase = GamePhases.Upgrades;
-            game.CardsToBuy = fixture.CreateMany<Card>(5).ToList();
-            game.CardsToBuy.ForEach(card => card.IsDiscounted = true);
-
-            game.EndCurrentPhase();
-
-            Check.That(game.CardsToBuy.Count(card => card.IsDiscounted)).IsEqualTo(0);
             Check.That(game.CardsToBuy).HasSize(8);
         }
 
@@ -1069,12 +1345,56 @@ namespace SanktPetersburg.UnitTests
 
             Check.That(game.CurrentPhase).IsEqualTo(GamePhases.Upgrades);
         }
+        
+        #endregion
+
+        #region End of Turn
+
+        [TestMethod]
+        public void After_the_upgrades_phase_we_begin_a_new_turn()
+        {
+            game.CurrentPhase = GamePhases.Upgrades;
+            game.GameTurn = 3;
+
+            game.EndCurrentPhase();
+
+            Check.That(game.GameTurn).IsEqualTo(4);
+        }
+
+        [TestMethod]
+        public void All_cards_to_buy_become_discounted_at_the_end_of_the_turn()
+        {
+            game.CurrentPhase = GamePhases.Upgrades;
+            game.CardsToBuy = new List<Card> { CardFactory.CreateLumberjack(), CardFactory.CreateHospital(), CardFactory.CreateAdministrator() };
+
+            game.EndCurrentPhase();
+
+            Check.That(game.CardsToBuy).HasSize(8);
+            Check.That(game.CardsToBuy.Count(card => card.IsDiscounted)).IsEqualTo(3);
+        }
+
+        [TestMethod]
+        public void All_discounted_cards_to_buy_are_discarded_at_the_end_of_the_turn()
+        {
+            game.CurrentPhase = GamePhases.Upgrades;
+            game.CardsToBuy = fixture.CreateMany<Card>(5).ToList();
+            game.CardsToBuy.ForEach(card => card.IsDiscounted = true);
+
+            game.EndCurrentPhase();
+
+            Check.That(game.CardsToBuy.Count(card => card.IsDiscounted)).IsEqualTo(0);
+            Check.That(game.CardsToBuy).HasSize(8);
+        }
+
+        
+        #endregion
+        
         #region End of Game
 
         [TestMethod]
-        public void The_final_scoring_is_done_after_the_nobles_phase_of_the_last_turn()
+        public void The_final_scoring_is_done_after_the_upgrades_phase_of_the_last_turn()
         {
-            game.CurrentPhase = GamePhases.Nobles;
+            game.CurrentPhase = GamePhases.Upgrades;
             game.GameTurn = 3;
             game.Players = fixture.CreateMany<Player>(2).ToList();
             game.Players.ForEach(player => player.Cards = new List<Card>());
@@ -1105,8 +1425,8 @@ namespace SanktPetersburg.UnitTests
         public void Ending_the_final_scoring_raises_the_game_is_ended_event()
         {
             game.GameIsEnded += CatchGameIsEndedEvent;
-            game.CurrentPhase = GamePhases.Nobles;
-            game.LastTurn = true; 
+            game.CurrentPhase = GamePhases.Upgrades;
+            game.LastTurn = true;
             A.CallTo(() => scoring.ProcessFinalScoringPhase(A<Player>.Ignored)).Returns(new Player { Cards = new List<Card>() });
 
             game.EndCurrentPhase();
@@ -1120,10 +1440,6 @@ namespace SanktPetersburg.UnitTests
         }
 
         #endregion
-
-
-
-
 
     }
 }

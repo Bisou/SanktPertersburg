@@ -1,5 +1,4 @@
-﻿using System;
-using System.Linq;
+﻿using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using NFluent;
 using SanktPetersburg.Core;
@@ -785,69 +784,5 @@ namespace SanktPetersburg.UnitTests
             Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(CardNames.ForeignMinister))).IsEqualTo(1);
             Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(CardNames.Tzarina))).IsEqualTo(1);
         }
-
-        //TODO: upgrade draw pile + upgrade cards + check that upgrade cards are nobles... 
-        //pioche upgrade: 30 cartes
-        [TestMethod, Ignore]
-        public void Potjemkin_village_is_worth_6_for_upgrade()
-        {
-            throw new NotImplementedException();
-        }
-
-        [TestMethod, Ignore]
-        public void Mariinskiy_theatre_scores_1_coin_per_noble()
-        {
-            throw new NotImplementedException();
-        }
-
-        [TestMethod, Ignore]
-        public void Tax_collector_scores_1_coin_per_craftsman()
-        {
-            throw new NotImplementedException();
-        }
-
-        [TestMethod, Ignore]
-        public void Carpenter_gives_a_1_coin_discount_for_buildings()
-        {
-            throw new NotImplementedException();
-        }
-
-        [TestMethod, Ignore]
-        public void Carpenter_can_only_upgrade_a_lumberjack_or_a_tzar()
-        {
-            throw new NotImplementedException();
-        }
-
-        [TestMethod, Ignore]
-        public void Goldsmith_gives_a_1_coin_discount_for_nobles()
-        {
-            throw new NotImplementedException();
-        }
-
-        [TestMethod, Ignore]
-        public void Goldsmith_can_only_upgrade_a_gold_miner_or_a_tzar()
-        {
-            throw new NotImplementedException();
-        }
-
-        [TestMethod, Ignore]
-        public void Weaver_can_only_upgrade_a_shepherd_or_a_tzar()
-        {
-            throw new NotImplementedException();
-        }
-
-        [TestMethod, Ignore]
-        public void Fur_shop_can_only_upgrade_a_fur_trapper_or_a_tzar()
-        {
-            throw new NotImplementedException();
-        }
-
-        [TestMethod, Ignore]
-        public void Dockyard_can_only_upgrade_a_ship_builder_or_a_tzar()
-        {
-            throw new NotImplementedException();
-        }
-
-
     }
 }

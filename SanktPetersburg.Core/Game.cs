@@ -240,12 +240,12 @@ namespace SanktPetersburg.Core
 
         private void CheckCardToUpgrade(Card cardToPlay, Card cardToUpgrade)
         {
-            var typeOfCardToPlay = GetCardType(cardToPlay);
+            var typeOfCardToPlay = cardToPlay.Type;
             if (typeOfCardToPlay != CardTypes.Upgrades)
             {
                 throw new ApplicationException("This card is not an upgrade card!");
             }
-            var typeOfCardToUpgrade = GetCardType(cardToUpgrade);
+            var typeOfCardToUpgrade = cardToUpgrade.Type;
             if (typeOfCardToUpgrade == CardTypes.Upgrades)
             {
                 throw new ApplicationException("You cannot upgrade an upgrade card!");
@@ -271,7 +271,7 @@ namespace SanktPetersburg.Core
             return new List<string>
             {
                 "Does not contain the tokens for starting players yet",
-                "Does not contain the upgrade cards yet",
+                "Upgrade cards are not finished yet",
                 "Contains only the base game (no extension yet)"
             };
         }
@@ -351,27 +351,6 @@ namespace SanktPetersburg.Core
             return null;
         }
 
-        internal CardTypes GetCardType(Card card)
-        {
-            if (card is IUpgradedCard)
-            {
-                return CardTypes.Upgrades;
-            }
-            if (card is Craftsman)
-            {
-                return CardTypes.Craftsmen;
-            }
-            if (card is Building)
-            {
-                return CardTypes.Buildings;
-            }
-            if (card is Noble)
-            {
-                return CardTypes.Nobles;
-            }
-            throw new InvalidEnumArgumentException("Unknown card");
-        }
-
         private void CurrentPlayerPerformsAction(PlayerAction action, Card cardDrawn)
         {
             switch (action)
@@ -420,5 +399,7 @@ namespace SanktPetersburg.Core
         {
             throw new NotImplementedException();
         }
+
+        //TODO: extract an actionmanager class?
     }
 }

@@ -40,7 +40,7 @@ namespace SanktPetersburg.Core
             var discount = Cards.Count(card => card.Name.Equals(cardToBuy.Name));
             if (cardToUpgrade != null)
             {
-                discount += cardToUpgrade.Price;
+                discount += cardToUpgrade.GetDiscountForUpgrade();
             }
             if (cardToBuy.IsDiscounted)
             {
@@ -121,6 +121,7 @@ namespace SanktPetersburg.Core
             Cards.Remove(cardToUpgrade);
         }
 
+        //TODO: move it to IUpgradedCard class (and take the list of cards of the player as argument
         public List<Card> GetUpgradableCards(Card upgradedCard)
         {
             if (upgradedCard is Craftsman)
