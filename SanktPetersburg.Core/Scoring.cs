@@ -40,16 +40,40 @@ namespace SanktPetersburg.Core
         {
             player.Coins += player.Cards.OfType<T>().Sum(card => card.GetCoins());
             player.VictoryPoints += player.Cards.OfType<T>().Sum(card => card.GetPoints());
-            if (typeof(T) == typeof(Building) && player.Cards.Any(card => card.Name.Equals(CardNames.Warehouse)))
+            //TODO: refactor this shit!
+            if (typeof(T) == typeof(Building))
             {
                 player = ProcessWarehouseScoring(player);
+                player = ProcessMariinskiyTheatreScoring(player);
             }
+            if (typeof(T) == typeof(Noble))
+            {
+                player = ProcessTaxCollectorScoring(player);
+            }
+            return player;
+        }
+
+        private Player ProcessTaxCollectorScoring(Player player)
+        {
+            var coins = player.Cards.OfType<Craftsman>().Count();
+            player.Coins += coins;
+            return player;
+        }
+
+        private Player ProcessMariinskiyTheatreScoring(Player player)
+        {
+            var coins = player.Cards.OfType<Noble>().Count();
+            player.Coins += coins;
             return player;
         }
 
         private Player ProcessWarehouseScoring(Player player)
         {
             var numberOfWarehouses = player.Cards.Count(card => card.Name.Equals(CardNames.Warehouse));
+            if (numberOfWarehouses.Equals(0))
+            {
+                return player;
+            }
             var maximumPoints = numberOfWarehouses * 5;
             int points;
             while (true)

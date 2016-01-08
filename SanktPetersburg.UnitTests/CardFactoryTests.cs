@@ -213,7 +213,8 @@ namespace SanktPetersburg.UnitTests
         {
             var potjemkinVillage = CardFactory.CreatePotjemkinVillage();
 
-            Check.That(potjemkinVillage).IsInstanceOf<Building>();
+            Check.That(potjemkinVillage).IsInstanceOf<PotjemkinVillage>();
+            Check.That(potjemkinVillage).InheritsFrom<Building>();
             Check.That(potjemkinVillage.Name).IsEqualTo(CardNames.PotjemkinVillage);
             Check.That(potjemkinVillage.Price).IsEqualTo(2);
             Check.That(potjemkinVillage.Points).IsEqualTo(0);
@@ -391,6 +392,84 @@ namespace SanktPetersburg.UnitTests
         }
         #endregion
 
+        #region Upgraded Craftsmen
+        [TestMethod]
+        public void We_can_create_carpenter()
+        {
+            var carpenter = CardFactory.CreateCarpenter();
+
+            Check.That(carpenter).IsInstanceOf<Carpenter>();
+            Check.That(carpenter).InheritsFrom<IUpgradedCard>();
+            Check.That(carpenter).InheritsFrom<Craftsman>();
+            Check.That(carpenter.Name).IsEqualTo(CardNames.Carpenter);
+            Check.That(carpenter.Price).IsEqualTo(4);
+            Check.That(carpenter.Points).IsEqualTo(0);
+            Check.That(carpenter.Coins).IsEqualTo(3);
+            Check.That(carpenter.IsDiscounted).IsFalse();
+        }
+
+        [TestMethod]
+        public void We_can_create_goldsmith()
+        {
+            var goldsmith = CardFactory.CreateGoldsmith();
+
+            Check.That(goldsmith).IsInstanceOf<Goldsmith>();
+            Check.That(goldsmith).InheritsFrom<IUpgradedCard>();
+            Check.That(goldsmith).InheritsFrom<Craftsman>();
+            Check.That(goldsmith.Name).IsEqualTo(CardNames.Goldsmith);
+            Check.That(goldsmith.Price).IsEqualTo(6);
+            Check.That(goldsmith.Points).IsEqualTo(0);
+            Check.That(goldsmith.Coins).IsEqualTo(3);
+            Check.That(goldsmith.IsDiscounted).IsFalse();
+        }
+
+        [TestMethod]
+        public void We_can_create_weaver()
+        {
+            var weaver = CardFactory.CreateWeaver();
+
+            Check.That(weaver).IsInstanceOf<Weaver>();
+            Check.That(weaver).InheritsFrom<IUpgradedCard>();
+            Check.That(weaver).InheritsFrom<Craftsman>();
+            Check.That(weaver.Name).IsEqualTo(CardNames.Weaver);
+            Check.That(weaver.Price).IsEqualTo(8);
+            Check.That(weaver.Points).IsEqualTo(0);
+            Check.That(weaver.Coins).IsEqualTo(6);
+            Check.That(weaver.IsDiscounted).IsFalse();
+        }
+
+        [TestMethod]
+        public void We_can_create_fur_shop()
+        {
+            var furShop = CardFactory.CreateFurShop();
+
+            Check.That(furShop).IsInstanceOf<FurShop>();
+            Check.That(furShop).InheritsFrom<IUpgradedCard>();
+            Check.That(furShop).InheritsFrom<Craftsman>();
+            Check.That(furShop.Name).IsEqualTo(CardNames.FurShop);
+            Check.That(furShop.Price).IsEqualTo(10);
+            Check.That(furShop.Points).IsEqualTo(2);
+            Check.That(furShop.Coins).IsEqualTo(3);
+            Check.That(furShop.IsDiscounted).IsFalse();
+        }
+
+        [TestMethod]
+        public void We_can_create_dockyard()
+        {
+            var dockyard = CardFactory.CreateDockyard();
+
+            Check.That(dockyard).IsInstanceOf<Dockyard>();
+            Check.That(dockyard).InheritsFrom<IUpgradedCard>();
+            Check.That(dockyard).InheritsFrom<Craftsman>();
+            Check.That(dockyard.Name).IsEqualTo(CardNames.Dockyard);
+            Check.That(dockyard.Price).IsEqualTo(12);
+            Check.That(dockyard.Points).IsEqualTo(1);
+            Check.That(dockyard.Coins).IsEqualTo(6);
+            Check.That(dockyard.IsDiscounted).IsFalse();
+        }
+
+        #endregion
+
         #region Upgraded Buildings
         [TestMethod]
         public void We_can_create_mariinskiy_theatre()
@@ -398,6 +477,7 @@ namespace SanktPetersburg.UnitTests
             var theatre = CardFactory.CreateMariinskiyTheatre();
 
             Check.That(theatre).IsInstanceOf<UpgradedBuilding>();
+            Check.That(theatre).InheritsFrom<IUpgradedCard>();
             Check.That(theatre).InheritsFrom<Building>();
             Check.That(theatre.Name).IsEqualTo(CardNames.MariinskiyTheatre);
             Check.That(theatre.Price).IsEqualTo(10);
@@ -412,6 +492,7 @@ namespace SanktPetersburg.UnitTests
             var bank = CardFactory.CreateBank();
 
             Check.That(bank).IsInstanceOf<UpgradedBuilding>();
+            Check.That(bank).InheritsFrom<IUpgradedCard>();
             Check.That(bank).InheritsFrom<Building>();
             Check.That(bank.Name).IsEqualTo(CardNames.Bank);
             Check.That(bank.Price).IsEqualTo(13);
@@ -426,6 +507,7 @@ namespace SanktPetersburg.UnitTests
             var palace = CardFactory.CreatePeterhofPalace();
 
             Check.That(palace).IsInstanceOf<UpgradedBuilding>();
+            Check.That(palace).InheritsFrom<IUpgradedCard>();
             Check.That(palace).InheritsFrom<Building>();
             Check.That(palace.Name).IsEqualTo(CardNames.PeterhofPalace);
             Check.That(palace.Price).IsEqualTo(14);
@@ -440,6 +522,7 @@ namespace SanktPetersburg.UnitTests
             var cathedral = CardFactory.CreateSaintIsaacsCathedral();
 
             Check.That(cathedral).IsInstanceOf<UpgradedBuilding>();
+            Check.That(cathedral).InheritsFrom<IUpgradedCard>();
             Check.That(cathedral).InheritsFrom<Building>();
             Check.That(cathedral.Name).IsEqualTo(CardNames.SaintIsaacsCathedral);
             Check.That(cathedral.Price).IsEqualTo(15);
@@ -454,6 +537,7 @@ namespace SanktPetersburg.UnitTests
             var harbor = CardFactory.CreateHarbor();
 
             Check.That(harbor).IsInstanceOf<UpgradedBuilding>();
+            Check.That(harbor).InheritsFrom<IUpgradedCard>();
             Check.That(harbor).InheritsFrom<Building>();
             Check.That(harbor.Name).IsEqualTo(CardNames.Harbor);
             Check.That(harbor.Price).IsEqualTo(16);
@@ -468,6 +552,7 @@ namespace SanktPetersburg.UnitTests
             var church = CardFactory.CreateChurchOfTheSaviorOnBlood();
 
             Check.That(church).IsInstanceOf<UpgradedBuilding>();
+            Check.That(church).InheritsFrom<IUpgradedCard>();
             Check.That(church).InheritsFrom<Building>();
             Check.That(church.Name).IsEqualTo(CardNames.ChurchOfTheSaviorOnBlood);
             Check.That(church.Price).IsEqualTo(16);
@@ -482,6 +567,7 @@ namespace SanktPetersburg.UnitTests
             var palace = CardFactory.CreateCatherinePalace();
 
             Check.That(palace).IsInstanceOf<UpgradedBuilding>();
+            Check.That(palace).InheritsFrom<IUpgradedCard>();
             Check.That(palace).InheritsFrom<Building>();
             Check.That(palace.Name).IsEqualTo(CardNames.CatherinePalace);
             Check.That(palace.Price).IsEqualTo(17);
@@ -496,6 +582,7 @@ namespace SanktPetersburg.UnitTests
             var cloister = CardFactory.CreateSmolnyCloister();
 
             Check.That(cloister).IsInstanceOf<UpgradedBuilding>();
+            Check.That(cloister).InheritsFrom<IUpgradedCard>();
             Check.That(cloister).InheritsFrom<Building>();
             Check.That(cloister.Name).IsEqualTo(CardNames.SmolnyCloister);
             Check.That(cloister.Price).IsEqualTo(17);
@@ -510,6 +597,7 @@ namespace SanktPetersburg.UnitTests
             var hermitage = CardFactory.CreateHermitage();
 
             Check.That(hermitage).IsInstanceOf<UpgradedBuilding>();
+            Check.That(hermitage).InheritsFrom<IUpgradedCard>();
             Check.That(hermitage).InheritsFrom<Building>();
             Check.That(hermitage.Name).IsEqualTo(CardNames.Hermitage);
             Check.That(hermitage.Price).IsEqualTo(18);
@@ -524,6 +612,7 @@ namespace SanktPetersburg.UnitTests
             var palace = CardFactory.CreateWinterPalace();
 
             Check.That(palace).IsInstanceOf<UpgradedBuilding>();
+            Check.That(palace).InheritsFrom<IUpgradedCard>();
             Check.That(palace).InheritsFrom<Building>();
             Check.That(palace.Name).IsEqualTo(CardNames.WinterPalace);
             Check.That(palace.Price).IsEqualTo(19);
@@ -540,6 +629,7 @@ namespace SanktPetersburg.UnitTests
             var abbot = CardFactory.CreateAbbot();
 
             Check.That(abbot).IsInstanceOf<UpgradedNoble>();
+            Check.That(abbot).InheritsFrom<IUpgradedCard>();
             Check.That(abbot).InheritsFrom<Noble>();
             Check.That(abbot.Name).IsEqualTo(CardNames.Abbot);
             Check.That(abbot.Price).IsEqualTo(6);
@@ -554,6 +644,7 @@ namespace SanktPetersburg.UnitTests
             var herald = CardFactory.CreateHerald();
 
             Check.That(herald).IsInstanceOf<UpgradedNoble>();
+            Check.That(herald).InheritsFrom<IUpgradedCard>();
             Check.That(herald).InheritsFrom<Noble>();
             Check.That(herald.Name).IsEqualTo(CardNames.Herald);
             Check.That(herald.Price).IsEqualTo(8);
@@ -568,6 +659,7 @@ namespace SanktPetersburg.UnitTests
             var ladyInWaiting = CardFactory.CreateLadyInWaiting();
 
             Check.That(ladyInWaiting).IsInstanceOf<UpgradedNoble>();
+            Check.That(ladyInWaiting).InheritsFrom<IUpgradedCard>();
             Check.That(ladyInWaiting).InheritsFrom<Noble>();
             Check.That(ladyInWaiting.Name).IsEqualTo(CardNames.LadyInWaiting);
             Check.That(ladyInWaiting.Price).IsEqualTo(8);
@@ -582,6 +674,7 @@ namespace SanktPetersburg.UnitTests
             var senator = CardFactory.CreateSenator();
 
             Check.That(senator).IsInstanceOf<UpgradedNoble>();
+            Check.That(senator).InheritsFrom<IUpgradedCard>();
             Check.That(senator).InheritsFrom<Noble>();
             Check.That(senator.Name).IsEqualTo(CardNames.Senator);
             Check.That(senator.Price).IsEqualTo(12);
@@ -596,6 +689,7 @@ namespace SanktPetersburg.UnitTests
             var builder = CardFactory.CreateBuilder();
 
             Check.That(builder).IsInstanceOf<UpgradedNoble>();
+            Check.That(builder).InheritsFrom<IUpgradedCard>();
             Check.That(builder).InheritsFrom<Noble>();
             Check.That(builder.Name).IsEqualTo(CardNames.Builder);
             Check.That(builder.Price).IsEqualTo(10);
@@ -610,6 +704,7 @@ namespace SanktPetersburg.UnitTests
             var patriarch = CardFactory.CreatePatriarch();
 
             Check.That(patriarch).IsInstanceOf<UpgradedNoble>();
+            Check.That(patriarch).InheritsFrom<IUpgradedCard>();
             Check.That(patriarch).InheritsFrom<Noble>();
             Check.That(patriarch.Name).IsEqualTo(CardNames.Patriarch);
             Check.That(patriarch.Price).IsEqualTo(16);
@@ -624,6 +719,7 @@ namespace SanktPetersburg.UnitTests
             var taxCollector = CardFactory.CreateTaxCollector();
 
             Check.That(taxCollector).IsInstanceOf<UpgradedNoble>();
+            Check.That(taxCollector).InheritsFrom<IUpgradedCard>();
             Check.That(taxCollector).InheritsFrom<Noble>();
             Check.That(taxCollector.Name).IsEqualTo(CardNames.TaxCollector);
             Check.That(taxCollector.Price).IsEqualTo(17);
@@ -638,6 +734,7 @@ namespace SanktPetersburg.UnitTests
             var admiral = CardFactory.CreateAdmiral();
 
             Check.That(admiral).IsInstanceOf<UpgradedNoble>();
+            Check.That(admiral).InheritsFrom<IUpgradedCard>();
             Check.That(admiral).InheritsFrom<Noble>();
             Check.That(admiral.Name).IsEqualTo(CardNames.Admiral);
             Check.That(admiral.Price).IsEqualTo(18);
@@ -652,6 +749,7 @@ namespace SanktPetersburg.UnitTests
             var foreignMinister = CardFactory.CreateForeignMinister();
 
             Check.That(foreignMinister).IsInstanceOf<UpgradedNoble>();
+            Check.That(foreignMinister).InheritsFrom<IUpgradedCard>();
             Check.That(foreignMinister).InheritsFrom<Noble>();
             Check.That(foreignMinister.Name).IsEqualTo(CardNames.ForeignMinister);
             Check.That(foreignMinister.Price).IsEqualTo(20);
@@ -666,6 +764,7 @@ namespace SanktPetersburg.UnitTests
             var tzarina = CardFactory.CreateTzarina();
 
             Check.That(tzarina).IsInstanceOf<UpgradedNoble>();
+            Check.That(tzarina).InheritsFrom<IUpgradedCard>();
             Check.That(tzarina).InheritsFrom<Noble>();
             Check.That(tzarina.Name).IsEqualTo(CardNames.Tzarina);
             Check.That(tzarina.Price).IsEqualTo(24);
@@ -675,79 +774,6 @@ namespace SanktPetersburg.UnitTests
         }
         #endregion
 
-        #region Upgraded Craftsmen
-        [TestMethod]
-        public void We_can_create_carpenter()
-        {
-            var carpenter = CardFactory.CreateCarpenter();
-
-            Check.That(carpenter).IsInstanceOf<UpgradedCraftsman>();
-            Check.That(carpenter).InheritsFrom<Craftsman>();
-            Check.That(carpenter.Name).IsEqualTo(CardNames.Carpenter);
-            Check.That(carpenter.Price).IsEqualTo(4);
-            Check.That(carpenter.Points).IsEqualTo(0);
-            Check.That(carpenter.Coins).IsEqualTo(3);
-            Check.That(carpenter.IsDiscounted).IsFalse();
-        }
-
-        [TestMethod]
-        public void We_can_create_goldsmith()
-        {
-            var goldsmith = CardFactory.CreateGoldsmith();
-
-            Check.That(goldsmith).IsInstanceOf<UpgradedCraftsman>();
-            Check.That(goldsmith).InheritsFrom<Craftsman>();
-            Check.That(goldsmith.Name).IsEqualTo(CardNames.Goldsmith);
-            Check.That(goldsmith.Price).IsEqualTo(6);
-            Check.That(goldsmith.Points).IsEqualTo(0);
-            Check.That(goldsmith.Coins).IsEqualTo(3);
-            Check.That(goldsmith.IsDiscounted).IsFalse();
-        }
-
-        [TestMethod]
-        public void We_can_create_weaver()
-        {
-            var weaver = CardFactory.CreateWeaver();
-
-            Check.That(weaver).IsInstanceOf<UpgradedCraftsman>();
-            Check.That(weaver).InheritsFrom<Craftsman>();
-            Check.That(weaver.Name).IsEqualTo(CardNames.Weaver);
-            Check.That(weaver.Price).IsEqualTo(8);
-            Check.That(weaver.Points).IsEqualTo(0);
-            Check.That(weaver.Coins).IsEqualTo(6);
-            Check.That(weaver.IsDiscounted).IsFalse();
-        }
-
-        [TestMethod]
-        public void We_can_create_fur_shop()
-        {
-            var furShop = CardFactory.CreateFurShop();
-
-            Check.That(furShop).IsInstanceOf<UpgradedCraftsman>();
-            Check.That(furShop).InheritsFrom<Craftsman>();
-            Check.That(furShop.Name).IsEqualTo(CardNames.FurShop);
-            Check.That(furShop.Price).IsEqualTo(10);
-            Check.That(furShop.Points).IsEqualTo(2);
-            Check.That(furShop.Coins).IsEqualTo(3);
-            Check.That(furShop.IsDiscounted).IsFalse();
-        }
-
-        [TestMethod]
-        public void We_can_create_dockyard()
-        {
-            var dockyard = CardFactory.CreateDockyard();
-
-            Check.That(dockyard).IsInstanceOf<UpgradedCraftsman>();
-            Check.That(dockyard).InheritsFrom<Craftsman>();
-            Check.That(dockyard.Name).IsEqualTo(CardNames.Dockyard);
-            Check.That(dockyard.Price).IsEqualTo(12);
-            Check.That(dockyard.Points).IsEqualTo(1);
-            Check.That(dockyard.Coins).IsEqualTo(6);
-            Check.That(dockyard.IsDiscounted).IsFalse();
-        }
-
-        #endregion
-
         [TestMethod]
         public void We_can_create_the_upgrades_draw_pile()
         {
@@ -755,12 +781,11 @@ namespace SanktPetersburg.UnitTests
 
             Check.That(upgradesDrawPile).IsInstanceOf<DrawPile>();
             Check.That(upgradesDrawPile.Count).IsEqualTo(30);
-            Check.That(upgradesDrawPile.Cards.OfType<UpgradedCraftsman>()).HasSize(10);
-            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(CardNames.Carpenter))).IsEqualTo(1);
-            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(CardNames.Goldsmith))).IsEqualTo(1);
-            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(CardNames.Weaver))).IsEqualTo(2);
-            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(CardNames.FurShop))).IsEqualTo(3);
-            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(CardNames.Dockyard))).IsEqualTo(2);
+            Check.That(upgradesDrawPile.Cards.OfType<Carpenter>()).HasSize(1);
+            Check.That(upgradesDrawPile.Cards.OfType<Goldsmith>()).HasSize(1);
+            Check.That(upgradesDrawPile.Cards.OfType<Weaver>()).HasSize(2);
+            Check.That(upgradesDrawPile.Cards.OfType<FurShop>()).HasSize(3);
+            Check.That(upgradesDrawPile.Cards.OfType<Dockyard>()).HasSize(2);
             Check.That(upgradesDrawPile.Cards.OfType<UpgradedBuilding>()).HasSize(10);
             Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(CardNames.MariinskiyTheatre))).IsEqualTo(1);
             Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(CardNames.Bank))).IsEqualTo(1);

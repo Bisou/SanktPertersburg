@@ -43,13 +43,13 @@ namespace SanktPetersburg.UnitTests
         }
 
 
-        [TestMethod, Ignore]
+        [TestMethod]
         public void Carpenter_gives_a_1_coin_discount_for_buildings()
         {
             throw new NotImplementedException();
         }
 
-        [TestMethod, Ignore]
+        [TestMethod]
         public void Goldsmith_gives_a_1_coin_discount_for_nobles()
         {
             throw new NotImplementedException();
@@ -175,7 +175,7 @@ namespace SanktPetersburg.UnitTests
         {
             game.Players = new List<Player> { new Player(), new Player { Cards = new List<Card>(), Coins = 23 } };
             game.CurrentPlayerId = 0;
-            game.CardsToBuy = new List<Card> { CardFactory.CreateBank() };
+            game.CardsToBuy = new List<Card> { CardFactory.CreateLumberjack() };
             game.CurrentPlayer.HasPassed = false;
 
             game.CurrentPlayerPasses();
@@ -567,7 +567,6 @@ namespace SanktPetersburg.UnitTests
             var playerId = game.CurrentPlayerId;
             game.PlayerChoosesCardToUpgrade = type => game.CurrentPlayer.Cards.Single();
             game.CardsToBuy = new List<Card> { CardFactory.CreateBank() };
-            game.CardsToBuy.Single().IsDiscounted = true;
 
             game.CurrentPlayerBuysCard(0);
 
@@ -627,7 +626,7 @@ namespace SanktPetersburg.UnitTests
             game.PlayerChoosesCardToUpgrade = cardList =>
             {
                 cardsToUpgrade = cardList;
-                return game.CurrentPlayer.Cards.Single();
+                return game.CurrentPlayer.Cards.First();
             };
             game.CardsToBuy = new List<Card> { CardFactory.CreateBank() };
             game.CardsToBuy.Single().IsDiscounted = true;

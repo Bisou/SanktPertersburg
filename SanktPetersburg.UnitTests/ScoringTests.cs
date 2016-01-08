@@ -454,10 +454,38 @@ namespace SanktPetersburg.UnitTests
             Check.That(warehouseScoringHasBeenTriggered).IsFalse();
         }
 
-        [TestMethod, Ignore]
+        [TestMethod]
         public void Mariinskiy_theatre_scores_1_coin_per_noble()
         {
-            throw new NotImplementedException();
+            var playerWithTheater = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card> { CardFactory.CreateMariinskiyTheatre(), CardFactory.CreateAbbot(), CardFactory.CreateAdministrator(), CardFactory.CreateBuilder(), CardFactory.CreateWriter(), CardFactory.CreateWriter() },
+                CardsInHand = new List<Card>()
+            };
+
+            playerWithTheater = scoring.ProcessScoringPhase(playerWithTheater, GamePhases.Buildings);
+
+            Check.That(playerWithTheater.Coins).IsEqualTo(9);
+            Check.That(playerWithTheater.VictoryPoints).IsEqualTo(6); 
+        }
+
+        [TestMethod]
+        public void Mariinskiy_theatre_scores_coins_only_for_nobles()
+        {
+            var playerWithTheater = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card> { CardFactory.CreateMariinskiyTheatre(), CardFactory.CreateLumberjack(), CardFactory.CreateWeaver(), CardFactory.CreatePotjemkinVillage() },
+                CardsInHand = new List<Card>()
+            };
+
+            playerWithTheater = scoring.ProcessScoringPhase(playerWithTheater, GamePhases.Buildings);
+
+            Check.That(playerWithTheater.Coins).IsEqualTo(4);
+            Check.That(playerWithTheater.VictoryPoints).IsEqualTo(6); 
         }
 
         #endregion
@@ -582,10 +610,38 @@ namespace SanktPetersburg.UnitTests
             Check.That(playerWithUpgradedNobles.VictoryPoints).IsEqualTo(11);
         }
         
-        [TestMethod, Ignore]
+        [TestMethod]
         public void Tax_collector_scores_1_coin_per_craftsman()
         {
-            throw new NotImplementedException();
+            var playerWithTaxCollector = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card> { CardFactory.CreateTaxCollector(), CardFactory.CreateLumberjack(), CardFactory.CreateDockyard(), CardFactory.CreateGoldsmith(), CardFactory.CreateCarpenter(), CardFactory.CreateTzar(), CardFactory.CreateFurShop(), CardFactory.CreateFurShop(), CardFactory.CreateLumberjack() },
+                CardsInHand = new List<Card>()
+            };
+
+            playerWithTaxCollector = scoring.ProcessScoringPhase(playerWithTaxCollector, GamePhases.Nobles);
+
+            Check.That(playerWithTaxCollector.Coins).IsEqualTo(12);
+            Check.That(playerWithTaxCollector.VictoryPoints).IsEqualTo(6);
+        }
+        
+        [TestMethod]
+        public void Tax_collector_scores_coins_only_for_craftsmen()
+        {
+            var playerWithTaxCollector = new Player
+            {
+                Coins = 4,
+                VictoryPoints = 6,
+                Cards = new List<Card> { CardFactory.CreateTaxCollector(), CardFactory.CreateWriter(), CardFactory.CreateAcademy(), CardFactory.CreateBank() },
+                CardsInHand = new List<Card>()
+            };
+
+            playerWithTaxCollector = scoring.ProcessScoringPhase(playerWithTaxCollector, GamePhases.Nobles);
+
+            Check.That(playerWithTaxCollector.Coins).IsEqualTo(5);
+            Check.That(playerWithTaxCollector.VictoryPoints).IsEqualTo(6);
         }
         #endregion
 

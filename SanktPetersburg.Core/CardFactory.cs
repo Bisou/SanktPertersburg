@@ -191,7 +191,7 @@ namespace SanktPetersburg.Core
 
         internal static Card CreatePotjemkinVillage()
         {
-            return new Building
+            return new PotjemkinVillage
             {
                 Price = 2,
                 Points = 0,
@@ -391,7 +391,7 @@ namespace SanktPetersburg.Core
         #region Upgraded Craftsmen
         internal static Card CreateCarpenter()
         {
-            return new UpgradedCraftsman
+            return new Carpenter
             {
                 Price = 4,
                 Points = 0,
@@ -402,7 +402,7 @@ namespace SanktPetersburg.Core
 
         internal static Card CreateGoldsmith()
         {
-            return new UpgradedCraftsman
+            return new Goldsmith
             {
                 Price = 6,
                 Points = 0,
@@ -413,7 +413,7 @@ namespace SanktPetersburg.Core
 
         internal static Card CreateWeaver()
         {
-            return new UpgradedCraftsman
+            return new Weaver
             {
                 Price = 8,
                 Points = 0,
@@ -424,7 +424,7 @@ namespace SanktPetersburg.Core
 
         internal static Card CreateFurShop()
         {
-            return new UpgradedCraftsman
+            return new FurShop
             {
                 Price = 10,
                 Points = 2,
@@ -435,7 +435,7 @@ namespace SanktPetersburg.Core
 
         internal static Card CreateDockyard()
         {
-            return new UpgradedCraftsman
+            return new Dockyard
             {
                 Price = 12,
                 Points = 1,

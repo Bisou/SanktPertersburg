@@ -48,8 +48,13 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="FurShop.cs" />
+    <Compile Include="Dockyard.cs" />
+    <Compile Include="Weaver.cs" />
+    <Compile Include="Goldsmith.cs" />
     <Compile Include="IUpgradedCard.cs" />
-    <Compile Include="UpgradedCraftsman.cs" />
+    <Compile Include="PotjemkinVillage.cs" />
+    <Compile Include="Carpenter.cs" />
     <Compile Include="UpgradedNoble.cs" />
     <Compile Include="UpgradedBuilding.cs" />
     <Compile Include="CardTypes.cs" />
@@ -75,6 +80,9 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Cards\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="..\packages\Fody.1.29.3\build\portable-net+sl+win+wpa+wp\Fody.targets" Condition="Exists('..\packages\Fody.1.29.3\build\portable-net+sl+win+wpa+wp\Fody.targets')" />

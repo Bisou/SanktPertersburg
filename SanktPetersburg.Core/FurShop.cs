@@ -1,0 +1,27 @@
+﻿using System.Collections.Generic;
+using System.Linq;
+
+namespace SanktPetersburg.Core
+{
+    [Equals, ToString]
+    public class FurShop : Craftsman, IUpgradedCard
+    {
+        public override CardTypes Type
+        {
+            get { return CardTypes.Upgrades; }
+        }
+
+        public override List<Card> GetUpgradableCards(List<Card> playerCards)
+        {
+            return playerCards
+                    .Where(CardCanBeUpgradedToFurShop)
+                    .ToList();
+        }
+
+        private static bool CardCanBeUpgradedToFurShop(Card card)
+        {
+            return card.Name.Equals(CardNames.FurTrapper) 
+                || card.Name.Equals(CardNames.Tzar);
+        }
+    }
+}
