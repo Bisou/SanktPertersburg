@@ -2,6 +2,7 @@
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using NFluent;
 using SanktPetersburg.Core;
+using SanktPetersburg.Core.Cards;
 
 namespace SanktPetersburg.UnitTests
 {
@@ -15,7 +16,7 @@ namespace SanktPetersburg.UnitTests
             var lumberjack = CardFactory.CreateLumberjack();
 
             Check.That(lumberjack).IsInstanceOf<Craftsman>();
-            Check.That(lumberjack.Name).IsEqualTo(CardNames.Lumberjack);
+            Check.That(lumberjack.Name).IsEqualTo(Names.Lumberjack);
             Check.That(lumberjack.Price).IsEqualTo(3);
             Check.That(lumberjack.Points).IsEqualTo(0);
             Check.That(lumberjack.Coins).IsEqualTo(3);
@@ -28,7 +29,7 @@ namespace SanktPetersburg.UnitTests
             var goldMiner = CardFactory.CreateGoldMiner();
 
             Check.That(goldMiner).IsInstanceOf<Craftsman>();
-            Check.That(goldMiner.Name).IsEqualTo(CardNames.GoldMiner);
+            Check.That(goldMiner.Name).IsEqualTo(Names.GoldMiner);
             Check.That(goldMiner.Price).IsEqualTo(4);
             Check.That(goldMiner.Points).IsEqualTo(0);
             Check.That(goldMiner.Coins).IsEqualTo(3);
@@ -41,7 +42,7 @@ namespace SanktPetersburg.UnitTests
             var shepherd = CardFactory.CreateShepherd();
 
             Check.That(shepherd).IsInstanceOf<Craftsman>();
-            Check.That(shepherd.Name).IsEqualTo(CardNames.Shepherd);
+            Check.That(shepherd.Name).IsEqualTo(Names.Shepherd);
             Check.That(shepherd.Price).IsEqualTo(5);
             Check.That(shepherd.Points).IsEqualTo(0);
             Check.That(shepherd.Coins).IsEqualTo(3);
@@ -54,7 +55,7 @@ namespace SanktPetersburg.UnitTests
             var furTrapper = CardFactory.CreateFurTrapper();
 
             Check.That(furTrapper).IsInstanceOf<Craftsman>();
-            Check.That(furTrapper.Name).IsEqualTo(CardNames.FurTrapper);
+            Check.That(furTrapper.Name).IsEqualTo(Names.FurTrapper);
             Check.That(furTrapper.Price).IsEqualTo(6);
             Check.That(furTrapper.Points).IsEqualTo(0);
             Check.That(furTrapper.Coins).IsEqualTo(3);
@@ -67,7 +68,7 @@ namespace SanktPetersburg.UnitTests
             var shipBuilder = CardFactory.CreateShipBuilder();
 
             Check.That(shipBuilder).IsInstanceOf<Craftsman>();
-            Check.That(shipBuilder.Name).IsEqualTo(CardNames.ShipBuilder);
+            Check.That(shipBuilder.Name).IsEqualTo(Names.ShipBuilder);
             Check.That(shipBuilder.Price).IsEqualTo(7);
             Check.That(shipBuilder.Points).IsEqualTo(0);
             Check.That(shipBuilder.Coins).IsEqualTo(3);
@@ -80,7 +81,7 @@ namespace SanktPetersburg.UnitTests
             var newFarmer = CardFactory.CreateNewFarmer();
 
             Check.That(newFarmer).IsInstanceOf<Craftsman>();
-            Check.That(newFarmer.Name).IsEqualTo(CardNames.NewFarmer);
+            Check.That(newFarmer.Name).IsEqualTo(Names.NewFarmer);
             Check.That(newFarmer.Price).IsEqualTo(9);
             Check.That(newFarmer.Points).IsEqualTo(1);
             Check.That(newFarmer.Coins).IsEqualTo(3);
@@ -93,7 +94,7 @@ namespace SanktPetersburg.UnitTests
             var tzar = CardFactory.CreateTzar();
 
             Check.That(tzar).IsInstanceOf<Craftsman>();
-            Check.That(tzar.Name).IsEqualTo(CardNames.Tzar);
+            Check.That(tzar.Name).IsEqualTo(Names.Tzar);
             Check.That(tzar.Price).IsEqualTo(8);
             Check.That(tzar.Points).IsEqualTo(0);
             Check.That(tzar.Coins).IsEqualTo(3);
@@ -107,12 +108,12 @@ namespace SanktPetersburg.UnitTests
 
             Check.That(craftsmenDrawPile).IsInstanceOf<DrawPile>();
             Check.That(craftsmenDrawPile.Count).IsEqualTo(31);
-            Check.That(craftsmenDrawPile.Cards.Where(x => x.Name.Equals(CardNames.Lumberjack))).HasSize(6);
-            Check.That(craftsmenDrawPile.Cards.Where(x => x.Name.Equals(CardNames.GoldMiner))).HasSize(6);
-            Check.That(craftsmenDrawPile.Cards.Where(x => x.Name.Equals(CardNames.Shepherd))).HasSize(6);
-            Check.That(craftsmenDrawPile.Cards.Where(x => x.Name.Equals(CardNames.FurTrapper))).HasSize(6);
-            Check.That(craftsmenDrawPile.Cards.Where(x => x.Name.Equals(CardNames.ShipBuilder))).HasSize(6);
-            Check.That(craftsmenDrawPile.Cards.Where(x => x.Name.Equals(CardNames.Tzar))).HasSize(1);
+            Check.That(craftsmenDrawPile.Cards.Where(x => x.Name.Equals(Names.Lumberjack))).HasSize(6);
+            Check.That(craftsmenDrawPile.Cards.Where(x => x.Name.Equals(Names.GoldMiner))).HasSize(6);
+            Check.That(craftsmenDrawPile.Cards.Where(x => x.Name.Equals(Names.Shepherd))).HasSize(6);
+            Check.That(craftsmenDrawPile.Cards.Where(x => x.Name.Equals(Names.FurTrapper))).HasSize(6);
+            Check.That(craftsmenDrawPile.Cards.Where(x => x.Name.Equals(Names.ShipBuilder))).HasSize(6);
+            Check.That(craftsmenDrawPile.Cards.Where(x => x.Name.Equals(Names.Tzar))).HasSize(1);
         }
         #endregion
 
@@ -123,7 +124,7 @@ namespace SanktPetersburg.UnitTests
             var market = CardFactory.CreateMarket();
 
             Check.That(market).IsInstanceOf<Building>();
-            Check.That(market.Name).IsEqualTo(CardNames.Market);
+            Check.That(market.Name).IsEqualTo(Names.Market);
             Check.That(market.Price).IsEqualTo(5);
             Check.That(market.Points).IsEqualTo(1);
             Check.That(market.Coins).IsEqualTo(0);
@@ -136,7 +137,7 @@ namespace SanktPetersburg.UnitTests
             var customs = CardFactory.CreateCustoms();
 
             Check.That(customs).IsInstanceOf<Building>();
-            Check.That(customs.Name).IsEqualTo(CardNames.Customs);
+            Check.That(customs.Name).IsEqualTo(Names.Customs);
             Check.That(customs.Price).IsEqualTo(8);
             Check.That(customs.Points).IsEqualTo(2);
             Check.That(customs.Coins).IsEqualTo(0);
@@ -149,7 +150,7 @@ namespace SanktPetersburg.UnitTests
             var firehouse = CardFactory.CreateFirehouse();
 
             Check.That(firehouse).IsInstanceOf<Building>();
-            Check.That(firehouse.Name).IsEqualTo(CardNames.Firehouse);
+            Check.That(firehouse.Name).IsEqualTo(Names.Firehouse);
             Check.That(firehouse.Price).IsEqualTo(11);
             Check.That(firehouse.Points).IsEqualTo(3);
             Check.That(firehouse.Coins).IsEqualTo(0);
@@ -162,7 +163,7 @@ namespace SanktPetersburg.UnitTests
             var hospital = CardFactory.CreateHospital();
 
             Check.That(hospital).IsInstanceOf<Building>();
-            Check.That(hospital.Name).IsEqualTo(CardNames.Hospital);
+            Check.That(hospital.Name).IsEqualTo(Names.Hospital);
             Check.That(hospital.Price).IsEqualTo(14);
             Check.That(hospital.Points).IsEqualTo(4);
             Check.That(hospital.Coins).IsEqualTo(0);
@@ -175,7 +176,7 @@ namespace SanktPetersburg.UnitTests
             var library = CardFactory.CreateLibrary();
 
             Check.That(library).IsInstanceOf<Building>();
-            Check.That(library.Name).IsEqualTo(CardNames.Library);
+            Check.That(library.Name).IsEqualTo(Names.Library);
             Check.That(library.Price).IsEqualTo(17);
             Check.That(library.Points).IsEqualTo(5);
             Check.That(library.Coins).IsEqualTo(0);
@@ -188,7 +189,7 @@ namespace SanktPetersburg.UnitTests
             var theater = CardFactory.CreateTheater();
 
             Check.That(theater).IsInstanceOf<Building>();
-            Check.That(theater.Name).IsEqualTo(CardNames.Theater);
+            Check.That(theater.Name).IsEqualTo(Names.Theater);
             Check.That(theater.Price).IsEqualTo(20);
             Check.That(theater.Points).IsEqualTo(6);
             Check.That(theater.Coins).IsEqualTo(0);
@@ -201,7 +202,7 @@ namespace SanktPetersburg.UnitTests
             var academy = CardFactory.CreateAcademy();
 
             Check.That(academy).IsInstanceOf<Building>();
-            Check.That(academy.Name).IsEqualTo(CardNames.Academy);
+            Check.That(academy.Name).IsEqualTo(Names.Academy);
             Check.That(academy.Price).IsEqualTo(23);
             Check.That(academy.Points).IsEqualTo(7);
             Check.That(academy.Coins).IsEqualTo(0);
@@ -215,7 +216,7 @@ namespace SanktPetersburg.UnitTests
 
             Check.That(potjemkinVillage).IsInstanceOf<PotjemkinVillage>();
             Check.That(potjemkinVillage).InheritsFrom<Building>();
-            Check.That(potjemkinVillage.Name).IsEqualTo(CardNames.PotjemkinVillage);
+            Check.That(potjemkinVillage.Name).IsEqualTo(Names.PotjemkinVillage);
             Check.That(potjemkinVillage.Price).IsEqualTo(2);
             Check.That(potjemkinVillage.Points).IsEqualTo(0);
             Check.That(potjemkinVillage.Coins).IsEqualTo(0);
@@ -228,7 +229,7 @@ namespace SanktPetersburg.UnitTests
             var warehouse = CardFactory.CreateWarehouse();
 
             Check.That(warehouse).IsInstanceOf<Building>();
-            Check.That(warehouse.Name).IsEqualTo(CardNames.Warehouse);
+            Check.That(warehouse.Name).IsEqualTo(Names.Warehouse);
             Check.That(warehouse.Price).IsEqualTo(1);
             Check.That(warehouse.Points).IsEqualTo(0);
             Check.That(warehouse.Coins).IsEqualTo(0);
@@ -241,7 +242,7 @@ namespace SanktPetersburg.UnitTests
             var inn = CardFactory.CreateInn();
 
             Check.That(inn).IsInstanceOf<Building>();
-            Check.That(inn.Name).IsEqualTo(CardNames.Inn);
+            Check.That(inn.Name).IsEqualTo(Names.Inn);
             Check.That(inn.Price).IsEqualTo(2);
             Check.That(inn.Points).IsEqualTo(0);
             Check.That(inn.Coins).IsEqualTo(0);
@@ -254,7 +255,7 @@ namespace SanktPetersburg.UnitTests
             var observatory = CardFactory.CreateObservatory();
 
             Check.That(observatory).IsInstanceOf<Observatory>();
-            Check.That(observatory.Name).IsEqualTo(CardNames.Observatory);
+            Check.That(observatory.Name).IsEqualTo(Names.Observatory);
             Check.That(observatory.Price).IsEqualTo(6);
             Check.That(observatory.Points).IsEqualTo(1);
             Check.That(observatory.Coins).IsEqualTo(0);
@@ -269,17 +270,17 @@ namespace SanktPetersburg.UnitTests
 
             Check.That(buildingsDrawPile).IsInstanceOf<DrawPile>();
             Check.That(buildingsDrawPile.Count).IsEqualTo(28);
-            Check.That(buildingsDrawPile.Cards.Where(x => x.Name.Equals(CardNames.Market))).HasSize(5);
-            Check.That(buildingsDrawPile.Cards.Where(x => x.Name.Equals(CardNames.Customs))).HasSize(5);
-            Check.That(buildingsDrawPile.Cards.Where(x => x.Name.Equals(CardNames.Firehouse))).HasSize(3);
-            Check.That(buildingsDrawPile.Cards.Where(x => x.Name.Equals(CardNames.Hospital))).HasSize(3);
-            Check.That(buildingsDrawPile.Cards.Where(x => x.Name.Equals(CardNames.Library))).HasSize(3);
-            Check.That(buildingsDrawPile.Cards.Where(x => x.Name.Equals(CardNames.Theater))).HasSize(2);
-            Check.That(buildingsDrawPile.Cards.Where(x => x.Name.Equals(CardNames.Academy))).HasSize(1);
-            Check.That(buildingsDrawPile.Cards.Where(x => x.Name.Equals(CardNames.PotjemkinVillage))).HasSize(1);
-            Check.That(buildingsDrawPile.Cards.Where(x => x.Name.Equals(CardNames.Warehouse))).HasSize(2);
-            Check.That(buildingsDrawPile.Cards.Where(x => x.Name.Equals(CardNames.Inn))).HasSize(1);
-            Check.That(buildingsDrawPile.Cards.Where(x => x.Name.Equals(CardNames.Observatory))).HasSize(2);
+            Check.That(buildingsDrawPile.Cards.Where(x => x.Name.Equals(Names.Market))).HasSize(5);
+            Check.That(buildingsDrawPile.Cards.Where(x => x.Name.Equals(Names.Customs))).HasSize(5);
+            Check.That(buildingsDrawPile.Cards.Where(x => x.Name.Equals(Names.Firehouse))).HasSize(3);
+            Check.That(buildingsDrawPile.Cards.Where(x => x.Name.Equals(Names.Hospital))).HasSize(3);
+            Check.That(buildingsDrawPile.Cards.Where(x => x.Name.Equals(Names.Library))).HasSize(3);
+            Check.That(buildingsDrawPile.Cards.Where(x => x.Name.Equals(Names.Theater))).HasSize(2);
+            Check.That(buildingsDrawPile.Cards.Where(x => x.Name.Equals(Names.Academy))).HasSize(1);
+            Check.That(buildingsDrawPile.Cards.Where(x => x.Name.Equals(Names.PotjemkinVillage))).HasSize(1);
+            Check.That(buildingsDrawPile.Cards.Where(x => x.Name.Equals(Names.Warehouse))).HasSize(2);
+            Check.That(buildingsDrawPile.Cards.Where(x => x.Name.Equals(Names.Inn))).HasSize(1);
+            Check.That(buildingsDrawPile.Cards.Where(x => x.Name.Equals(Names.Observatory))).HasSize(2);
         }
         #endregion
 
@@ -290,7 +291,7 @@ namespace SanktPetersburg.UnitTests
             var writer = CardFactory.CreateWriter();
 
             Check.That(writer).IsInstanceOf<Noble>();
-            Check.That(writer.Name).IsEqualTo(CardNames.Writer);
+            Check.That(writer.Name).IsEqualTo(Names.Writer);
             Check.That(writer.Price).IsEqualTo(4);
             Check.That(writer.Points).IsEqualTo(0);
             Check.That(writer.Coins).IsEqualTo(1);
@@ -303,7 +304,7 @@ namespace SanktPetersburg.UnitTests
             var administrator = CardFactory.CreateAdministrator();
 
             Check.That(administrator).IsInstanceOf<Noble>();
-            Check.That(administrator.Name).IsEqualTo(CardNames.Administrator);
+            Check.That(administrator.Name).IsEqualTo(Names.Administrator);
             Check.That(administrator.Price).IsEqualTo(7);
             Check.That(administrator.Points).IsEqualTo(0);
             Check.That(administrator.Coins).IsEqualTo(2);
@@ -316,7 +317,7 @@ namespace SanktPetersburg.UnitTests
             var warehouseManager = CardFactory.CreateWarehouseManager();
 
             Check.That(warehouseManager).IsInstanceOf<Noble>();
-            Check.That(warehouseManager.Name).IsEqualTo(CardNames.WarehouseManager);
+            Check.That(warehouseManager.Name).IsEqualTo(Names.WarehouseManager);
             Check.That(warehouseManager.Price).IsEqualTo(10);
             Check.That(warehouseManager.Points).IsEqualTo(0);
             Check.That(warehouseManager.Coins).IsEqualTo(3);
@@ -329,7 +330,7 @@ namespace SanktPetersburg.UnitTests
             var secretary = CardFactory.CreateSecretary();
 
             Check.That(secretary).IsInstanceOf<Noble>();
-            Check.That(secretary.Name).IsEqualTo(CardNames.Secretary);
+            Check.That(secretary.Name).IsEqualTo(Names.Secretary);
             Check.That(secretary.Price).IsEqualTo(12);
             Check.That(secretary.Points).IsEqualTo(0);
             Check.That(secretary.Coins).IsEqualTo(4);
@@ -342,7 +343,7 @@ namespace SanktPetersburg.UnitTests
             var controler = CardFactory.CreateControler();
 
             Check.That(controler).IsInstanceOf<Noble>();
-            Check.That(controler.Name).IsEqualTo(CardNames.Controller);
+            Check.That(controler.Name).IsEqualTo(Names.Controller);
             Check.That(controler.Price).IsEqualTo(14);
             Check.That(controler.Points).IsEqualTo(1);
             Check.That(controler.Coins).IsEqualTo(4);
@@ -355,7 +356,7 @@ namespace SanktPetersburg.UnitTests
             var judge = CardFactory.CreateJudge();
 
             Check.That(judge).IsInstanceOf<Noble>();
-            Check.That(judge.Name).IsEqualTo(CardNames.Judge);
+            Check.That(judge.Name).IsEqualTo(Names.Judge);
             Check.That(judge.Price).IsEqualTo(16);
             Check.That(judge.Points).IsEqualTo(2);
             Check.That(judge.Coins).IsEqualTo(5);
@@ -368,7 +369,7 @@ namespace SanktPetersburg.UnitTests
             var mistressOfCeremonies = CardFactory.CreateMistressOfCeremonies();
 
             Check.That(mistressOfCeremonies).IsInstanceOf<Noble>();
-            Check.That(mistressOfCeremonies.Name).IsEqualTo(CardNames.MistressOfCeremonies);
+            Check.That(mistressOfCeremonies.Name).IsEqualTo(Names.MistressOfCeremonies);
             Check.That(mistressOfCeremonies.Price).IsEqualTo(18);
             Check.That(mistressOfCeremonies.Points).IsEqualTo(3);
             Check.That(mistressOfCeremonies.Coins).IsEqualTo(6);
@@ -382,13 +383,13 @@ namespace SanktPetersburg.UnitTests
 
             Check.That(noblesDrawPile).IsInstanceOf<DrawPile>();
             Check.That(noblesDrawPile.Count).IsEqualTo(27);
-            Check.That(noblesDrawPile.Cards.Where(x => x.Name.Equals(CardNames.Writer))).HasSize(6);
-            Check.That(noblesDrawPile.Cards.Where(x => x.Name.Equals(CardNames.Administrator))).HasSize(5);
-            Check.That(noblesDrawPile.Cards.Where(x => x.Name.Equals(CardNames.WarehouseManager))).HasSize(5);
-            Check.That(noblesDrawPile.Cards.Where(x => x.Name.Equals(CardNames.Secretary))).HasSize(4);
-            Check.That(noblesDrawPile.Cards.Where(x => x.Name.Equals(CardNames.Controller))).HasSize(3);
-            Check.That(noblesDrawPile.Cards.Where(x => x.Name.Equals(CardNames.Judge))).HasSize(2);
-            Check.That(noblesDrawPile.Cards.Where(x => x.Name.Equals(CardNames.MistressOfCeremonies))).HasSize(2);
+            Check.That(noblesDrawPile.Cards.Where(x => x.Name.Equals(Names.Writer))).HasSize(6);
+            Check.That(noblesDrawPile.Cards.Where(x => x.Name.Equals(Names.Administrator))).HasSize(5);
+            Check.That(noblesDrawPile.Cards.Where(x => x.Name.Equals(Names.WarehouseManager))).HasSize(5);
+            Check.That(noblesDrawPile.Cards.Where(x => x.Name.Equals(Names.Secretary))).HasSize(4);
+            Check.That(noblesDrawPile.Cards.Where(x => x.Name.Equals(Names.Controller))).HasSize(3);
+            Check.That(noblesDrawPile.Cards.Where(x => x.Name.Equals(Names.Judge))).HasSize(2);
+            Check.That(noblesDrawPile.Cards.Where(x => x.Name.Equals(Names.MistressOfCeremonies))).HasSize(2);
         }
         #endregion
 
@@ -401,7 +402,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(carpenter).IsInstanceOf<Carpenter>();
             Check.That(carpenter).InheritsFrom<IUpgradedCard>();
             Check.That(carpenter).InheritsFrom<Craftsman>();
-            Check.That(carpenter.Name).IsEqualTo(CardNames.Carpenter);
+            Check.That(carpenter.Name).IsEqualTo(Names.Carpenter);
             Check.That(carpenter.Price).IsEqualTo(4);
             Check.That(carpenter.Points).IsEqualTo(0);
             Check.That(carpenter.Coins).IsEqualTo(3);
@@ -416,7 +417,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(goldsmith).IsInstanceOf<Goldsmith>();
             Check.That(goldsmith).InheritsFrom<IUpgradedCard>();
             Check.That(goldsmith).InheritsFrom<Craftsman>();
-            Check.That(goldsmith.Name).IsEqualTo(CardNames.Goldsmith);
+            Check.That(goldsmith.Name).IsEqualTo(Names.Goldsmith);
             Check.That(goldsmith.Price).IsEqualTo(6);
             Check.That(goldsmith.Points).IsEqualTo(0);
             Check.That(goldsmith.Coins).IsEqualTo(3);
@@ -431,7 +432,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(weaver).IsInstanceOf<Weaver>();
             Check.That(weaver).InheritsFrom<IUpgradedCard>();
             Check.That(weaver).InheritsFrom<Craftsman>();
-            Check.That(weaver.Name).IsEqualTo(CardNames.Weaver);
+            Check.That(weaver.Name).IsEqualTo(Names.Weaver);
             Check.That(weaver.Price).IsEqualTo(8);
             Check.That(weaver.Points).IsEqualTo(0);
             Check.That(weaver.Coins).IsEqualTo(6);
@@ -446,7 +447,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(furShop).IsInstanceOf<FurShop>();
             Check.That(furShop).InheritsFrom<IUpgradedCard>();
             Check.That(furShop).InheritsFrom<Craftsman>();
-            Check.That(furShop.Name).IsEqualTo(CardNames.FurShop);
+            Check.That(furShop.Name).IsEqualTo(Names.FurShop);
             Check.That(furShop.Price).IsEqualTo(10);
             Check.That(furShop.Points).IsEqualTo(2);
             Check.That(furShop.Coins).IsEqualTo(3);
@@ -461,7 +462,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(dockyard).IsInstanceOf<Dockyard>();
             Check.That(dockyard).InheritsFrom<IUpgradedCard>();
             Check.That(dockyard).InheritsFrom<Craftsman>();
-            Check.That(dockyard.Name).IsEqualTo(CardNames.Dockyard);
+            Check.That(dockyard.Name).IsEqualTo(Names.Dockyard);
             Check.That(dockyard.Price).IsEqualTo(12);
             Check.That(dockyard.Points).IsEqualTo(1);
             Check.That(dockyard.Coins).IsEqualTo(6);
@@ -479,7 +480,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(theatre).IsInstanceOf<UpgradedBuilding>();
             Check.That(theatre).InheritsFrom<IUpgradedCard>();
             Check.That(theatre).InheritsFrom<Building>();
-            Check.That(theatre.Name).IsEqualTo(CardNames.MariinskiyTheatre);
+            Check.That(theatre.Name).IsEqualTo(Names.MariinskiyTheatre);
             Check.That(theatre.Price).IsEqualTo(10);
             Check.That(theatre.Points).IsEqualTo(0);
             Check.That(theatre.Coins).IsEqualTo(0);
@@ -494,7 +495,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(bank).IsInstanceOf<UpgradedBuilding>();
             Check.That(bank).InheritsFrom<IUpgradedCard>();
             Check.That(bank).InheritsFrom<Building>();
-            Check.That(bank.Name).IsEqualTo(CardNames.Bank);
+            Check.That(bank.Name).IsEqualTo(Names.Bank);
             Check.That(bank.Price).IsEqualTo(13);
             Check.That(bank.Points).IsEqualTo(1);
             Check.That(bank.Coins).IsEqualTo(5);
@@ -509,7 +510,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(palace).IsInstanceOf<UpgradedBuilding>();
             Check.That(palace).InheritsFrom<IUpgradedCard>();
             Check.That(palace).InheritsFrom<Building>();
-            Check.That(palace.Name).IsEqualTo(CardNames.PeterhofPalace);
+            Check.That(palace.Name).IsEqualTo(Names.PeterhofPalace);
             Check.That(palace.Price).IsEqualTo(14);
             Check.That(palace.Points).IsEqualTo(2);
             Check.That(palace.Coins).IsEqualTo(4);
@@ -524,7 +525,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(cathedral).IsInstanceOf<UpgradedBuilding>();
             Check.That(cathedral).InheritsFrom<IUpgradedCard>();
             Check.That(cathedral).InheritsFrom<Building>();
-            Check.That(cathedral.Name).IsEqualTo(CardNames.SaintIsaacsCathedral);
+            Check.That(cathedral.Name).IsEqualTo(Names.SaintIsaacsCathedral);
             Check.That(cathedral.Price).IsEqualTo(15);
             Check.That(cathedral.Points).IsEqualTo(3);
             Check.That(cathedral.Coins).IsEqualTo(3);
@@ -539,7 +540,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(harbor).IsInstanceOf<UpgradedBuilding>();
             Check.That(harbor).InheritsFrom<IUpgradedCard>();
             Check.That(harbor).InheritsFrom<Building>();
-            Check.That(harbor.Name).IsEqualTo(CardNames.Harbor);
+            Check.That(harbor.Name).IsEqualTo(Names.Harbor);
             Check.That(harbor.Price).IsEqualTo(16);
             Check.That(harbor.Points).IsEqualTo(2);
             Check.That(harbor.Coins).IsEqualTo(5);
@@ -554,7 +555,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(church).IsInstanceOf<UpgradedBuilding>();
             Check.That(church).InheritsFrom<IUpgradedCard>();
             Check.That(church).InheritsFrom<Building>();
-            Check.That(church.Name).IsEqualTo(CardNames.ChurchOfTheSaviorOnBlood);
+            Check.That(church.Name).IsEqualTo(Names.ChurchOfTheSaviorOnBlood);
             Check.That(church.Price).IsEqualTo(16);
             Check.That(church.Points).IsEqualTo(4);
             Check.That(church.Coins).IsEqualTo(2);
@@ -569,7 +570,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(palace).IsInstanceOf<UpgradedBuilding>();
             Check.That(palace).InheritsFrom<IUpgradedCard>();
             Check.That(palace).InheritsFrom<Building>();
-            Check.That(palace.Name).IsEqualTo(CardNames.CatherinePalace);
+            Check.That(palace.Name).IsEqualTo(Names.CatherinePalace);
             Check.That(palace.Price).IsEqualTo(17);
             Check.That(palace.Points).IsEqualTo(5);
             Check.That(palace.Coins).IsEqualTo(1);
@@ -584,7 +585,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(cloister).IsInstanceOf<UpgradedBuilding>();
             Check.That(cloister).InheritsFrom<IUpgradedCard>();
             Check.That(cloister).InheritsFrom<Building>();
-            Check.That(cloister.Name).IsEqualTo(CardNames.SmolnyCloister);
+            Check.That(cloister.Name).IsEqualTo(Names.SmolnyCloister);
             Check.That(cloister.Price).IsEqualTo(17);
             Check.That(cloister.Points).IsEqualTo(3);
             Check.That(cloister.Coins).IsEqualTo(4);
@@ -599,7 +600,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(hermitage).IsInstanceOf<UpgradedBuilding>();
             Check.That(hermitage).InheritsFrom<IUpgradedCard>();
             Check.That(hermitage).InheritsFrom<Building>();
-            Check.That(hermitage.Name).IsEqualTo(CardNames.Hermitage);
+            Check.That(hermitage.Name).IsEqualTo(Names.Hermitage);
             Check.That(hermitage.Price).IsEqualTo(18);
             Check.That(hermitage.Points).IsEqualTo(4);
             Check.That(hermitage.Coins).IsEqualTo(3);
@@ -614,7 +615,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(palace).IsInstanceOf<UpgradedBuilding>();
             Check.That(palace).InheritsFrom<IUpgradedCard>();
             Check.That(palace).InheritsFrom<Building>();
-            Check.That(palace.Name).IsEqualTo(CardNames.WinterPalace);
+            Check.That(palace.Name).IsEqualTo(Names.WinterPalace);
             Check.That(palace.Price).IsEqualTo(19);
             Check.That(palace.Points).IsEqualTo(5);
             Check.That(palace.Coins).IsEqualTo(2);
@@ -631,7 +632,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(abbot).IsInstanceOf<UpgradedNoble>();
             Check.That(abbot).InheritsFrom<IUpgradedCard>();
             Check.That(abbot).InheritsFrom<Noble>();
-            Check.That(abbot.Name).IsEqualTo(CardNames.Abbot);
+            Check.That(abbot.Name).IsEqualTo(Names.Abbot);
             Check.That(abbot.Price).IsEqualTo(6);
             Check.That(abbot.Points).IsEqualTo(1);
             Check.That(abbot.Coins).IsEqualTo(1);
@@ -646,7 +647,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(herald).IsInstanceOf<UpgradedNoble>();
             Check.That(herald).InheritsFrom<IUpgradedCard>();
             Check.That(herald).InheritsFrom<Noble>();
-            Check.That(herald.Name).IsEqualTo(CardNames.Herald);
+            Check.That(herald.Name).IsEqualTo(Names.Herald);
             Check.That(herald.Price).IsEqualTo(8);
             Check.That(herald.Points).IsEqualTo(0);
             Check.That(herald.Coins).IsEqualTo(4);
@@ -661,7 +662,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(ladyInWaiting).IsInstanceOf<UpgradedNoble>();
             Check.That(ladyInWaiting).InheritsFrom<IUpgradedCard>();
             Check.That(ladyInWaiting).InheritsFrom<Noble>();
-            Check.That(ladyInWaiting.Name).IsEqualTo(CardNames.LadyInWaiting);
+            Check.That(ladyInWaiting.Name).IsEqualTo(Names.LadyInWaiting);
             Check.That(ladyInWaiting.Price).IsEqualTo(8);
             Check.That(ladyInWaiting.Points).IsEqualTo(2);
             Check.That(ladyInWaiting.Coins).IsEqualTo(0);
@@ -676,7 +677,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(senator).IsInstanceOf<UpgradedNoble>();
             Check.That(senator).InheritsFrom<IUpgradedCard>();
             Check.That(senator).InheritsFrom<Noble>();
-            Check.That(senator.Name).IsEqualTo(CardNames.Senator);
+            Check.That(senator.Name).IsEqualTo(Names.Senator);
             Check.That(senator.Price).IsEqualTo(12);
             Check.That(senator.Points).IsEqualTo(2);
             Check.That(senator.Coins).IsEqualTo(2);
@@ -691,7 +692,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(builder).IsInstanceOf<UpgradedNoble>();
             Check.That(builder).InheritsFrom<IUpgradedCard>();
             Check.That(builder).InheritsFrom<Noble>();
-            Check.That(builder.Name).IsEqualTo(CardNames.Builder);
+            Check.That(builder.Name).IsEqualTo(Names.Builder);
             Check.That(builder.Price).IsEqualTo(10);
             Check.That(builder.Points).IsEqualTo(0);
             Check.That(builder.Coins).IsEqualTo(5);
@@ -706,7 +707,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(patriarch).IsInstanceOf<UpgradedNoble>();
             Check.That(patriarch).InheritsFrom<IUpgradedCard>();
             Check.That(patriarch).InheritsFrom<Noble>();
-            Check.That(patriarch.Name).IsEqualTo(CardNames.Patriarch);
+            Check.That(patriarch.Name).IsEqualTo(Names.Patriarch);
             Check.That(patriarch.Price).IsEqualTo(16);
             Check.That(patriarch.Points).IsEqualTo(4);
             Check.That(patriarch.Coins).IsEqualTo(0);
@@ -721,7 +722,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(taxCollector).IsInstanceOf<UpgradedNoble>();
             Check.That(taxCollector).InheritsFrom<IUpgradedCard>();
             Check.That(taxCollector).InheritsFrom<Noble>();
-            Check.That(taxCollector.Name).IsEqualTo(CardNames.TaxCollector);
+            Check.That(taxCollector.Name).IsEqualTo(Names.TaxCollector);
             Check.That(taxCollector.Price).IsEqualTo(17);
             Check.That(taxCollector.Points).IsEqualTo(0);
             Check.That(taxCollector.Coins).IsEqualTo(0);
@@ -736,7 +737,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(admiral).IsInstanceOf<UpgradedNoble>();
             Check.That(admiral).InheritsFrom<IUpgradedCard>();
             Check.That(admiral).InheritsFrom<Noble>();
-            Check.That(admiral.Name).IsEqualTo(CardNames.Admiral);
+            Check.That(admiral.Name).IsEqualTo(Names.Admiral);
             Check.That(admiral.Price).IsEqualTo(18);
             Check.That(admiral.Points).IsEqualTo(3);
             Check.That(admiral.Coins).IsEqualTo(3);
@@ -751,7 +752,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(foreignMinister).IsInstanceOf<UpgradedNoble>();
             Check.That(foreignMinister).InheritsFrom<IUpgradedCard>();
             Check.That(foreignMinister).InheritsFrom<Noble>();
-            Check.That(foreignMinister.Name).IsEqualTo(CardNames.ForeignMinister);
+            Check.That(foreignMinister.Name).IsEqualTo(Names.ForeignMinister);
             Check.That(foreignMinister.Price).IsEqualTo(20);
             Check.That(foreignMinister.Points).IsEqualTo(4);
             Check.That(foreignMinister.Coins).IsEqualTo(2);
@@ -766,7 +767,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(tzarina).IsInstanceOf<UpgradedNoble>();
             Check.That(tzarina).InheritsFrom<IUpgradedCard>();
             Check.That(tzarina).InheritsFrom<Noble>();
-            Check.That(tzarina.Name).IsEqualTo(CardNames.Tzarina);
+            Check.That(tzarina.Name).IsEqualTo(Names.Tzarina);
             Check.That(tzarina.Price).IsEqualTo(24);
             Check.That(tzarina.Points).IsEqualTo(6);
             Check.That(tzarina.Coins).IsEqualTo(0);
@@ -787,27 +788,27 @@ namespace SanktPetersburg.UnitTests
             Check.That(upgradesDrawPile.Cards.OfType<FurShop>()).HasSize(3);
             Check.That(upgradesDrawPile.Cards.OfType<Dockyard>()).HasSize(2);
             Check.That(upgradesDrawPile.Cards.OfType<UpgradedBuilding>()).HasSize(10);
-            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(CardNames.MariinskiyTheatre))).IsEqualTo(1);
-            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(CardNames.Bank))).IsEqualTo(1);
-            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(CardNames.PeterhofPalace))).IsEqualTo(1);
-            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(CardNames.SaintIsaacsCathedral))).IsEqualTo(1);
-            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(CardNames.Harbor))).IsEqualTo(1);
-            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(CardNames.ChurchOfTheSaviorOnBlood))).IsEqualTo(1);
-            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(CardNames.CatherinePalace))).IsEqualTo(1);
-            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(CardNames.SmolnyCloister))).IsEqualTo(1);
-            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(CardNames.Hermitage))).IsEqualTo(1);
-            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(CardNames.WinterPalace))).IsEqualTo(1);
+            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(Names.MariinskiyTheatre))).IsEqualTo(1);
+            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(Names.Bank))).IsEqualTo(1);
+            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(Names.PeterhofPalace))).IsEqualTo(1);
+            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(Names.SaintIsaacsCathedral))).IsEqualTo(1);
+            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(Names.Harbor))).IsEqualTo(1);
+            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(Names.ChurchOfTheSaviorOnBlood))).IsEqualTo(1);
+            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(Names.CatherinePalace))).IsEqualTo(1);
+            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(Names.SmolnyCloister))).IsEqualTo(1);
+            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(Names.Hermitage))).IsEqualTo(1);
+            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(Names.WinterPalace))).IsEqualTo(1);
             Check.That(upgradesDrawPile.Cards.OfType<UpgradedNoble>()).HasSize(10);
-            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(CardNames.Abbot))).IsEqualTo(1);
-            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(CardNames.Herald))).IsEqualTo(1);
-            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(CardNames.LadyInWaiting))).IsEqualTo(1);
-            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(CardNames.Senator))).IsEqualTo(1);
-            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(CardNames.Builder))).IsEqualTo(1);
-            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(CardNames.Patriarch))).IsEqualTo(1);
-            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(CardNames.TaxCollector))).IsEqualTo(1);
-            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(CardNames.Admiral))).IsEqualTo(1);
-            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(CardNames.ForeignMinister))).IsEqualTo(1);
-            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(CardNames.Tzarina))).IsEqualTo(1);
+            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(Names.Abbot))).IsEqualTo(1);
+            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(Names.Herald))).IsEqualTo(1);
+            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(Names.LadyInWaiting))).IsEqualTo(1);
+            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(Names.Senator))).IsEqualTo(1);
+            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(Names.Builder))).IsEqualTo(1);
+            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(Names.Patriarch))).IsEqualTo(1);
+            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(Names.TaxCollector))).IsEqualTo(1);
+            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(Names.Admiral))).IsEqualTo(1);
+            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(Names.ForeignMinister))).IsEqualTo(1);
+            Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(Names.Tzarina))).IsEqualTo(1);
         }
     }
 }

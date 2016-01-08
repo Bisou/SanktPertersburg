@@ -48,26 +48,26 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="FurShop.cs" />
-    <Compile Include="Dockyard.cs" />
-    <Compile Include="Weaver.cs" />
-    <Compile Include="Goldsmith.cs" />
-    <Compile Include="IUpgradedCard.cs" />
-    <Compile Include="PotjemkinVillage.cs" />
-    <Compile Include="Carpenter.cs" />
-    <Compile Include="UpgradedNoble.cs" />
-    <Compile Include="UpgradedBuilding.cs" />
-    <Compile Include="CardTypes.cs" />
+    <Compile Include="Cards\FurShop.cs" />
+    <Compile Include="Cards\Dockyard.cs" />
+    <Compile Include="Cards\Weaver.cs" />
+    <Compile Include="Cards\Goldsmith.cs" />
+    <Compile Include="Cards\IUpgradedCard.cs" />
+    <Compile Include="Cards\PotjemkinVillage.cs" />
+    <Compile Include="Cards\Carpenter.cs" />
+    <Compile Include="Cards\UpgradedNoble.cs" />
+    <Compile Include="Cards\UpgradedBuilding.cs" />
+    <Compile Include="Cards\Types.cs" />
     <Compile Include="GamePhases.cs" />
-    <Compile Include="Noble.cs" />
-    <Compile Include="Building.cs" />
+    <Compile Include="Cards\Noble.cs" />
+    <Compile Include="Cards\Building.cs" />
     <Compile Include="DrawPile.cs" />
-    <Compile Include="Card.cs" />
+    <Compile Include="Cards\Card.cs" />
     <Compile Include="CardFactory.cs" />
-    <Compile Include="CardNames.cs" />
-    <Compile Include="Craftsman.cs" />
+    <Compile Include="Cards\Names.cs" />
+    <Compile Include="Cards\Craftsman.cs" />
     <Compile Include="Game.cs" />
-    <Compile Include="Observatory.cs" />
+    <Compile Include="Cards\Observatory.cs" />
     <Compile Include="PlayerAction.cs" />
     <Compile Include="PlayerFactory.cs" />
     <Compile Include="GameFactory.cs" />
@@ -81,9 +81,7 @@
   <ItemGroup>
     <None Include="packages.config" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Cards\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="..\packages\Fody.1.29.3\build\portable-net+sl+win+wpa+wp\Fody.targets" Condition="Exists('..\packages\Fody.1.29.3\build\portable-net+sl+win+wpa+wp\Fody.targets')" />
   <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">

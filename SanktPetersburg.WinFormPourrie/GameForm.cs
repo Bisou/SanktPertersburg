@@ -4,6 +4,7 @@ using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
 using SanktPetersburg.Core;
+using SanktPetersburg.Core.Cards;
 
 namespace SanktPetersburg.WinFormPourrie
 {
@@ -215,7 +216,7 @@ namespace SanktPetersburg.WinFormPourrie
             return askingForm.ReturnValue;
         }
 
-        private CardTypes ChooseDrawPile()
+        private Types ChooseDrawPile()
         {
             var askingForm = new ChooseDrawPile(game);
             askingForm.ShowDialog();

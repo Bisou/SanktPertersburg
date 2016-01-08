@@ -1,6 +1,6 @@
-namespace SanktPetersburg.Core
+namespace SanktPetersburg.Core.Cards
 {
-    public enum CardTypes
+    public enum Types
     {
         Craftsmen,
         Buildings,

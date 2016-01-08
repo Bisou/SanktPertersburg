@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using SanktPetersburg.Core.Cards;
 
 namespace SanktPetersburg.Core
 {
@@ -16,7 +17,7 @@ namespace SanktPetersburg.Core
 
         public bool HasInn
         {
-            get { return Cards.Any(card => card.Name.Equals(CardNames.Inn)); } 
+            get { return Cards.Any(card => card.Name.Equals(Names.Inn)); } 
         }
 
         public void BuyCard(Card card)
@@ -91,7 +92,7 @@ namespace SanktPetersburg.Core
         private int GetMaxCardsInHand()
         {
             var maxCardsInHand = 3;
-            if (Cards.Any(card => card.Name.Equals(CardNames.Inn)))
+            if (Cards.Any(card => card.Name.Equals(Names.Inn)))
             {
                 maxCardsInHand++;
             }

@@ -1,15 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 
-namespace SanktPetersburg.Core
+namespace SanktPetersburg.Core.Cards
 {
     [Equals, ToString]
     public class UpgradedBuilding : Building, IUpgradedCard
     {
-        public override CardTypes Type
+        public override Types Type
         {
-            get { return CardTypes.Upgrades; }
+            get { return Types.Upgrades; }
         }
 
         public override List<Card> GetUpgradableCards(List<Card> playerCards)

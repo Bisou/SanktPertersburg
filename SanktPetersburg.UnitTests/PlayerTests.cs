@@ -5,6 +5,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using NFluent;
 using Ploeh.AutoFixture;
 using SanktPetersburg.Core;
+using SanktPetersburg.Core.Cards;
 
 namespace SanktPetersburg.UnitTests
 {
@@ -295,7 +296,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(player.Coins).IsEqualTo(48);
             Check.That(player.Cards).HasSize(2);
             Check.That(player.CardsInHand).HasSize(0);
-            Check.That(player.Cards.Count(card => card.Name.Equals(CardNames.Lumberjack))).IsEqualTo(2);
+            Check.That(player.Cards.Count(card => card.Name.Equals(Names.Lumberjack))).IsEqualTo(2);
         }
 
         [TestMethod]

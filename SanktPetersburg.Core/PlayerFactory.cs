@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using SanktPetersburg.Core.Cards;
 
 namespace SanktPetersburg.Core
 {

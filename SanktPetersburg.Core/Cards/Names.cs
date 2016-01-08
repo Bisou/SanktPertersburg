@@ -1,6 +1,6 @@
-﻿namespace SanktPetersburg.Core
+﻿namespace SanktPetersburg.Core.Cards
 {
-    public static class CardNames
+    public static class Names
     {
         public const string Lumberjack = "Lumberjack";
         public const string GoldMiner = "Gold Miner";

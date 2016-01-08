@@ -1,4 +1,4 @@
-namespace SanktPetersburg.Core
+namespace SanktPetersburg.Core.Cards
 {
     [Equals, ToString]
     public class PotjemkinVillage : Building

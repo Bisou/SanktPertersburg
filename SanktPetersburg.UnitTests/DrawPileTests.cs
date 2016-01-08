@@ -4,6 +4,7 @@ using System.Linq;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using NFluent;
 using SanktPetersburg.Core;
+using SanktPetersburg.Core.Cards;
 
 namespace SanktPetersburg.UnitTests
 {
@@ -53,7 +54,7 @@ namespace SanktPetersburg.UnitTests
             var card = drawPile.DrawCard();
 
             Check.That(card).IsNotNull();
-            Check.That(card.Name).IsEqualTo(CardNames.Tzar);
+            Check.That(card.Name).IsEqualTo(Names.Tzar);
         }
         
         [TestMethod]

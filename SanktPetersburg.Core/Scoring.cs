@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Linq;
+using SanktPetersburg.Core.Cards;
 
 namespace SanktPetersburg.Core
 {
@@ -69,7 +70,7 @@ namespace SanktPetersburg.Core
 
         private Player ProcessWarehouseScoring(Player player)
         {
-            var numberOfWarehouses = player.Cards.Count(card => card.Name.Equals(CardNames.Warehouse));
+            var numberOfWarehouses = player.Cards.Count(card => card.Name.Equals(Names.Warehouse));
             if (numberOfWarehouses.Equals(0))
             {
                 return player;

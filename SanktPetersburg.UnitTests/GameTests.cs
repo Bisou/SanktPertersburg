@@ -6,6 +6,7 @@ using Microsoft.VisualStudio.TestTools.UnitTesting;
 using NFluent;
 using Ploeh.AutoFixture;
 using SanktPetersburg.Core;
+using SanktPetersburg.Core.Cards;
 
 namespace SanktPetersburg.UnitTests
 {
@@ -69,9 +70,9 @@ namespace SanktPetersburg.UnitTests
             game.CurrentPlayerBuysCard(2);
 
             Check.That(game.CardsToBuy).HasSize(2);
-            Check.That(game.CardsToBuy.Any(card => card.Name.Equals(CardNames.Academy))).IsFalse();
+            Check.That(game.CardsToBuy.Any(card => card.Name.Equals(Names.Academy))).IsFalse();
             Check.That(game.Players.First().Cards).HasSize(1);
-            Check.That(game.Players.First().Cards.First().Name).IsEqualTo(CardNames.Academy);
+            Check.That(game.Players.First().Cards.First().Name).IsEqualTo(Names.Academy);
             Check.That(game.GetPlayer(currentPlayer).Coins).Equals(7);
         }
 
@@ -87,10 +88,10 @@ namespace SanktPetersburg.UnitTests
             game.CurrentPlayerTakesCardInHand(2);
 
             Check.That(game.CardsToBuy).HasSize(2);
-            Check.That(game.CardsToBuy.Any(card => card.Name.Equals(CardNames.Academy))).IsFalse();
+            Check.That(game.CardsToBuy.Any(card => card.Name.Equals(Names.Academy))).IsFalse();
             Check.That(game.Players.First().Cards).HasSize(0);
             Check.That(game.Players.First().CardsInHand).HasSize(1);
-            Check.That(game.Players.First().CardsInHand.First().Name).IsEqualTo(CardNames.Academy);
+            Check.That(game.Players.First().CardsInHand.First().Name).IsEqualTo(Names.Academy);
             Check.That(game.GetPlayer(currentPlayer).Coins).Equals(30);
         }
 
@@ -106,10 +107,10 @@ namespace SanktPetersburg.UnitTests
             var cardsStillInHand = game.GetPlayer(currentPlayer).CardsInHand;
             var cardsPlayed = game.GetPlayer(currentPlayer).Cards;
             Check.That(cardsStillInHand).HasSize(2);
-            Check.That(cardsStillInHand.Any(card => card.Name.Equals(CardNames.Writer))).IsFalse();
+            Check.That(cardsStillInHand.Any(card => card.Name.Equals(Names.Writer))).IsFalse();
             Check.That(cardsPlayed).HasSize(1);
             Check.That(cardsStillInHand).HasSize(2);
-            Check.That(cardsPlayed.First().Name).IsEqualTo(CardNames.Writer);
+            Check.That(cardsPlayed.First().Name).IsEqualTo(Names.Writer);
             Check.That(game.GetPlayer(currentPlayer).Coins).Equals(26);
         }
 
@@ -119,16 +120,16 @@ namespace SanktPetersburg.UnitTests
             game.CardsToBuy.Add(CardFactory.CreateMarket());
             game.CardsToBuy.Add(CardFactory.CreateWarehouse());
             game.CardsToBuy.Add(CardFactory.CreateAcademy());
-            game.CardsToBuy.Single(card => card.Name.Equals(CardNames.Academy)).IsDiscounted = true;
+            game.CardsToBuy.Single(card => card.Name.Equals(Names.Academy)).IsDiscounted = true;
             var currentPlayer = game.CurrentPlayerId;
             game.CurrentPlayer.Coins = 30;
 
             game.CurrentPlayerBuysCard(2);
 
             Check.That(game.CardsToBuy).HasSize(2);
-            Check.That(game.CardsToBuy.Any(card => card.Name.Equals(CardNames.Academy))).IsFalse();
+            Check.That(game.CardsToBuy.Any(card => card.Name.Equals(Names.Academy))).IsFalse();
             Check.That(game.Players.First().Cards).HasSize(1);
-            Check.That(game.Players.First().Cards.First().Name).IsEqualTo(CardNames.Academy);
+            Check.That(game.Players.First().Cards.First().Name).IsEqualTo(Names.Academy);
             Check.That(game.GetPlayer(currentPlayer).Coins).Equals(8);
         }
 
@@ -142,7 +143,7 @@ namespace SanktPetersburg.UnitTests
             Check.ThatCode(() => game.CurrentPlayerBuysCard(5)).Throws<ArgumentOutOfRangeException>();
 
             Check.That(game.CardsToBuy).HasSize(3);
-            Check.That(game.CardsToBuy.Any(card => card.Name.Equals(CardNames.Academy))).IsTrue();
+            Check.That(game.CardsToBuy.Any(card => card.Name.Equals(Names.Academy))).IsTrue();
             Check.That(game.Players.First().Cards).HasSize(0);
         }
 
@@ -195,7 +196,7 @@ namespace SanktPetersburg.UnitTests
             game.CurrentPhase = GamePhases.Buildings;
             game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
             A.CallTo(() => craftmenDrawPile.Count).Returns(32);
-            game.PlayerChoosesDrawPileForObservatory = () => CardTypes.Craftsmen;
+            game.PlayerChoosesDrawPileForObservatory = () => Types.Craftsmen;
             game.PlayerChoosesActionForDrawnCard = card => PlayerAction.Discard;
 
             game.CurrentPlayerUsesHisObservatory();
@@ -209,7 +210,7 @@ namespace SanktPetersburg.UnitTests
             game.CurrentPhase = GamePhases.Buildings;
             game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
             A.CallTo(() => buildingsDrawPile.Count).Returns(32);
-            game.PlayerChoosesDrawPileForObservatory = () => CardTypes.Buildings;
+            game.PlayerChoosesDrawPileForObservatory = () => Types.Buildings;
             game.PlayerChoosesActionForDrawnCard = card => PlayerAction.Discard;
 
             game.CurrentPlayerUsesHisObservatory();
@@ -223,7 +224,7 @@ namespace SanktPetersburg.UnitTests
             game.CurrentPhase = GamePhases.Buildings;
             game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
             A.CallTo(() => noblesDrawPile.Count).Returns(32);
-            game.PlayerChoosesDrawPileForObservatory = () => CardTypes.Nobles;
+            game.PlayerChoosesDrawPileForObservatory = () => Types.Nobles;
             game.PlayerChoosesActionForDrawnCard = card => PlayerAction.Discard;
 
             game.CurrentPlayerUsesHisObservatory();
@@ -237,7 +238,7 @@ namespace SanktPetersburg.UnitTests
             game.CurrentPhase = GamePhases.Buildings;
             game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
             A.CallTo(() => upgradesDrawPile.Count).Returns(32);
-            game.PlayerChoosesDrawPileForObservatory = () => CardTypes.Upgrades;
+            game.PlayerChoosesDrawPileForObservatory = () => Types.Upgrades;
             game.PlayerChoosesActionForDrawnCard = card => PlayerAction.Discard;
 
             game.CurrentPlayerUsesHisObservatory();
@@ -254,7 +255,7 @@ namespace SanktPetersburg.UnitTests
             var playerId = game.CurrentPlayerId;
             A.CallTo(() => craftmenDrawPile.DrawCard()).Returns(CardFactory.CreateLumberjack());
             A.CallTo(() => craftmenDrawPile.Count).Returns(32);
-            game.PlayerChoosesDrawPileForObservatory = () => CardTypes.Craftsmen;
+            game.PlayerChoosesDrawPileForObservatory = () => Types.Craftsmen;
             game.PlayerChoosesActionForDrawnCard = card => PlayerAction.Play;
 
             game.CurrentPlayerUsesHisObservatory();
@@ -271,7 +272,7 @@ namespace SanktPetersburg.UnitTests
             game.Players.First().CardsInHand = new List<Card>();
             var playerId = game.CurrentPlayerId;
             A.CallTo(() => craftmenDrawPile.Count).Returns(32);
-            game.PlayerChoosesDrawPileForObservatory = () => CardTypes.Craftsmen;
+            game.PlayerChoosesDrawPileForObservatory = () => Types.Craftsmen;
             game.PlayerChoosesActionForDrawnCard = card => PlayerAction.Take;
 
             game.CurrentPlayerUsesHisObservatory();
@@ -285,7 +286,7 @@ namespace SanktPetersburg.UnitTests
             game.CurrentPhase = GamePhases.Buildings;
             game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
             A.CallTo(() => craftmenDrawPile.Count).Returns(32);
-            game.PlayerChoosesDrawPileForObservatory = () => CardTypes.Craftsmen;
+            game.PlayerChoosesDrawPileForObservatory = () => Types.Craftsmen;
             game.PlayerChoosesActionForDrawnCard = card => PlayerAction.Discard;
 
             Check.ThatCode(() => game.CurrentPlayerUsesHisObservatory()).DoesNotThrow();
@@ -314,9 +315,9 @@ namespace SanktPetersburg.UnitTests
                 callsToChooseDrawPile++;
                 if (callsToChooseDrawPile <= 1)
                 {
-                    return CardTypes.Craftsmen;
+                    return Types.Craftsmen;
                 }
-                return CardTypes.Nobles;
+                return Types.Nobles;
             };
             game.PlayerChoosesActionForDrawnCard = card => PlayerAction.Discard;
 
@@ -360,7 +361,7 @@ namespace SanktPetersburg.UnitTests
             game.CurrentPhase = GamePhases.Buildings;
             game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
             A.CallTo(() => craftmenDrawPile.Count).Returns(32);
-            game.PlayerChoosesDrawPileForObservatory = () => CardTypes.Craftsmen;
+            game.PlayerChoosesDrawPileForObservatory = () => Types.Craftsmen;
             game.PlayerChoosesActionForDrawnCard = card => PlayerAction.Discard;
 
             game.CurrentPlayerUsesHisObservatory();
@@ -375,7 +376,7 @@ namespace SanktPetersburg.UnitTests
             game.CurrentPhase = GamePhases.Buildings;
             game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory(), CardFactory.CreateObservatory() };
             A.CallTo(() => craftmenDrawPile.Count).Returns(32);
-            game.PlayerChoosesDrawPileForObservatory = () => CardTypes.Craftsmen;
+            game.PlayerChoosesDrawPileForObservatory = () => Types.Craftsmen;
             game.PlayerChoosesActionForDrawnCard = card => PlayerAction.Discard;
 
             game.CurrentPlayerUsesHisObservatory();
@@ -405,7 +406,7 @@ namespace SanktPetersburg.UnitTests
         {
             var craftsman = CardFactory.CreateFurTrapper();
 
-            Check.That(craftsman.Type).IsEqualTo(CardTypes.Craftsmen);
+            Check.That(craftsman.Type).IsEqualTo(Types.Craftsmen);
         }
 
         [TestMethod]
@@ -413,7 +414,7 @@ namespace SanktPetersburg.UnitTests
         {
             var building = CardFactory.CreateMarket();
             
-            Check.That(building.Type).IsEqualTo(CardTypes.Buildings);
+            Check.That(building.Type).IsEqualTo(Types.Buildings);
         }
 
         [TestMethod]
@@ -421,7 +422,7 @@ namespace SanktPetersburg.UnitTests
         {
             var noble = CardFactory.CreateWarehouseManager();
 
-            Check.That(noble.Type).IsEqualTo(CardTypes.Nobles);
+            Check.That(noble.Type).IsEqualTo(Types.Nobles);
         }
 
         [TestMethod]
@@ -429,7 +430,7 @@ namespace SanktPetersburg.UnitTests
         {
             var upgradedBuilding = CardFactory.CreateBank();
 
-            Check.That(upgradedBuilding.Type).IsEqualTo(CardTypes.Upgrades);
+            Check.That(upgradedBuilding.Type).IsEqualTo(Types.Upgrades);
         }
 
         [TestMethod]
@@ -437,7 +438,7 @@ namespace SanktPetersburg.UnitTests
         {
             var upgradedCraftsman = CardFactory.CreateCarpenter();
 
-            Check.That(upgradedCraftsman.Type).IsEqualTo(CardTypes.Upgrades);
+            Check.That(upgradedCraftsman.Type).IsEqualTo(Types.Upgrades);
         }
 
         [TestMethod]
@@ -445,7 +446,7 @@ namespace SanktPetersburg.UnitTests
         {
             var upgradedNoble = CardFactory.CreateLadyInWaiting();
 
-            Check.That(upgradedNoble.Type).IsEqualTo(CardTypes.Upgrades);
+            Check.That(upgradedNoble.Type).IsEqualTo(Types.Upgrades);
         }
 
         #endregion
@@ -464,7 +465,7 @@ namespace SanktPetersburg.UnitTests
 
             game.CurrentPlayerBuysCard(0);
 
-            Check.That(game.GetPlayer(playerId).Cards.Select(card => card.Name)).Contains(CardNames.Bank);
+            Check.That(game.GetPlayer(playerId).Cards.Select(card => card.Name)).Contains(Names.Bank);
         }
 
         [TestMethod]
@@ -491,7 +492,7 @@ namespace SanktPetersburg.UnitTests
 
             game.CurrentPlayerBuysCard(0);
 
-            Check.That(game.GetPlayer(playerId).Cards.Select(card => card.Name)).ContainsExactly(CardNames.Bank);
+            Check.That(game.GetPlayer(playerId).Cards.Select(card => card.Name)).ContainsExactly(Names.Bank);
             Check.That(game.GetPlayer(playerId).Cards).HasSize(1);
         }
 

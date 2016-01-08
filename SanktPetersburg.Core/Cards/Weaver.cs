@@ -1,14 +1,14 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 
-namespace SanktPetersburg.Core
+namespace SanktPetersburg.Core.Cards
 {
     [Equals, ToString]
     public class Weaver : Craftsman, IUpgradedCard
     {
-        public override CardTypes Type
+        public override Types Type
         {
-            get { return CardTypes.Upgrades; }
+            get { return Types.Upgrades; }
         }
 
         public override List<Card> GetUpgradableCards(List<Card> playerCards)
@@ -20,8 +20,8 @@ namespace SanktPetersburg.Core
 
         private static bool CardCanBeUpgradedToWeaver(Card card)
         {
-            return card.Name.Equals(CardNames.Shepherd) 
-                || card.Name.Equals(CardNames.Tzar);
+            return card.Name.Equals(Names.Shepherd) 
+                || card.Name.Equals(Names.Tzar);
         }
     }
 }

@@ -1,5 +1,4 @@
-﻿using System;
-using System.IO;
+﻿using SanktPetersburg.Core.Cards;
 
 namespace SanktPetersburg.Core
 {
@@ -13,7 +12,7 @@ namespace SanktPetersburg.Core
                 Price = 3,
                 Points = 0,
                 Coins = 3,
-                Name = CardNames.Lumberjack
+                Name = Names.Lumberjack
             };
         }
 
@@ -24,7 +23,7 @@ namespace SanktPetersburg.Core
                 Price = 4,
                 Points = 0,
                 Coins = 3,
-                Name = CardNames.GoldMiner
+                Name = Names.GoldMiner
             };
         }
 
@@ -35,7 +34,7 @@ namespace SanktPetersburg.Core
                 Price = 5,
                 Points = 0,
                 Coins = 3,
-                Name = CardNames.Shepherd
+                Name = Names.Shepherd
             };
         }
 
@@ -46,7 +45,7 @@ namespace SanktPetersburg.Core
                 Price = 6,
                 Points = 0,
                 Coins = 3,
-                Name = CardNames.FurTrapper
+                Name = Names.FurTrapper
             };
         }
 
@@ -57,7 +56,7 @@ namespace SanktPetersburg.Core
                 Price = 7,
                 Points = 0,
                 Coins = 3,
-                Name = CardNames.ShipBuilder
+                Name = Names.ShipBuilder
             };
         }
 
@@ -68,7 +67,7 @@ namespace SanktPetersburg.Core
                 Price = 9,
                 Points = 1,
                 Coins = 3,
-                Name = CardNames.NewFarmer
+                Name = Names.NewFarmer
             };
         }
 
@@ -79,7 +78,7 @@ namespace SanktPetersburg.Core
                 Price = 8,
                 Points = 0,
                 Coins = 3,
-                Name = CardNames.Tzar
+                Name = Names.Tzar
             };
         }
 
@@ -119,7 +118,7 @@ namespace SanktPetersburg.Core
                 Price = 5,
                 Points = 1,
                 Coins = 0,
-                Name = CardNames.Market
+                Name = Names.Market
             };
         }
 
@@ -130,7 +129,7 @@ namespace SanktPetersburg.Core
                 Price = 8,
                 Points = 2,
                 Coins = 0,
-                Name = CardNames.Customs
+                Name = Names.Customs
             };
         }
 
@@ -141,7 +140,7 @@ namespace SanktPetersburg.Core
                 Price = 11,
                 Points = 3,
                 Coins = 0,
-                Name = CardNames.Firehouse
+                Name = Names.Firehouse
             };
         }
 
@@ -152,7 +151,7 @@ namespace SanktPetersburg.Core
                 Price = 14,
                 Points = 4,
                 Coins = 0,
-                Name = CardNames.Hospital
+                Name = Names.Hospital
             };
         }
 
@@ -163,7 +162,7 @@ namespace SanktPetersburg.Core
                 Price = 17,
                 Points = 5,
                 Coins = 0,
-                Name = CardNames.Library
+                Name = Names.Library
             };
         }
 
@@ -174,7 +173,7 @@ namespace SanktPetersburg.Core
                 Price = 20,
                 Points = 6,
                 Coins = 0,
-                Name = CardNames.Theater
+                Name = Names.Theater
             };
         }
 
@@ -185,7 +184,7 @@ namespace SanktPetersburg.Core
                 Price = 23,
                 Points = 7,
                 Coins = 0,
-                Name = CardNames.Academy
+                Name = Names.Academy
             };
         }
 
@@ -196,7 +195,7 @@ namespace SanktPetersburg.Core
                 Price = 2,
                 Points = 0,
                 Coins = 0,
-                Name = CardNames.PotjemkinVillage
+                Name = Names.PotjemkinVillage
             };
         }
 
@@ -207,7 +206,7 @@ namespace SanktPetersburg.Core
                 Price = 2,
                 Points = 0,
                 Coins = 0,
-                Name = CardNames.Inn
+                Name = Names.Inn
             };
         }
 
@@ -218,7 +217,7 @@ namespace SanktPetersburg.Core
                 Price = 1,
                 Points = 0,
                 Coins = 0,
-                Name = CardNames.Warehouse
+                Name = Names.Warehouse
             };
         }
 
@@ -229,7 +228,7 @@ namespace SanktPetersburg.Core
                 Price = 6,
                 Points = 1,
                 Coins = 0,
-                Name = CardNames.Observatory
+                Name = Names.Observatory
             };
         }
 
@@ -283,7 +282,7 @@ namespace SanktPetersburg.Core
                 Price = 4,
                 Points = 0,
                 Coins = 1,
-                Name = CardNames.Writer
+                Name = Names.Writer
             };
         }
 
@@ -294,7 +293,7 @@ namespace SanktPetersburg.Core
                 Price = 7,
                 Points = 0,
                 Coins = 2,
-                Name = CardNames.Administrator
+                Name = Names.Administrator
             };
         }
 
@@ -305,7 +304,7 @@ namespace SanktPetersburg.Core
                 Price = 10,
                 Points = 0,
                 Coins = 3,
-                Name = CardNames.WarehouseManager
+                Name = Names.WarehouseManager
             };
         }
 
@@ -316,7 +315,7 @@ namespace SanktPetersburg.Core
                 Price = 12,
                 Points = 0,
                 Coins = 4,
-                Name = CardNames.Secretary
+                Name = Names.Secretary
             };
         }
 
@@ -327,7 +326,7 @@ namespace SanktPetersburg.Core
                 Price = 14,
                 Points = 1,
                 Coins = 4,
-                Name = CardNames.Controller
+                Name = Names.Controller
             };
         }
 
@@ -338,7 +337,7 @@ namespace SanktPetersburg.Core
                 Price = 16,
                 Points = 2,
                 Coins = 5,
-                Name = CardNames.Judge
+                Name = Names.Judge
             };
         }
 
@@ -349,7 +348,7 @@ namespace SanktPetersburg.Core
                 Price = 18,
                 Points = 3,
                 Coins = 6,
-                Name = CardNames.MistressOfCeremonies
+                Name = Names.MistressOfCeremonies
             };
         }
 
@@ -396,7 +395,7 @@ namespace SanktPetersburg.Core
                 Price = 4,
                 Points = 0,
                 Coins = 3,
-                Name = CardNames.Carpenter
+                Name = Names.Carpenter
             };
         }
 
@@ -407,7 +406,7 @@ namespace SanktPetersburg.Core
                 Price = 6,
                 Points = 0,
                 Coins = 3,
-                Name = CardNames.Goldsmith
+                Name = Names.Goldsmith
             };
         }
 
@@ -418,7 +417,7 @@ namespace SanktPetersburg.Core
                 Price = 8,
                 Points = 0,
                 Coins = 6,
-                Name = CardNames.Weaver
+                Name = Names.Weaver
             };
         }
 
@@ -429,7 +428,7 @@ namespace SanktPetersburg.Core
                 Price = 10,
                 Points = 2,
                 Coins = 3,
-                Name = CardNames.FurShop
+                Name = Names.FurShop
             };
         }
 
@@ -440,7 +439,7 @@ namespace SanktPetersburg.Core
                 Price = 12,
                 Points = 1,
                 Coins = 6,
-                Name = CardNames.Dockyard
+                Name = Names.Dockyard
             };
         }
         #endregion
@@ -453,7 +452,7 @@ namespace SanktPetersburg.Core
                 Price = 10,
                 Points = 0,
                 Coins = 0,
-                Name = CardNames.MariinskiyTheatre
+                Name = Names.MariinskiyTheatre
             };
         }
 
@@ -464,7 +463,7 @@ namespace SanktPetersburg.Core
                 Price = 13,
                 Points = 1,
                 Coins = 5,
-                Name = CardNames.Bank
+                Name = Names.Bank
             };
         }
 
@@ -475,7 +474,7 @@ namespace SanktPetersburg.Core
                 Price = 14,
                 Points = 2,
                 Coins = 4,
-                Name = CardNames.PeterhofPalace
+                Name = Names.PeterhofPalace
             };
         }
 
@@ -486,7 +485,7 @@ namespace SanktPetersburg.Core
                 Price = 15,
                 Points = 3,
                 Coins = 3,
-                Name = CardNames.SaintIsaacsCathedral
+                Name = Names.SaintIsaacsCathedral
             };
         }
 
@@ -497,7 +496,7 @@ namespace SanktPetersburg.Core
                 Price = 16,
                 Points = 2,
                 Coins = 5,
-                Name = CardNames.Harbor
+                Name = Names.Harbor
             };
         }
 
@@ -508,7 +507,7 @@ namespace SanktPetersburg.Core
                 Price = 16,
                 Points = 4,
                 Coins = 2,
-                Name = CardNames.ChurchOfTheSaviorOnBlood
+                Name = Names.ChurchOfTheSaviorOnBlood
             };
         }
 
@@ -519,7 +518,7 @@ namespace SanktPetersburg.Core
                 Price = 17,
                 Points = 5,
                 Coins = 1,
-                Name = CardNames.CatherinePalace
+                Name = Names.CatherinePalace
             };
         }
 
@@ -530,7 +529,7 @@ namespace SanktPetersburg.Core
                 Price = 17,
                 Points = 3,
                 Coins = 4,
-                Name = CardNames.SmolnyCloister
+                Name = Names.SmolnyCloister
             };
         }
 
@@ -541,7 +540,7 @@ namespace SanktPetersburg.Core
                 Price = 18,
                 Points = 4,
                 Coins = 3,
-                Name = CardNames.Hermitage
+                Name = Names.Hermitage
             };
         }
 
@@ -552,7 +551,7 @@ namespace SanktPetersburg.Core
                 Price = 19,
                 Points = 5,
                 Coins = 2,
-                Name = CardNames.WinterPalace
+                Name = Names.WinterPalace
             };
         }
         #endregion
@@ -565,7 +564,7 @@ namespace SanktPetersburg.Core
                 Price = 6,
                 Points = 1,
                 Coins = 1,
-                Name = CardNames.Abbot
+                Name = Names.Abbot
             };
         }
 
@@ -576,7 +575,7 @@ namespace SanktPetersburg.Core
                 Price = 8,
                 Points = 0,
                 Coins = 4,
-                Name = CardNames.Herald
+                Name = Names.Herald
             };
         }
 
@@ -587,7 +586,7 @@ namespace SanktPetersburg.Core
                 Price = 8,
                 Points = 2,
                 Coins = 0,
-                Name = CardNames.LadyInWaiting
+                Name = Names.LadyInWaiting
             };
         }
 
@@ -598,7 +597,7 @@ namespace SanktPetersburg.Core
                 Price = 12,
                 Points = 2,
                 Coins = 2,
-                Name = CardNames.Senator
+                Name = Names.Senator
             };
         }
 
@@ -609,7 +608,7 @@ namespace SanktPetersburg.Core
                 Price = 10,
                 Points = 0,
                 Coins = 5,
-                Name = CardNames.Builder
+                Name = Names.Builder
             };
         }
 
@@ -620,7 +619,7 @@ namespace SanktPetersburg.Core
                 Price = 16,
                 Points = 4,
                 Coins = 0,
-                Name = CardNames.Patriarch
+                Name = Names.Patriarch
             };
         }
 
@@ -631,7 +630,7 @@ namespace SanktPetersburg.Core
                 Price = 17,
                 Points = 0,
                 Coins = 0,
-                Name = CardNames.TaxCollector
+                Name = Names.TaxCollector
             };
         }
 
@@ -642,7 +641,7 @@ namespace SanktPetersburg.Core
                 Price = 18,
                 Points = 3,
                 Coins = 3,
-                Name = CardNames.Admiral
+                Name = Names.Admiral
             };
         }
 
@@ -653,7 +652,7 @@ namespace SanktPetersburg.Core
                 Price = 20,
                 Points = 4,
                 Coins = 2,
-                Name = CardNames.ForeignMinister
+                Name = Names.ForeignMinister
             };
         }
 
@@ -664,7 +663,7 @@ namespace SanktPetersburg.Core
                 Price = 24,
                 Points = 6,
                 Coins = 0,
-                Name = CardNames.Tzarina
+                Name = Names.Tzarina
             };
         }
         #endregion

@@ -1,9 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Linq;
 
-namespace SanktPetersburg.Core
+namespace SanktPetersburg.Core.Cards
 {
     [Equals, ToString]
     public abstract class Card
@@ -39,11 +37,11 @@ namespace SanktPetersburg.Core
             return Price;
         }
 
-        public virtual CardTypes Type
+        public virtual Types Type
         {
             get
             {
-                return CardTypes.Unknown;
+                return Types.Unknown;
             }
         }
 

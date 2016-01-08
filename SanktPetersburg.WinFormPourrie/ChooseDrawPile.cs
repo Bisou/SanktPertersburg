@@ -8,6 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using SanktPetersburg.Core;
+using SanktPetersburg.Core.Cards;
 
 namespace SanktPetersburg.WinFormPourrie
 {
@@ -24,23 +25,23 @@ namespace SanktPetersburg.WinFormPourrie
             NoblesButton.Enabled = game.NoblesDrawPile.Count > 1;
         }
 
-        public CardTypes ReturnValue { get; set; }
+        public Types ReturnValue { get; set; }
 
         private void CraftsmenButton_Click(object sender, EventArgs e)
         {
-            ReturnValue = CardTypes.Craftsmen;
+            ReturnValue = Types.Craftsmen;
             Close();
         }
 
         private void BuildingsButton_Click(object sender, EventArgs e)
         {
-            ReturnValue = CardTypes.Buildings;
+            ReturnValue = Types.Buildings;
             Close();
         }
 
         private void NoblesButton_Click(object sender, EventArgs e)
         {
-            ReturnValue = CardTypes.Nobles;
+            ReturnValue = Types.Nobles;
             Close();
         }
     }

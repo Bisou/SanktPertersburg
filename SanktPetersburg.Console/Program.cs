@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using SanktPetersburg.Core;
+using SanktPetersburg.Core.Cards;
 
 namespace SanktPetersburg.ConsoleApplication
 {
@@ -157,7 +158,7 @@ namespace SanktPetersburg.ConsoleApplication
             }
         }
 
-        private static CardTypes ChooseDrawPile()
+        private static Types ChooseDrawPile()
         {
             while (true)
             {
@@ -166,11 +167,11 @@ namespace SanktPetersburg.ConsoleApplication
                 switch (drawPile.Trim())
                 {
                     case "Craftmen":
-                        return CardTypes.Craftsmen;
+                        return Types.Craftsmen;
                     case "Buildings":
-                        return CardTypes.Buildings;
+                        return Types.Buildings;
                     case "Nobles":
-                        return CardTypes.Nobles;
+                        return Types.Nobles;
                     default:
                         WriteError("I did not understand from which draw pile you wanted to draw. Please try again");
                         break;
