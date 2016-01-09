@@ -1,11 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 using SanktPetersburg.Core;
 using SanktPetersburg.Core.Cards;
@@ -23,6 +16,8 @@ namespace SanktPetersburg.WinFormPourrie
             BuildingsButton.Enabled = game.BuildingsDrawPile.Count > 1;
             NoblesButton.Text = string.Format("Nobles ({0})", game.NoblesDrawPile.Count);
             NoblesButton.Enabled = game.NoblesDrawPile.Count > 1;
+            UpgradesButton.Text = string.Format("Upgrades ({0})", game.UpgradesDrawPile.Count);
+            UpgradesButton.Enabled = game.UpgradesDrawPile.Count > 1;
         }
 
         public CardTypes ReturnValue { get; set; }
@@ -42,6 +37,12 @@ namespace SanktPetersburg.WinFormPourrie
         private void NoblesButton_Click(object sender, EventArgs e)
         {
             ReturnValue = CardTypes.Nobles;
+            Close();
+        }
+
+        private void UpgradesButton_Click(object sender, EventArgs e)
+        {
+            ReturnValue = CardTypes.Upgrades;
             Close();
         }
     }

@@ -7,13 +7,12 @@ namespace SanktPetersburg.Core
 {
     public class Player
     {
-        //Public????
-        public List<Card> CardsInHand; 
-        internal List<Card> Cards;
-        public int VictoryPoints;
-        public int Coins;
-        public string Name;
-        public bool HasPassed;
+        public List<Card> CardsInHand { get; internal set; } 
+        public List<Card> Cards { get; internal set; }
+        public int VictoryPoints { get; internal set; }
+        public int Coins { get; internal set; }
+        public string Name { get; internal set; }
+        public bool HasPassed { get; internal set; }
 
         public bool HasInn
         {

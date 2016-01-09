@@ -47,7 +47,7 @@ namespace SanktPetersburg.Core
             game.CraftsmenDrawPile = CardFactory.CreateCraftsmenDrawPile();
             game.BuildingsDrawPile = CardFactory.CreateBuildingsDrawPile();
             game.NoblesDrawPile = CardFactory.CreateNoblesDrawPile();
-            //game.UpgradesDrawPile = cardFactory.CreateUpgradesDrawPile();
+            game.UpgradesDrawPile = CardFactory.CreateUpgradesDrawPile();
         }
 
         private static void AddPlayers(int numberOfPlayers, Game game)

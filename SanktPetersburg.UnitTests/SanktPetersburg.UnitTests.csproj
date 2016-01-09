@@ -67,6 +67,7 @@
   </Choose>
   <ItemGroup>
     <Compile Include="CardFactoryTests.cs" />
+    <Compile Include="CardsTests.cs" />
     <Compile Include="ScoringTests.cs" />
     <Compile Include="GameTests.cs" />
     <Compile Include="PlayerTests.cs" />

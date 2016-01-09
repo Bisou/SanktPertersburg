@@ -10,6 +10,10 @@ namespace SanktPetersburg.WinFormPourrie
 {
     public partial class GameForm : Form
     {
+        //TODO: choose card to upgrade
+        //TODO: manage end of game
+        //TODO: check if card can be bought/upgraded before enabling button
+        //TODO: display real price
         private Game game;
         public GameForm(Game game)
         {
@@ -28,6 +32,7 @@ namespace SanktPetersburg.WinFormPourrie
             CraftsmenDrawPileButton.Enabled = false;
             BuildingsDrawPileButton.Enabled = false;
             NoblesDrawPileButton.Enabled = false;
+            UpgradesDrawPileButton.Enabled = false;
             switch (game.GetPhase())
             {
                 case "Craftsmen":
@@ -39,11 +44,15 @@ namespace SanktPetersburg.WinFormPourrie
                 case "Nobles":
                     NoblesDrawPileButton.Enabled = true;
                     break;
+                case "Upgrades":
+                    UpgradesDrawPileButton.Enabled = true;
+                    break;
             }
             PlayerDescription.Text = string.Format("CurrentPlayer is {0}", game.CurrentPlayer);
             CraftsmenDrawPileButton.Text = string.Format("Craftsmen ({0})", game.CraftsmenDrawPile.Count);
             BuildingsDrawPileButton.Text = string.Format("Buildings ({0})", game.BuildingsDrawPile.Count);
             NoblesDrawPileButton.Text = string.Format("Nobles ({0})", game.NoblesDrawPile.Count);
+            UpgradesDrawPileButton.Text = string.Format("Upgrades ({0})", game.UpgradesDrawPile.Count);
             Card1Button.Text = "No Card";
             Card1Button.BackColor = Color.Gray;
             Card1Button.Enabled = false;
@@ -153,8 +162,7 @@ namespace SanktPetersburg.WinFormPourrie
                 CardInHand4Button.BackColor = GetCardColor(game.CurrentPlayer.CardsInHand.ElementAt(3));
                 CardInHand4Button.Enabled = true;
             }
-
-
+            
             DrawButton.Visible = game.CurrentPlayerCanUseObservatory();
             BuyButton.Checked = true;
             TakeButton.Enabled = true;
@@ -168,19 +176,25 @@ namespace SanktPetersburg.WinFormPourrie
 
         private Color GetCardColor(Card card)
         {
-            if (card is Craftsman)
+            if (card == null)
             {
-                return Color.Green;
+                return Color.Gray; 
             }
-            if (card is Building)
+            switch (card.CardType)
             {
-                return Color.Blue;
+                case CardTypes.Craftsmen:
+                    return Color.Green;
+                case CardTypes.Buildings:
+                    return Color.Blue;
+                case CardTypes.Nobles:
+                    return Color.OrangeRed;
+                case CardTypes.Upgrades:
+                    return Color.DarkViolet;
+                case CardTypes.Unknown:
+                    return Color.Gray;
+                default:
+                    throw new ArgumentOutOfRangeException();
             }
-            if (card is Noble)
-            {
-                return Color.OrangeRed;
-            }
-            return Color.Gray;
         }
 
         private void DescribeGame(string text)
@@ -201,7 +215,7 @@ namespace SanktPetersburg.WinFormPourrie
                 askingForm.ShowDialog();
                 var pointsString = askingForm.ReturnValue;
                 int points;
-                if (Int32.TryParse(pointsString, out points))
+                if (int.TryParse(pointsString, out points))
                 {
                     return points;
                 }

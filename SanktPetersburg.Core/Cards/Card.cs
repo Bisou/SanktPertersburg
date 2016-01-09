@@ -7,11 +7,11 @@ namespace SanktPetersburg.Core.Cards
     [Equals, ToString]
     public abstract class Card
     {
-        public int Price { get; set; }
-        public int Points { get; set; }
-        public int Coins { get; set; }
-        public string Name { get; set; }
-        public bool IsDiscounted { get; set; }
+        public int Price { get; internal set; }
+        public int Points { get; internal set; }
+        public int Coins { get; internal set; }
+        public string Name { get; internal set; }
+        public bool IsDiscounted { get; internal set; }
 
         public string NiceToString()
         {
@@ -56,7 +56,7 @@ namespace SanktPetersburg.Core.Cards
             get { return !(this is IUpgradedCard); }
         }
 
-        internal virtual int GetRealPrice(List<Card> playerCards, Card cardToUpgrade = null)
+        public virtual int GetRealPrice(List<Card> playerCards, Card cardToUpgrade = null)
         {
             var priceToPay = Price;
             priceToPay = AddDiscountForSimilarCardsAlreadyBought(playerCards, priceToPay);

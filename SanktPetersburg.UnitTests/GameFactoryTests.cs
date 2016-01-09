@@ -29,7 +29,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(game.CraftsmenDrawPile).IsNotNull();
             Check.That(game.BuildingsDrawPile).IsNotNull();
             Check.That(game.NoblesDrawPile).IsNotNull();
-            //Check.That(game.UpgradeDrawPile).IsNotNull();
+            Check.That(game.UpgradesDrawPile).IsNotNull();
             Check.That(game.CurrentPhase).IsEqualTo(GamePhases.Craftsmen);
             Check.That(game.scoring).IsInstanceOf<Scoring>();
             Check.That(game.LastTurn).IsFalse();

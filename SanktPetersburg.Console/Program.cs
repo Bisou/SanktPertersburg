@@ -7,7 +7,8 @@ using SanktPetersburg.Core.Cards;
 
 namespace SanktPetersburg.ConsoleApplication
 {
-
+    //TODO: check fix end of game
+    //TODO: check if card can be bought/upgraded before doing action
     class Program
     {
         static Game game;
@@ -141,7 +142,7 @@ namespace SanktPetersburg.ConsoleApplication
             while (true)
             {
                 WriteAction(string.Format("You drew a {0}", card));
-                WriteAction("What do you want to do with it? cardType 'Buy' to buy it. cardType 'Take' to take it in hand. cardType 'Discard' to discard it.");
+                WriteAction("What do you want to do with it? Type 'Buy' to buy it. Type 'Take' to take it in hand. Type 'Discard' to discard it.");
                 var action = Console.ReadLine();
                 switch (action.Trim())
                 {
@@ -162,7 +163,7 @@ namespace SanktPetersburg.ConsoleApplication
         {
             while (true)
             {
-                WriteAction("From which pile do yo uwant to draw your card? cardType 'Craftmen', 'Buildings' or 'Nobles'.");
+                WriteAction("From which pile do you want to draw your card? Type 'Craftmen', 'Buildings', 'Nobles' or 'Upgrades'.");
                 var drawPile = Console.ReadLine();
                 switch (drawPile.Trim())
                 {
@@ -172,6 +173,8 @@ namespace SanktPetersburg.ConsoleApplication
                         return CardTypes.Buildings;
                     case "Nobles":
                         return CardTypes.Nobles;
+                    case "Upgrades":
+                        return CardTypes.Upgrades;
                     default:
                         WriteError("I did not understand from which draw pile you wanted to draw. Please try again");
                         break;
@@ -196,10 +199,10 @@ namespace SanktPetersburg.ConsoleApplication
             var possibleActions = new StringBuilder();
             possibleActions.Append("What do you want to do? ");
             possibleActions.Append(
-                "cardType 'Pass' for passing. cardType 'Buy #' to buy the card number #. cardType 'Take #' to take the card number # in hand. cardType 'Play #' to play the card number # from your hand.");
+                "Type 'Pass' for passing. Type 'Buy #' to buy the card number #. Type 'Take #' to take the card number # in hand. Type 'Play #' to play the card number # from your hand.");
             if (game.CurrentPlayerCanUseObservatory())
             {
-                possibleActions.Append(" cardType 'Draw' to use your Observatory.");
+                possibleActions.Append(" Type 'Draw' to use your Observatory.");
             }
             WriteAction(possibleActions.ToString());
         }
@@ -233,7 +236,7 @@ namespace SanktPetersburg.ConsoleApplication
         {
             while (true)
             {
-                WriteAction("Which card do you want to upgrade? cardType its number to upgrade it");
+                WriteAction("Which card do you want to upgrade? Type its number to upgrade it");
                 DisplayListOfCards(cardsThatCanBeUpgraded);
                 var cardIdText = Console.ReadLine();
                 int cardId;
@@ -267,7 +270,8 @@ namespace SanktPetersburg.ConsoleApplication
                 var player = game.GetPlayer(i);
                 WriteAction(string.Format("{0} has {1} points", player.Name, player.VictoryPoints));
             }
-
+            Console.ReadLine();
+            Environment.Exit(0);
         }
 
         private static int ChoosePointsForWarehouse()
@@ -311,6 +315,8 @@ namespace SanktPetersburg.ConsoleApplication
                     return ConsoleColor.DarkCyan;
                 case "Nobles":
                     return ConsoleColor.DarkYellow;
+                case "Upgrades":
+                    return ConsoleColor.Magenta;
                 default:
                     return ConsoleColor.Gray;
             }
@@ -318,7 +324,7 @@ namespace SanktPetersburg.ConsoleApplication
 
         private static void DisplayCard(Card card, ref int cardId)
         {
-            Console.WriteLine("({0}) - {1}", cardId, card.NiceToString());
+            Console.WriteLine("({0}) - {1}. This card will cost you {2} coins.", cardId, card.NiceToString(), card.GetRealPrice(game.CurrentPlayer.Cards));
             cardId++;
         }
 

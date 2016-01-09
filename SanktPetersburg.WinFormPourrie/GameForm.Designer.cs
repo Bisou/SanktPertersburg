@@ -49,6 +49,7 @@
             this.CardInHand2Button = new System.Windows.Forms.Button();
             this.CardInHand3Button = new System.Windows.Forms.Button();
             this.CardInHand4Button = new System.Windows.Forms.Button();
+            this.UpgradesDrawPileButton = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // GameDescriptionLabel
@@ -262,11 +263,22 @@
             this.CardInHand4Button.UseVisualStyleBackColor = true;
             this.CardInHand4Button.Click += new System.EventHandler(this.CardInHand4Button_Click);
             // 
+            // UpgradesDrawPileButton
+            // 
+            this.UpgradesDrawPileButton.Enabled = false;
+            this.UpgradesDrawPileButton.Location = new System.Drawing.Point(351, 84);
+            this.UpgradesDrawPileButton.Name = "UpgradesDrawPileButton";
+            this.UpgradesDrawPileButton.Size = new System.Drawing.Size(106, 38);
+            this.UpgradesDrawPileButton.TabIndex = 23;
+            this.UpgradesDrawPileButton.Text = "Upgrades (#)";
+            this.UpgradesDrawPileButton.UseVisualStyleBackColor = true;
+            // 
             // GameForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(727, 482);
+            this.Controls.Add(this.UpgradesDrawPileButton);
             this.Controls.Add(this.CardInHand4Button);
             this.Controls.Add(this.CardInHand3Button);
             this.Controls.Add(this.CardInHand2Button);
@@ -319,6 +331,7 @@
         private System.Windows.Forms.Button CardInHand2Button;
         private System.Windows.Forms.Button CardInHand3Button;
         private System.Windows.Forms.Button CardInHand4Button;
+        private System.Windows.Forms.Button UpgradesDrawPileButton;
     }
 }
 

@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
 using System.Linq;
 using SanktPetersburg.Core.Cards;
 
@@ -87,7 +86,7 @@ namespace SanktPetersburg.Core
                     DrawACardToBuy();
                 }
             }
-            catch (ApplicationException exception)
+            catch (ApplicationException)
             {
                 //No more cards to draw
             }
@@ -272,7 +271,7 @@ namespace SanktPetersburg.Core
             return new List<string>
             {
                 "Does not contain the tokens for starting players yet",
-                "Upgrade cards are not finished yet",
+                "Upgrade cards are not plugged in graphical version yet",
                 "Contains only the base game (no extension yet)"
             };
         }

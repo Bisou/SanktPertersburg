@@ -32,6 +32,7 @@
             this.CraftsmenButton = new System.Windows.Forms.Button();
             this.BuildingsButton = new System.Windows.Forms.Button();
             this.NoblesButton = new System.Windows.Forms.Button();
+            this.UpgradesButton = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // label1
@@ -73,11 +74,22 @@
             this.NoblesButton.UseVisualStyleBackColor = true;
             this.NoblesButton.Click += new System.EventHandler(this.NoblesButton_Click);
             // 
+            // UpgradesButton
+            // 
+            this.UpgradesButton.Location = new System.Drawing.Point(350, 47);
+            this.UpgradesButton.Name = "UpgradesButton";
+            this.UpgradesButton.Size = new System.Drawing.Size(107, 34);
+            this.UpgradesButton.TabIndex = 5;
+            this.UpgradesButton.Text = "Upgrades (#)";
+            this.UpgradesButton.UseVisualStyleBackColor = true;
+            this.UpgradesButton.Click += new System.EventHandler(this.UpgradesButton_Click);
+            // 
             // ChooseDrawPile
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(353, 97);
+            this.ClientSize = new System.Drawing.Size(474, 97);
+            this.Controls.Add(this.UpgradesButton);
             this.Controls.Add(this.NoblesButton);
             this.Controls.Add(this.BuildingsButton);
             this.Controls.Add(this.CraftsmenButton);
@@ -95,5 +107,6 @@
         private System.Windows.Forms.Button CraftsmenButton;
         private System.Windows.Forms.Button BuildingsButton;
         private System.Windows.Forms.Button NoblesButton;
+        private System.Windows.Forms.Button UpgradesButton;
     }
 }
