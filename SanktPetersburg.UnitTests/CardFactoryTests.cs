@@ -277,10 +277,10 @@ namespace SanktPetersburg.UnitTests
             Check.That(buildingsDrawPile.Cards.Where(x => x.Name.Equals(Names.Library))).HasSize(3);
             Check.That(buildingsDrawPile.Cards.Where(x => x.Name.Equals(Names.Theater))).HasSize(2);
             Check.That(buildingsDrawPile.Cards.Where(x => x.Name.Equals(Names.Academy))).HasSize(1);
-            Check.That(buildingsDrawPile.Cards.Where(x => x.Name.Equals(Names.PotjemkinVillage))).HasSize(1);
             Check.That(buildingsDrawPile.Cards.Where(x => x.Name.Equals(Names.Warehouse))).HasSize(2);
             Check.That(buildingsDrawPile.Cards.Where(x => x.Name.Equals(Names.Inn))).HasSize(1);
-            Check.That(buildingsDrawPile.Cards.Where(x => x.Name.Equals(Names.Observatory))).HasSize(2);
+            Check.That(buildingsDrawPile.Cards.OfType<Observatory>()).HasSize(2);
+            Check.That(buildingsDrawPile.Cards.OfType<PotjemkinVillage>()).HasSize(1);
         }
         #endregion
 
@@ -786,7 +786,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(upgradesDrawPile.Cards.OfType<Goldsmith>()).HasSize(1);
             Check.That(upgradesDrawPile.Cards.OfType<Weaver>()).HasSize(2);
             Check.That(upgradesDrawPile.Cards.OfType<FurShop>()).HasSize(3);
-            Check.That(upgradesDrawPile.Cards.OfType<Dockyard>()).HasSize(2);
+            Check.That(upgradesDrawPile.Cards.OfType<Dockyard>()).HasSize(3);
             Check.That(upgradesDrawPile.Cards.OfType<UpgradedBuilding>()).HasSize(10);
             Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(Names.MariinskiyTheatre))).IsEqualTo(1);
             Check.That(upgradesDrawPile.Cards.Count(x => x.Name.Equals(Names.Bank))).IsEqualTo(1);

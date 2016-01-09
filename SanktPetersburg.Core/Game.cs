@@ -23,7 +23,7 @@ namespace SanktPetersburg.Core
         public event EventHandler GameIsEnded;
         internal Func<List<Card>, Card> PlayerChoosesCardToUpgrade;
         internal Func<Card, PlayerAction> PlayerChoosesActionForDrawnCard;
-        internal Func<Types> PlayerChoosesDrawPileForObservatory;
+        internal Func<CardTypes> PlayerChoosesDrawPileForObservatory;
 
         private void RaiseGameIsEndedEvent()
         {
@@ -241,13 +241,13 @@ namespace SanktPetersburg.Core
 
         private void CheckCardToUpgrade(Card cardToPlay, Card cardToUpgrade)
         {
-            var typeOfCardToPlay = cardToPlay.Type;
-            if (typeOfCardToPlay != Types.Upgrades)
+            var typeOfCardToPlay = cardToPlay.CardType;
+            if (typeOfCardToPlay != CardTypes.Upgrades)
             {
                 throw new ApplicationException("This card is not an upgrade card!");
             }
-            var typeOfCardToUpgrade = cardToUpgrade.Type;
-            if (typeOfCardToUpgrade == Types.Upgrades)
+            var typeOfCardToUpgrade = cardToUpgrade.CardType;
+            if (typeOfCardToUpgrade == CardTypes.Upgrades)
             {
                 throw new ApplicationException("You cannot upgrade an upgrade card!");
             }
@@ -326,9 +326,9 @@ namespace SanktPetersburg.Core
             CurrentPlayer.Cards.OfType<Observatory>().First().HasBeenUsed = true;
         }
 
-        private Card DrawCardOfTheChoosenType(Types type)
+        private Card DrawCardOfTheChoosenType(CardTypes cardType)
         {
-            var drawPile = GetDrawPile(type);
+            var drawPile = GetDrawPile(cardType);
             if (drawPile == null)
             {
                 return null;
@@ -336,17 +336,17 @@ namespace SanktPetersburg.Core
             return drawPile.DrawCard();
         }
 
-        private IDrawPile GetDrawPile(Types type)
+        private IDrawPile GetDrawPile(CardTypes cardType)
         {
-            switch (type)
+            switch (cardType)
             {
-                case Types.Craftsmen:
+                case CardTypes.Craftsmen:
                     return CraftsmenDrawPile;
-                case Types.Buildings:
+                case CardTypes.Buildings:
                     return BuildingsDrawPile;
-                case Types.Nobles:
+                case CardTypes.Nobles:
                     return NoblesDrawPile;
-                case Types.Upgrades:
+                case CardTypes.Upgrades:
                     return UpgradesDrawPile;
             }
             return null;
@@ -375,7 +375,7 @@ namespace SanktPetersburg.Core
         }
 
         public void InitializeCallbacks(Func<int> callbackToAskUserHowManyPointsHeWantsToGainForWarehouseScoring,
-            Func<Types> callbackToAskUserWhichDrawPileToUseForObservatory,
+            Func<CardTypes> callbackToAskUserWhichDrawPileToUseForObservatory,
             Func<Card, PlayerAction> callbackToAskUserWhichActionToDoWithDrawnCard,
             Func<List<Card>, Card> callbackToAskUserWhichCardToUpgrade)
         {

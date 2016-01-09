@@ -22,7 +22,7 @@ namespace SanktPetersburg.Core
 
         public void BuyCard(Card card)
         {
-            var price = GetRealPrice(card);
+            var price = card.GetRealPrice(Cards);
             BuyCard(card, price);
         }
 
@@ -34,24 +34,6 @@ namespace SanktPetersburg.Core
             }
             Coins -= price;
             Cards.Add(card);
-        }
-
-        private int GetRealPrice(Card cardToBuy, Card cardToUpgrade = null)
-        {
-            var discount = Cards.Count(card => card.Name.Equals(cardToBuy.Name));
-            if (cardToUpgrade != null)
-            {
-                discount += cardToUpgrade.GetDiscountForUpgrade();
-            }
-            if (cardToBuy.IsDiscounted)
-            {
-                discount++;
-            }
-            if (discount >= cardToBuy.Price)
-            {
-                return 1;
-            }
-            return cardToBuy.Price - discount;
         }
 
         public override string ToString()
@@ -116,8 +98,7 @@ namespace SanktPetersburg.Core
 
         public void UpgradeCard(Card cardToUpgrade, Card cardToPlay)
         {
-            //TODO: add a Pricer Class?
-            var price = GetRealPrice(cardToPlay, cardToUpgrade);
+            var price = cardToPlay.GetRealPrice(Cards, cardToUpgrade);
             BuyCard(cardToPlay, price);
             Cards.Remove(cardToUpgrade);
         }

@@ -682,7 +682,7 @@ namespace SanktPetersburg.Core
             {
                 drawPile.AddCard(CreateFurShop());
             }
-            for (var i = 0; i < 2; i++)
+            for (var i = 0; i < 3; i++)
             {
                 drawPile.AddCard(CreateDockyard());
             }

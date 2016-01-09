@@ -216,7 +216,7 @@ namespace SanktPetersburg.WinFormPourrie
             return askingForm.ReturnValue;
         }
 
-        private Types ChooseDrawPile()
+        private CardTypes ChooseDrawPile()
         {
             var askingForm = new ChooseDrawPile(game);
             askingForm.ShowDialog();

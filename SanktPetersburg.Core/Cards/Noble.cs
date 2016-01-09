@@ -3,9 +3,9 @@
     [Equals, ToString]
     public class Noble : Card
     {
-        public override Types Type
+        public override CardTypes CardType
         {
-            get { return Types.Nobles; }
+            get { return CardTypes.Nobles; }
         }
     }
 }

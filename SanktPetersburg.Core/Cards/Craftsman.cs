@@ -3,9 +3,9 @@
     [Equals, ToString]
     public class Craftsman : Card
     {
-        public override Types Type
+        public override CardTypes CardType
         {
-            get { return Types.Craftsmen; }
+            get { return CardTypes.Craftsmen; }
         }
     }
 }

@@ -3,9 +3,9 @@
     [Equals, ToString]
     public class Building : Card
     {
-        public override Types Type
+        public override CardTypes CardType
         {
-            get { return Types.Buildings; }
+            get { return CardTypes.Buildings; }
         }
     }
 }

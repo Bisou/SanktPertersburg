@@ -6,9 +6,9 @@ namespace SanktPetersburg.Core.Cards
     [Equals, ToString]
     public class Carpenter : Craftsman, IUpgradedCard
     {
-        public override Types Type
+        public override CardTypes CardType
         {
-            get { return Types.Upgrades; } 
+            get { return CardTypes.Upgrades; } 
         }
 
         public override List<Card> GetUpgradableCards(List<Card> playerCards)

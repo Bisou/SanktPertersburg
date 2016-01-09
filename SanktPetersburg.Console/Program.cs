@@ -141,7 +141,7 @@ namespace SanktPetersburg.ConsoleApplication
             while (true)
             {
                 WriteAction(string.Format("You drew a {0}", card));
-                WriteAction("What do you want to do with it? Type 'Buy' to buy it. Type 'Take' to take it in hand. Type 'Discard' to discard it.");
+                WriteAction("What do you want to do with it? cardType 'Buy' to buy it. cardType 'Take' to take it in hand. cardType 'Discard' to discard it.");
                 var action = Console.ReadLine();
                 switch (action.Trim())
                 {
@@ -158,20 +158,20 @@ namespace SanktPetersburg.ConsoleApplication
             }
         }
 
-        private static Types ChooseDrawPile()
+        private static CardTypes ChooseDrawPile()
         {
             while (true)
             {
-                WriteAction("From which pile do yo uwant to draw your card? Type 'Craftmen', 'Buildings' or 'Nobles'.");
+                WriteAction("From which pile do yo uwant to draw your card? cardType 'Craftmen', 'Buildings' or 'Nobles'.");
                 var drawPile = Console.ReadLine();
                 switch (drawPile.Trim())
                 {
                     case "Craftmen":
-                        return Types.Craftsmen;
+                        return CardTypes.Craftsmen;
                     case "Buildings":
-                        return Types.Buildings;
+                        return CardTypes.Buildings;
                     case "Nobles":
-                        return Types.Nobles;
+                        return CardTypes.Nobles;
                     default:
                         WriteError("I did not understand from which draw pile you wanted to draw. Please try again");
                         break;
@@ -196,10 +196,10 @@ namespace SanktPetersburg.ConsoleApplication
             var possibleActions = new StringBuilder();
             possibleActions.Append("What do you want to do? ");
             possibleActions.Append(
-                "Type 'Pass' for passing. Type 'Buy #' to buy the card number #. Type 'Take #' to take the card number # in hand. Type 'Play #' to play the card number # from your hand.");
+                "cardType 'Pass' for passing. cardType 'Buy #' to buy the card number #. cardType 'Take #' to take the card number # in hand. cardType 'Play #' to play the card number # from your hand.");
             if (game.CurrentPlayerCanUseObservatory())
             {
-                possibleActions.Append(" Type 'Draw' to use your Observatory.");
+                possibleActions.Append(" cardType 'Draw' to use your Observatory.");
             }
             WriteAction(possibleActions.ToString());
         }
@@ -233,7 +233,7 @@ namespace SanktPetersburg.ConsoleApplication
         {
             while (true)
             {
-                WriteAction("Which card do you want to upgrade? Type its number to upgrade it");
+                WriteAction("Which card do you want to upgrade? cardType its number to upgrade it");
                 DisplayListOfCards(cardsThatCanBeUpgraded);
                 var cardIdText = Console.ReadLine();
                 int cardId;

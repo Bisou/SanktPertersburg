@@ -43,17 +43,53 @@ namespace SanktPetersburg.UnitTests
             };
         }
 
-
+        //card tests
         [TestMethod]
         public void Carpenter_gives_a_1_coin_discount_for_buildings()
         {
-            throw new NotImplementedException();
+            var buildingToBuy = CardFactory.CreateMarket();
+            var price = buildingToBuy.GetRealPrice(new List<Card> {CardFactory.CreateCarpenter()});
+            Check.That(price).IsEqualTo(4);
+        }
+
+        [TestMethod]
+        public void Carpenter_gives_no_discount_for_nobles()
+        {
+            var buildingToBuy = CardFactory.CreateAdministrator();
+            var price = buildingToBuy.GetRealPrice(new List<Card> {CardFactory.CreateCarpenter()});
+            Check.That(price).IsEqualTo(7);
+        }
+
+        [TestMethod]
+        public void Carpenter_gives_no_discount_for_craftsmen()
+        {
+            var buildingToBuy = CardFactory.CreateLumberjack();
+            var price = buildingToBuy.GetRealPrice(new List<Card> {CardFactory.CreateCarpenter()});
+            Check.That(price).IsEqualTo(3);
         }
 
         [TestMethod]
         public void Goldsmith_gives_a_1_coin_discount_for_nobles()
         {
-            throw new NotImplementedException();
+            var buildingToBuy = CardFactory.CreateAdministrator();
+            var price = buildingToBuy.GetRealPrice(new List<Card> { CardFactory.CreateGoldsmith() });
+            Check.That(price).IsEqualTo(6);
+        }
+
+        [TestMethod]
+        public void Goldsmith_gives_no_discount_for_buildingss()
+        {
+            var buildingToBuy = CardFactory.CreateMarket();
+            var price = buildingToBuy.GetRealPrice(new List<Card> { CardFactory.CreateGoldsmith() });
+            Check.That(price).IsEqualTo(5);
+        }
+
+        [TestMethod]
+        public void Goldsmith_gives_no_discount_for_craftsmen()
+        {
+            var buildingToBuy = CardFactory.CreateLumberjack();
+            var price = buildingToBuy.GetRealPrice(new List<Card> { CardFactory.CreateGoldsmith() });
+            Check.That(price).IsEqualTo(3);
         }
 
         #region Player Basic Actions
@@ -196,7 +232,7 @@ namespace SanktPetersburg.UnitTests
             game.CurrentPhase = GamePhases.Buildings;
             game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
             A.CallTo(() => craftmenDrawPile.Count).Returns(32);
-            game.PlayerChoosesDrawPileForObservatory = () => Types.Craftsmen;
+            game.PlayerChoosesDrawPileForObservatory = () => CardTypes.Craftsmen;
             game.PlayerChoosesActionForDrawnCard = card => PlayerAction.Discard;
 
             game.CurrentPlayerUsesHisObservatory();
@@ -210,7 +246,7 @@ namespace SanktPetersburg.UnitTests
             game.CurrentPhase = GamePhases.Buildings;
             game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
             A.CallTo(() => buildingsDrawPile.Count).Returns(32);
-            game.PlayerChoosesDrawPileForObservatory = () => Types.Buildings;
+            game.PlayerChoosesDrawPileForObservatory = () => CardTypes.Buildings;
             game.PlayerChoosesActionForDrawnCard = card => PlayerAction.Discard;
 
             game.CurrentPlayerUsesHisObservatory();
@@ -224,7 +260,7 @@ namespace SanktPetersburg.UnitTests
             game.CurrentPhase = GamePhases.Buildings;
             game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
             A.CallTo(() => noblesDrawPile.Count).Returns(32);
-            game.PlayerChoosesDrawPileForObservatory = () => Types.Nobles;
+            game.PlayerChoosesDrawPileForObservatory = () => CardTypes.Nobles;
             game.PlayerChoosesActionForDrawnCard = card => PlayerAction.Discard;
 
             game.CurrentPlayerUsesHisObservatory();
@@ -238,7 +274,7 @@ namespace SanktPetersburg.UnitTests
             game.CurrentPhase = GamePhases.Buildings;
             game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
             A.CallTo(() => upgradesDrawPile.Count).Returns(32);
-            game.PlayerChoosesDrawPileForObservatory = () => Types.Upgrades;
+            game.PlayerChoosesDrawPileForObservatory = () => CardTypes.Upgrades;
             game.PlayerChoosesActionForDrawnCard = card => PlayerAction.Discard;
 
             game.CurrentPlayerUsesHisObservatory();
@@ -255,7 +291,7 @@ namespace SanktPetersburg.UnitTests
             var playerId = game.CurrentPlayerId;
             A.CallTo(() => craftmenDrawPile.DrawCard()).Returns(CardFactory.CreateLumberjack());
             A.CallTo(() => craftmenDrawPile.Count).Returns(32);
-            game.PlayerChoosesDrawPileForObservatory = () => Types.Craftsmen;
+            game.PlayerChoosesDrawPileForObservatory = () => CardTypes.Craftsmen;
             game.PlayerChoosesActionForDrawnCard = card => PlayerAction.Play;
 
             game.CurrentPlayerUsesHisObservatory();
@@ -272,7 +308,7 @@ namespace SanktPetersburg.UnitTests
             game.Players.First().CardsInHand = new List<Card>();
             var playerId = game.CurrentPlayerId;
             A.CallTo(() => craftmenDrawPile.Count).Returns(32);
-            game.PlayerChoosesDrawPileForObservatory = () => Types.Craftsmen;
+            game.PlayerChoosesDrawPileForObservatory = () => CardTypes.Craftsmen;
             game.PlayerChoosesActionForDrawnCard = card => PlayerAction.Take;
 
             game.CurrentPlayerUsesHisObservatory();
@@ -286,7 +322,7 @@ namespace SanktPetersburg.UnitTests
             game.CurrentPhase = GamePhases.Buildings;
             game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
             A.CallTo(() => craftmenDrawPile.Count).Returns(32);
-            game.PlayerChoosesDrawPileForObservatory = () => Types.Craftsmen;
+            game.PlayerChoosesDrawPileForObservatory = () => CardTypes.Craftsmen;
             game.PlayerChoosesActionForDrawnCard = card => PlayerAction.Discard;
 
             Check.ThatCode(() => game.CurrentPlayerUsesHisObservatory()).DoesNotThrow();
@@ -315,9 +351,9 @@ namespace SanktPetersburg.UnitTests
                 callsToChooseDrawPile++;
                 if (callsToChooseDrawPile <= 1)
                 {
-                    return Types.Craftsmen;
+                    return CardTypes.Craftsmen;
                 }
-                return Types.Nobles;
+                return CardTypes.Nobles;
             };
             game.PlayerChoosesActionForDrawnCard = card => PlayerAction.Discard;
 
@@ -361,7 +397,7 @@ namespace SanktPetersburg.UnitTests
             game.CurrentPhase = GamePhases.Buildings;
             game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory() };
             A.CallTo(() => craftmenDrawPile.Count).Returns(32);
-            game.PlayerChoosesDrawPileForObservatory = () => Types.Craftsmen;
+            game.PlayerChoosesDrawPileForObservatory = () => CardTypes.Craftsmen;
             game.PlayerChoosesActionForDrawnCard = card => PlayerAction.Discard;
 
             game.CurrentPlayerUsesHisObservatory();
@@ -376,7 +412,7 @@ namespace SanktPetersburg.UnitTests
             game.CurrentPhase = GamePhases.Buildings;
             game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory(), CardFactory.CreateObservatory() };
             A.CallTo(() => craftmenDrawPile.Count).Returns(32);
-            game.PlayerChoosesDrawPileForObservatory = () => Types.Craftsmen;
+            game.PlayerChoosesDrawPileForObservatory = () => CardTypes.Craftsmen;
             game.PlayerChoosesActionForDrawnCard = card => PlayerAction.Discard;
 
             game.CurrentPlayerUsesHisObservatory();
@@ -399,14 +435,14 @@ namespace SanktPetersburg.UnitTests
 
         #endregion
         
-        #region Card Types
+        #region Card CardTypes
 
         [TestMethod]
         public void A_craftsman_is_of_type_craftsmen()
         {
             var craftsman = CardFactory.CreateFurTrapper();
 
-            Check.That(craftsman.Type).IsEqualTo(Types.Craftsmen);
+            Check.That(craftsman.CardType).IsEqualTo(CardTypes.Craftsmen);
         }
 
         [TestMethod]
@@ -414,7 +450,7 @@ namespace SanktPetersburg.UnitTests
         {
             var building = CardFactory.CreateMarket();
             
-            Check.That(building.Type).IsEqualTo(Types.Buildings);
+            Check.That(building.CardType).IsEqualTo(CardTypes.Buildings);
         }
 
         [TestMethod]
@@ -422,7 +458,7 @@ namespace SanktPetersburg.UnitTests
         {
             var noble = CardFactory.CreateWarehouseManager();
 
-            Check.That(noble.Type).IsEqualTo(Types.Nobles);
+            Check.That(noble.CardType).IsEqualTo(CardTypes.Nobles);
         }
 
         [TestMethod]
@@ -430,7 +466,7 @@ namespace SanktPetersburg.UnitTests
         {
             var upgradedBuilding = CardFactory.CreateBank();
 
-            Check.That(upgradedBuilding.Type).IsEqualTo(Types.Upgrades);
+            Check.That(upgradedBuilding.CardType).IsEqualTo(CardTypes.Upgrades);
         }
 
         [TestMethod]
@@ -438,7 +474,7 @@ namespace SanktPetersburg.UnitTests
         {
             var upgradedCraftsman = CardFactory.CreateCarpenter();
 
-            Check.That(upgradedCraftsman.Type).IsEqualTo(Types.Upgrades);
+            Check.That(upgradedCraftsman.CardType).IsEqualTo(CardTypes.Upgrades);
         }
 
         [TestMethod]
@@ -446,7 +482,7 @@ namespace SanktPetersburg.UnitTests
         {
             var upgradedNoble = CardFactory.CreateLadyInWaiting();
 
-            Check.That(upgradedNoble.Type).IsEqualTo(Types.Upgrades);
+            Check.That(upgradedNoble.CardType).IsEqualTo(CardTypes.Upgrades);
         }
 
         #endregion

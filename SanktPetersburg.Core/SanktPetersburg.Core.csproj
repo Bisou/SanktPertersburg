@@ -57,7 +57,7 @@
     <Compile Include="Cards\Carpenter.cs" />
     <Compile Include="Cards\UpgradedNoble.cs" />
     <Compile Include="Cards\UpgradedBuilding.cs" />
-    <Compile Include="Cards\Types.cs" />
+    <Compile Include="Cards\CardTypes.cs" />
     <Compile Include="GamePhases.cs" />
     <Compile Include="Cards\Noble.cs" />
     <Compile Include="Cards\Building.cs" />

@@ -41,7 +41,7 @@ namespace SanktPetersburg.Core
         {
             player.Coins += player.Cards.OfType<T>().Sum(card => card.GetCoins());
             player.VictoryPoints += player.Cards.OfType<T>().Sum(card => card.GetPoints());
-            //TODO: refactor this shit!
+            //TODO: refactor this shit! why is it not in the Warehouse, theater and tax collector class?
             if (typeof(T) == typeof(Building))
             {
                 player = ProcessWarehouseScoring(player);
@@ -56,6 +56,10 @@ namespace SanktPetersburg.Core
 
         private Player ProcessTaxCollectorScoring(Player player)
         {
+            if (!player.Cards.Any(card => card.Name.Equals(Names.TaxCollector)))
+            {
+                return player;
+            }
             var coins = player.Cards.OfType<Craftsman>().Count();
             player.Coins += coins;
             return player;
@@ -63,6 +67,10 @@ namespace SanktPetersburg.Core
 
         private Player ProcessMariinskiyTheatreScoring(Player player)
         {
+            if (!player.Cards.Any(card => card.Name.Equals(Names.MariinskiyTheatre)))
+            {
+                return player;
+            }
             var coins = player.Cards.OfType<Noble>().Count();
             player.Coins += coins;
             return player;

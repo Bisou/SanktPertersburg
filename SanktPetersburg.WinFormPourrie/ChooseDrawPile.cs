@@ -25,23 +25,23 @@ namespace SanktPetersburg.WinFormPourrie
             NoblesButton.Enabled = game.NoblesDrawPile.Count > 1;
         }
 
-        public Types ReturnValue { get; set; }
+        public CardTypes ReturnValue { get; set; }
 
         private void CraftsmenButton_Click(object sender, EventArgs e)
         {
-            ReturnValue = Types.Craftsmen;
+            ReturnValue = CardTypes.Craftsmen;
             Close();
         }
 
         private void BuildingsButton_Click(object sender, EventArgs e)
         {
-            ReturnValue = Types.Buildings;
+            ReturnValue = CardTypes.Buildings;
             Close();
         }
 
         private void NoblesButton_Click(object sender, EventArgs e)
         {
-            ReturnValue = Types.Nobles;
+            ReturnValue = CardTypes.Nobles;
             Close();
         }
     }

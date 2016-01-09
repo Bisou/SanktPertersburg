@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace SanktPetersburg.Core.Cards
 {
@@ -37,11 +38,11 @@ namespace SanktPetersburg.Core.Cards
             return Price;
         }
 
-        public virtual Types Type
+        public virtual CardTypes CardType
         {
             get
             {
-                return Types.Unknown;
+                return CardTypes.Unknown;
             }
         }
 
@@ -53,6 +54,59 @@ namespace SanktPetersburg.Core.Cards
         public bool IsNotUpgraded
         {
             get { return !(this is IUpgradedCard); }
+        }
+
+        internal virtual int GetRealPrice(List<Card> playerCards, Card cardToUpgrade = null)
+        {
+            var priceToPay = Price;
+            priceToPay = AddDiscountForSimilarCardsAlreadyBought(playerCards, priceToPay);
+            priceToPay = AddDiscountForUpgradedCard(cardToUpgrade, priceToPay);
+            priceToPay = AddDiscountForDiscountedCard(priceToPay);
+            //TODO: override method in Building class and add this check only there
+            if (this is Building && playerCards.OfType<Carpenter>().Any())
+            {
+                priceToPay--;
+            }
+            //TODO: override method in Noble class and add this check only there
+            if (this is Noble && playerCards.OfType<Goldsmith>().Any())
+            {
+                priceToPay--;
+            }
+            priceToPay = CheckMinimumPrice(priceToPay);
+            return priceToPay;
+        }
+
+        private int CheckMinimumPrice(int priceToPay)
+        {
+            if (priceToPay <= 0)
+            {
+                priceToPay = 1;
+            }
+            return priceToPay;
+        }
+
+        private int AddDiscountForSimilarCardsAlreadyBought(List<Card> playerCards, int discount)
+        {
+            discount -= playerCards.Count(card => card.Name.Equals(Name));
+            return discount;
+        }
+
+        private int AddDiscountForDiscountedCard(int discount)
+        {
+            if (IsDiscounted)
+            {
+                discount--;
+            }
+            return discount;
+        }
+
+        private static int AddDiscountForUpgradedCard(Card cardToUpgrade, int discount)
+        {
+            if (cardToUpgrade != null)
+            {
+                discount -= cardToUpgrade.GetDiscountForUpgrade();
+            }
+            return discount;
         }
     }
 }
