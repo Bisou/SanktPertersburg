@@ -222,6 +222,7 @@
             this.PlayerDescription.TabIndex = 18;
             this.PlayerDescription.Text = "Current User Description";
             this.PlayerDescription.UseVisualStyleBackColor = true;
+            this.PlayerDescription.Click += new System.EventHandler(this.PlayerDescription_Click);
             // 
             // CardInHand1Button
             // 

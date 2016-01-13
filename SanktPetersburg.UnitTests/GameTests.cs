@@ -388,7 +388,7 @@ namespace SanktPetersburg.UnitTests
 
         #endregion
         
-       #region Upgrading a card
+        #region Upgrading a card
 
         [TestMethod]
         public void When_playing_an_upgraded_building_player_will_buy_it()

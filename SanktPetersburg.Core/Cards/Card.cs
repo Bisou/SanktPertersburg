@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
 
 namespace SanktPetersburg.Core.Cards
@@ -15,12 +16,12 @@ namespace SanktPetersburg.Core.Cards
 
         public string NiceToString()
         {
-            var discount = string.Empty;
+            var discount = String.Empty;
             if (IsDiscounted)
             {
                 discount = " (Discounted)";
             }
-            return string.Format("{0}: Price is {1}{2}, Gains are {3} coins and {4} points", Name, Price, discount, Coins, Points);
+            return String.Format("{0}: Price is {1}{2}, Gains are {3} coins and {4} points", Name, Price, discount, Coins, Points);
         }
 
         public virtual int GetPoints()
@@ -107,6 +108,26 @@ namespace SanktPetersburg.Core.Cards
                 discount -= cardToUpgrade.GetDiscountForUpgrade();
             }
             return discount;
+        }
+
+        //TODO : test and refactor
+        public Color GetCardColor()
+        {
+            switch (CardType)
+            {
+                case CardTypes.Craftsmen:
+                    return Color.Green;
+                case CardTypes.Buildings:
+                    return Color.Blue;
+                case CardTypes.Nobles:
+                    return Color.OrangeRed;
+                case CardTypes.Upgrades:
+                    return Color.DarkViolet;
+                case CardTypes.Unknown:
+                    return Color.Gray;
+                default:
+                    throw new ArgumentOutOfRangeException();
+            }
         }
     }
 }
