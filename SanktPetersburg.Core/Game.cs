@@ -194,7 +194,7 @@ namespace SanktPetersburg.Core
             Players = Players.Select(player => scoring.ProcessScoringPhase(player, CurrentPhase)).ToList();
         }
 
-        //sortir une classe actions?
+        //TODO: sortir une classe actions... ou une enum
         public void CurrentPlayerPasses()
         {
             CurrentPlayer.HasPassed = true;
@@ -322,7 +322,7 @@ namespace SanktPetersburg.Core
                     //Pas génial ça
                 }
             }
-            CurrentPlayer.Cards.OfType<Observatory>().First().HasBeenUsed = true;
+            CurrentPlayer.Cards.OfType<Observatory>().First(observatory => !observatory.HasBeenUsed).HasBeenUsed = true;
         }
 
         private Card DrawCardOfTheChoosenType(CardTypes cardType)

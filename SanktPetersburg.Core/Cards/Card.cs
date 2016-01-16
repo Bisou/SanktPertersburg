@@ -14,7 +14,7 @@ namespace SanktPetersburg.Core.Cards
         public string Name { get; internal set; }
         public bool IsDiscounted { get; internal set; }
 
-        public string NiceToString()
+        public virtual string NiceToString()
         {
             var discount = String.Empty;
             if (IsDiscounted)

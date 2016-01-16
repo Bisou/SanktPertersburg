@@ -9,8 +9,6 @@ namespace SanktPetersburg.WinFormPourrie
 {
     public partial class GameForm : Form
     {
-        //TODO: choose card to upgrade
-        //TODO: manage end of game
         //TODO: check if card can be bought/upgraded before enabling button
         //TODO: display real price
 

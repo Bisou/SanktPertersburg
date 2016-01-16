@@ -824,6 +824,27 @@ namespace SanktPetersburg.UnitTests
             Check.That(game.GetPlayer(playerId).Coins).IsEqualTo(9);
         }
 
+        [TestMethod]
+        public void Player_can_play_an_upgraded_card_from_his_hand()
+        {
+            throw new NotImplementedException();
+            var currentPlayer = game.CurrentPlayerId;
+            game.CurrentPlayer.Coins = 30;
+            game.CurrentPlayer.CardsInHand = new List<Card> { CardFactory.CreateMarket(), CardFactory.CreateWriter(), CardFactory.CreateLumberjack() };
+
+            game.CurrentPlayerPlaysCardFromHand(1);
+
+            var cardsStillInHand = game.GetPlayer(currentPlayer).CardsInHand;
+            var cardsPlayed = game.GetPlayer(currentPlayer).Cards;
+            Check.That(cardsStillInHand).HasSize(2);
+            Check.That(cardsStillInHand.Any(card => card.Name.Equals(Names.Writer))).IsFalse();
+            Check.That(cardsPlayed).HasSize(1);
+            Check.That(cardsStillInHand).HasSize(2);
+            Check.That(cardsPlayed.First().Name).IsEqualTo(Names.Writer);
+            Check.That(game.GetPlayer(currentPlayer).Coins).Equals(26);
+        }
+
+
         #endregion
 
         #region Craftsmen Phase

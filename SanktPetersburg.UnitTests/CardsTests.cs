@@ -56,6 +56,7 @@ namespace SanktPetersburg.UnitTests
             Check.That(price).IsEqualTo(3);
         }
 
+        //TODO: 2 different types. One for drawpile like the actual one and one for display (upgraded building = building)
         [TestMethod]
         public void A_craftsman_is_of_type_craftsmen()
         {

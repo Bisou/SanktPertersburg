@@ -1,3 +1,5 @@
+using System;
+
 namespace SanktPetersburg.Core.Cards
 {
     [Equals, ToString]
@@ -12,6 +14,16 @@ namespace SanktPetersburg.Core.Cards
                 return 0;
             }
             return base.GetPoints();
+        }
+
+        public override string NiceToString()
+        {
+            var baseNiceToString = base.NiceToString();
+            if (HasBeenUsed)
+            {
+                baseNiceToString += " (already used)";
+            }
+            return baseNiceToString;
         }
     }
 }
