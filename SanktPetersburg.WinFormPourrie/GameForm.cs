@@ -128,7 +128,11 @@ namespace SanktPetersburg.WinFormPourrie
 
         private static Card ChooseCardToUpgrade(List<Card> cardsThatCanBeUpgraded)
         {
-            throw new NotImplementedException();
+            var chooseCardToUpgradeForm = new ChooseCardToupgrade();
+            chooseCardToUpgradeForm.Initialize(cardsThatCanBeUpgraded);
+            chooseCardToUpgradeForm.ShowDialog();
+            var cardName = chooseCardToUpgradeForm.ReturnValue;
+            return cardsThatCanBeUpgraded.First(card => card.Name.Equals(cardName));
         }
 
         private int ChoosePointsForWarehouse()
@@ -296,8 +300,8 @@ namespace SanktPetersburg.WinFormPourrie
 
         private void PlayerDescription_Click(object sender, EventArgs e)
         {
-            var playerDescription = new DisplayCardsForm();
-            playerDescription.Display(game.CurrentPlayer.Cards);
+            var playerDescription = new DisplayPlayer();
+            playerDescription.Display(game.CurrentPlayer);
             playerDescription.Show();
         }
     }

@@ -7,41 +7,49 @@ namespace SanktPetersburg.WinFormPourrie
 {
     public partial class DisplayCardsForm : Form
     {
-        private readonly List<Button> allButtons = new List<Button>();
+        protected readonly List<Button> AllButtons = new List<Button>();
         private const int DistanceBetweenTwoButtons = 15;
+        private const int CardsVerticalLocation = 50;
         public DisplayCardsForm()
         {
             InitializeComponent();
         }
 
-        public void Display(List<Card> cards)
+        public void Display(List<Card> cards, int cardsVerticalLocation = CardsVerticalLocation)
         {
-            cards.ForEach(Display);
+            cards
+                .OrderBy(card => card.CardType)
+                .ThenBy(card => card.Coins)
+                .ToList()
+                .ForEach(card => Display(card, cardsVerticalLocation));
         }
 
-        public void Display(Card card)
+        protected void SetTopDescription(string description)
+        {
+            topDescription.Text = description;
+        }
+
+        public void Display(Card card, int cardsVerticalLocation = CardsVerticalLocation)
         {
             var button = CreateButtonToDisplayCard(card);
             var nextLocation = 0;
-            if (allButtons.Any())
+            if (AllButtons.Any(x => x.Top.Equals(cardsVerticalLocation)))
             {
-                var lastButton = allButtons.Last();
+                var lastButton = AllButtons.Last(x => x.Top.Equals(cardsVerticalLocation));
                 nextLocation = lastButton.Right;
             }
             nextLocation += DistanceBetweenTwoButtons;
-            button.Location = new System.Drawing.Point(nextLocation, 151);
+            button.Location = new System.Drawing.Point(nextLocation, cardsVerticalLocation);
             Controls.Add(button);
-            allButtons.Add(button);
-            //TODO: make scrollbar work
-            //TODO: display player description on top
+            AllButtons.Add(button);
             //TODO: display cards on many lines
         }
 
-        private Button CreateButtonToDisplayCard(Card card)
+        protected virtual Button CreateButtonToDisplayCard(Card card)
         {
             var cardButton = new Button
             {
-                Size = new System.Drawing.Size(134, 81),
+                Size = new System.Drawing.Size(130, 80),
                 UseVisualStyleBackColor = true
             };
             Tools.DisplayCardInButton(card, cardButton);

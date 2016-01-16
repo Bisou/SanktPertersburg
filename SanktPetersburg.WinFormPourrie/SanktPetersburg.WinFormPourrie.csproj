@@ -83,6 +83,12 @@
     <Compile Include="DisplayCardsForm.Designer.cs">
       <DependentUpon>DisplayCardsForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="DisplayPlayer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="DisplayPlayer.Designer.cs">
+      <DependentUpon>DisplayPlayer.cs</DependentUpon>
+    </Compile>
     <Compile Include="GameForm.cs">
       <SubType>Form</SubType>
     </Compile>

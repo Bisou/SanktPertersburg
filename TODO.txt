@@ -36,5 +36,6 @@ Admiral: 18 / 3 / 3
 Foreign Minister: 20 / 2 / 4
 Tzarina: 24 / 0 / 6
 
+winform: display card in select action for drawn card from observatory
 
 Extension remplace Tzar, Mistress, Academie Observatoire, Tzar et le Mariinskij-Theater

@@ -28,32 +28,35 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.hScrollBar1 = new System.Windows.Forms.HScrollBar();
+            this.topDescription = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
-            // hScrollBar1
+            // topDescription
             // 
-            this.hScrollBar1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.hScrollBar1.Location = new System.Drawing.Point(9, 297);
-            this.hScrollBar1.Name = "hScrollBar1";
-            this.hScrollBar1.Size = new System.Drawing.Size(805, 20);
-            this.hScrollBar1.TabIndex = 0;
+            this.topDescription.AutoSize = true;
+            this.topDescription.Location = new System.Drawing.Point(12, 9);
+            this.topDescription.Name = "topDescription";
+            this.topDescription.Size = new System.Drawing.Size(35, 13);
+            this.topDescription.TabIndex = 0;
+            this.topDescription.Text = "label1";
             // 
             // DisplayCardsForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.AutoScroll = true;
             this.ClientSize = new System.Drawing.Size(823, 326);
-            this.Controls.Add(this.hScrollBar1);
+            this.Controls.Add(this.topDescription);
             this.Name = "DisplayCardsForm";
             this.Text = "DisplayCardsForm";
             this.ResumeLayout(false);
+            this.PerformLayout();
 
         }
 
         #endregion
 
-        private System.Windows.Forms.HScrollBar hScrollBar1;
+        private System.Windows.Forms.Label topDescription;
+
     }
 }
