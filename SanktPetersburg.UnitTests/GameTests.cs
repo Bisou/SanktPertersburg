@@ -20,7 +20,6 @@ namespace SanktPetersburg.UnitTests
         private readonly IDrawPile noblesDrawPile;
         private readonly IDrawPile upgradesDrawPile;
         private bool eventRaised;
-        private readonly CardsTests cardsTests;
 
         public GameTests()
         {
@@ -42,7 +41,6 @@ namespace SanktPetersburg.UnitTests
                 Players = new List<Player> { new Player { Cards = new List<Card>(), CardsInHand = new List<Card>() } },
                 CurrentPlayerId = 0
             };
-            cardsTests = new CardsTests();
         }
 
         #region Player Basic Actions
@@ -101,6 +99,35 @@ namespace SanktPetersburg.UnitTests
             Check.That(cardsStillInHand).HasSize(2);
             Check.That(cardsPlayed.First().Name).IsEqualTo(Names.Writer);
             Check.That(game.GetPlayer(currentPlayer).Coins).Equals(26);
+        }
+
+        [TestMethod]
+        public void Player_cannot_play_a_card_from_his_hand_when_he_has_no_money()
+        {
+            game.CurrentPlayer.Coins = 0;
+            game.CurrentPlayer.CardsInHand = new List<Card> { CardFactory.CreateMarket(), CardFactory.CreateWriter(), CardFactory.CreateLumberjack() };
+
+            Check.ThatCode(() => game.CurrentPlayerPlaysCardFromHand(1)).Throws<ApplicationException>();
+        }
+
+        [TestMethod]
+        public void A_card_played_from_the_player_s_hand_can_be_cheaper_when_the_player_already_has_identical_cards()
+        {
+            var currentPlayer = game.CurrentPlayerId;
+            game.CurrentPlayer.Coins = 30;
+            game.CurrentPlayer.CardsInHand = new List<Card> { CardFactory.CreateMarket(), CardFactory.CreateWriter(), CardFactory.CreateLumberjack() };
+            game.CurrentPlayer.Cards = new List<Card> { CardFactory.CreateWriter() };
+
+            game.CurrentPlayerPlaysCardFromHand(1);
+
+            var cardsStillInHand = game.GetPlayer(currentPlayer).CardsInHand;
+            var cardsPlayed = game.GetPlayer(currentPlayer).Cards;
+            Check.That(cardsStillInHand).HasSize(2);
+            Check.That(cardsStillInHand.Any(card => card.Name.Equals(Names.Writer))).IsFalse();
+            Check.That(cardsPlayed).HasSize(2);
+            Check.That(cardsPlayed.Count(card => card.Name.Equals(Names.Writer))).IsEqualTo(2);
+            Check.That(cardsStillInHand).HasSize(2);
+            Check.That(game.GetPlayer(currentPlayer).Coins).Equals(27);
         }
 
         [TestMethod]
@@ -254,6 +281,26 @@ namespace SanktPetersburg.UnitTests
         }
 
         [TestMethod]
+        public void When_drawing_a_card_player_can_choose_to_play_an_upgraded_card()
+        {
+            game.CurrentPhase = GamePhases.Buildings;
+            game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory(), CardFactory.CreateLumberjack() };
+            game.Players.First().Coins = 10;
+            var playerId = game.CurrentPlayerId;
+            A.CallTo(() => upgradesDrawPile.DrawCard()).Returns(CardFactory.CreateCarpenter());
+            A.CallTo(() => upgradesDrawPile.Count).Returns(32);
+            game.PlayerChoosesDrawPileForObservatory = () => CardTypes.Upgrades;
+            game.PlayerChoosesActionForDrawnCard = card => PlayerAction.Play;
+            game.PlayerChoosesCardToUpgrade = cards => game.CurrentPlayer.Cards.OfType<Craftsman>().Single();
+
+            game.CurrentPlayerUsesHisObservatory();
+
+            Check.That(game.GetPlayer(playerId).Cards).HasSize(2);
+            Check.That(game.GetPlayer(playerId).Cards.OfType<Craftsman>()).HasSize(1);
+            Check.That(game.GetPlayer(playerId).Cards.OfType<Observatory>()).HasSize(1);
+            Check.That(game.GetPlayer(playerId).Coins).IsEqualTo(9);
+        }
+        [TestMethod]
         public void When_drawing_a_card_player_can_choose_to_take_the_drawn_card_in_hand()
         {
             game.CurrentPhase = GamePhases.Buildings;
@@ -375,6 +422,22 @@ namespace SanktPetersburg.UnitTests
         }
 
         [TestMethod]
+        public void When_a_player_draws_a_card_it_uses_one_unused_observatory()
+        {
+            game.CurrentPhase = GamePhases.Buildings;
+            game.Players.First().Cards = new List<Card> { CardFactory.CreateObservatory(), CardFactory.CreateObservatory() };
+            game.Players.First().Cards.OfType<Observatory>().First().HasBeenUsed = true;
+            A.CallTo(() => craftmenDrawPile.Count).Returns(32);
+            game.PlayerChoosesDrawPileForObservatory = () => CardTypes.Craftsmen;
+            game.PlayerChoosesActionForDrawnCard = card => PlayerAction.Discard;
+
+            game.CurrentPlayerUsesHisObservatory();
+
+            Check.That(game.Players.First().Cards.OfType<Observatory>().Count(observatory => observatory.HasBeenUsed))
+                .IsEqualTo(2);
+        }
+
+        [TestMethod]
         public void After_the_end_of_the_buildings_phase_an_used_observatory_becomes_unused()
         {
             game.CurrentPhase = GamePhases.Buildings;
@@ -387,7 +450,7 @@ namespace SanktPetersburg.UnitTests
         }
 
         #endregion
-        
+
         #region Upgrading a card
 
         [TestMethod]
@@ -498,7 +561,6 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void Potjemkin_village_is_worth_6_for_upgrade()
         {
-            //TODO: create a new class that overrides getdiscount
             game.Players.First().Cards = new List<Card> { CardFactory.CreatePotjemkinVillage() };
             game.Players.First().CardsInHand = new List<Card>();
             game.Players.First().Coins = 10;
@@ -827,21 +889,22 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void Player_can_play_an_upgraded_card_from_his_hand()
         {
-            throw new NotImplementedException();
             var currentPlayer = game.CurrentPlayerId;
             game.CurrentPlayer.Coins = 30;
-            game.CurrentPlayer.CardsInHand = new List<Card> { CardFactory.CreateMarket(), CardFactory.CreateWriter(), CardFactory.CreateLumberjack() };
+            game.CurrentPlayer.CardsInHand = new List<Card> { CardFactory.CreateBank(), CardFactory.CreateWriter(), CardFactory.CreateLumberjack() };
+            game.CurrentPlayer.Cards = new List<Card> { CardFactory.CreateMarket() };
+            game.PlayerChoosesCardToUpgrade = cards => game.CurrentPlayer.Cards.Single();
 
-            game.CurrentPlayerPlaysCardFromHand(1);
+            game.CurrentPlayerPlaysCardFromHand(0);
 
             var cardsStillInHand = game.GetPlayer(currentPlayer).CardsInHand;
             var cardsPlayed = game.GetPlayer(currentPlayer).Cards;
             Check.That(cardsStillInHand).HasSize(2);
-            Check.That(cardsStillInHand.Any(card => card.Name.Equals(Names.Writer))).IsFalse();
+            Check.That(cardsStillInHand.Any(card => card.Name.Equals(Names.Bank))).IsFalse();
             Check.That(cardsPlayed).HasSize(1);
             Check.That(cardsStillInHand).HasSize(2);
-            Check.That(cardsPlayed.First().Name).IsEqualTo(Names.Writer);
-            Check.That(game.GetPlayer(currentPlayer).Coins).Equals(26);
+            Check.That(cardsPlayed.First().Name).IsEqualTo(Names.Bank);
+            Check.That(game.GetPlayer(currentPlayer).Coins).Equals(22);
         }
 
 
@@ -1156,7 +1219,7 @@ namespace SanktPetersburg.UnitTests
         public void We_draw_only_upgrades_cards_to_get_back_to_8_cards_at_the_end_of_the_nobles_phase()
         {
             game.CurrentPhase = GamePhases.Nobles;
-            game.CardsToBuy = fixture.Build<Noble>().With(card => card.IsDiscounted, false).CreateMany(2).Cast<Card>().ToList();
+            game.CardsToBuy = fixture.Build<Noble>().CreateMany(2).Cast<Card>().ToList();
 
             game.EndCurrentPhase();
 
@@ -1254,7 +1317,7 @@ namespace SanktPetersburg.UnitTests
         public void We_draw_only_craftmen_cards_to_get_back_to_8_cards_at_the_end_of_the_upgrades_phase()
         {
             game.CurrentPhase = GamePhases.Upgrades;
-            game.CardsToBuy = fixture.Build<Building>().With(card => card.IsDiscounted, false).CreateMany(2).Cast<Card>().ToList();
+            game.CardsToBuy = new List<Card>{CardFactory.CreateBank(), CardFactory.CreateMarket()};
 
             game.EndCurrentPhase();
 
@@ -1303,7 +1366,7 @@ namespace SanktPetersburg.UnitTests
 
             Check.That(game.CurrentPhase).IsEqualTo(GamePhases.Upgrades);
         }
-        
+
         #endregion
 
         #region End of Turn
@@ -1344,9 +1407,9 @@ namespace SanktPetersburg.UnitTests
             Check.That(game.CardsToBuy).HasSize(8);
         }
 
-        
+
         #endregion
-        
+
         #region End of Game
 
         [TestMethod]
@@ -1366,12 +1429,54 @@ namespace SanktPetersburg.UnitTests
         }
 
         [TestMethod]
-        public void The_last_turn_happens_when_a_draw_pile_is_empty()
+        public void The_last_turn_happens_when_the_craftmen_draw_pile_is_empty()
         {
             game.CurrentPhase = GamePhases.Craftsmen;
             game.LastTurn = false;
             game.CraftsmenDrawPile = new DrawPile();
             game.CraftsmenDrawPile.AddCard(CardFactory.CreateLumberjack());
+            game.InitializeEvents();
+
+            game.DrawACardToBuy();
+
+            Check.That(game.LastTurn).IsTrue();
+        }
+
+        [TestMethod]
+        public void The_last_turn_happens_when_the_buildings_draw_pile_is_empty()
+        {
+            game.CurrentPhase = GamePhases.Buildings;
+            game.LastTurn = false;
+            game.BuildingsDrawPile = new DrawPile();
+            game.BuildingsDrawPile.AddCard(CardFactory.CreateMarket());
+            game.InitializeEvents();
+
+            game.DrawACardToBuy();
+
+            Check.That(game.LastTurn).IsTrue();
+        }
+
+        [TestMethod]
+        public void The_last_turn_happens_when_the_nobles_draw_pile_is_empty()
+        {
+            game.CurrentPhase = GamePhases.Nobles;
+            game.LastTurn = false;
+            game.NoblesDrawPile = new DrawPile();
+            game.NoblesDrawPile.AddCard(CardFactory.CreateAdministrator());
+            game.InitializeEvents();
+
+            game.DrawACardToBuy();
+
+            Check.That(game.LastTurn).IsTrue();
+        }
+
+        [TestMethod]
+        public void The_last_turn_happens_when_the_upgrades_draw_pile_is_empty()
+        {
+            game.CurrentPhase = GamePhases.Upgrades;
+            game.LastTurn = false;
+            game.UpgradesDrawPile = new DrawPile();
+            game.UpgradesDrawPile.AddCard(CardFactory.CreateBank());
             game.InitializeEvents();
 
             game.DrawACardToBuy();

@@ -227,7 +227,7 @@ namespace SanktPetersburg.UnitTests
         }
         
         [TestMethod]
-        public void Player_can_play_a_card_from_his_hand()
+        public void Player_can_remove_a_card_from_his_hand()
         {
             var lumberjack = CardFactory.CreateLumberjack();
             player.Coins = 50;
@@ -235,17 +235,16 @@ namespace SanktPetersburg.UnitTests
             player.CardsInHand = new List<Card> { lumberjack };
             player.Cards = new List<Card>();
 
-            player.PlayCardFromHand(lumberjack);
+            player.RemoveCardFromHand(lumberjack);
 
             Check.That(player.VictoryPoints).IsEqualTo(10);
-            Check.That(player.Coins).IsEqualTo(47);
-            Check.That(player.Cards).HasSize(1);
+            Check.That(player.Coins).IsEqualTo(50);
+            Check.That(player.Cards).HasSize(0);
             Check.That(player.CardsInHand).HasSize(0);
-            Check.That(player.Cards).Contains(lumberjack);
         }
 
         [TestMethod]
-        public void Player_cannot_play_a_card_from_his_hand_when_he_has_not_this_card()
+        public void Player_cannot_remove_a_card_from_his_hand_when_he_has_not_this_card()
         {
             var lumberjack = CardFactory.CreateLumberjack();
             var goldMiner = CardFactory.CreateGoldMiner();
@@ -254,49 +253,7 @@ namespace SanktPetersburg.UnitTests
             player.CardsInHand = new List<Card> { lumberjack };
             player.Cards = new List<Card>();
 
-            Check.ThatCode(() => player.PlayCardFromHand(goldMiner)).Throws<ApplicationException>();
-
-            Check.That(player.VictoryPoints).IsEqualTo(10);
-            Check.That(player.Coins).IsEqualTo(50);
-            Check.That(player.Cards).HasSize(0);
-            Check.That(player.CardsInHand).HasSize(1);
-            Check.That(player.CardsInHand).Contains(lumberjack);
-        }
-
-        [TestMethod]
-        public void Player_cannot_play_a_card_from_his_hand_when_he_has_no_money()
-        {
-            var lumberjack = CardFactory.CreateLumberjack();
-            player.Coins = 2;
-            player.VictoryPoints = 10;
-            player.CardsInHand = new List<Card> { lumberjack };
-            player.Cards = new List<Card>();
-
-            Check.ThatCode(() => player.PlayCardFromHand(lumberjack)).Throws<ApplicationException>();
-
-            Check.That(player.VictoryPoints).IsEqualTo(10);
-            Check.That(player.Coins).IsEqualTo(2);
-            Check.That(player.Cards).HasSize(0);
-            Check.That(player.CardsInHand).HasSize(1);
-            Check.That(player.CardsInHand).Contains(lumberjack);
-        }
-        
-        [TestMethod]
-        public void A_card_played_from_the_player_s_hand_can_be_cheaper_when_the_player_already_has_identical_cards()
-        {
-            var lumberjack = CardFactory.CreateLumberjack();
-            player.Coins = 50;
-            player.VictoryPoints = 10;
-            player.CardsInHand = new List<Card> { lumberjack };
-            player.Cards = new List<Card> { CardFactory.CreateLumberjack() };
-
-            player.PlayCardFromHand(lumberjack);
-
-            Check.That(player.VictoryPoints).IsEqualTo(10);
-            Check.That(player.Coins).IsEqualTo(48);
-            Check.That(player.Cards).HasSize(2);
-            Check.That(player.CardsInHand).HasSize(0);
-            Check.That(player.Cards.Count(card => card.Name.Equals(Names.Lumberjack))).IsEqualTo(2);
+            Check.ThatCode(() => player.RemoveCardFromHand(goldMiner)).Throws<ApplicationException>();
         }
 
         [TestMethod]

@@ -219,18 +219,12 @@ namespace SanktPetersburg.Core
         public void CurrentPlayerBuysCard(int cardPosition)
         {
             var boughtCard = CardsToBuy.ElementAt(cardPosition);
-            if (boughtCard is IUpgradedCard)
-            {
-                CurrentPlayerPlaysUpgradedCard(boughtCard);
-            }
-            else
-            {
-                CurrentPlayerBuysCard(boughtCard);
-            }
+            CurrentPlayerBuysCard(boughtCard);
             CardsToBuy.RemoveAt(cardPosition);
+            ChangePlayer();
         }
 
-        private void CurrentPlayerPlaysUpgradedCard(Card upgradedCardToPlay)
+        private void CurrentPlayerBuysUpgradedCard(Card upgradedCardToPlay)
         {
             var possibleCardsToUpgrade = upgradedCardToPlay.GetUpgradableCards(CurrentPlayer.Cards);
             var cardToUpgrade = PlayerChoosesCardToUpgrade(possibleCardsToUpgrade);
@@ -262,8 +256,14 @@ namespace SanktPetersburg.Core
 
         private void CurrentPlayerBuysCard(Card boughtCard)
         {
-            CurrentPlayer.BuyCard(boughtCard);
-            ChangePlayer();
+            if (boughtCard is IUpgradedCard)
+            {
+                CurrentPlayerBuysUpgradedCard(boughtCard);
+            }
+            else
+            {
+                CurrentPlayer.BuyCard(boughtCard);
+            }
         }
 
         public List<string> Features()
@@ -292,7 +292,8 @@ namespace SanktPetersburg.Core
         public void CurrentPlayerPlaysCardFromHand(int cardPosition)
         {
             var cardToPlay = CurrentPlayer.CardsInHand.ElementAt(cardPosition);
-            CurrentPlayer.PlayCardFromHand(cardToPlay);
+            CurrentPlayerBuysCard(cardToPlay);
+            CurrentPlayer.RemoveCardFromHand(cardToPlay);
         }
         
         public void CurrentPlayerUsesHisObservatory()
@@ -371,9 +372,11 @@ namespace SanktPetersburg.Core
             CraftsmenDrawPile.IsEmpty += OneDrawPileIsEmpty;
             BuildingsDrawPile.IsEmpty += OneDrawPileIsEmpty;
             NoblesDrawPile.IsEmpty += OneDrawPileIsEmpty;
+            UpgradesDrawPile.IsEmpty += OneDrawPileIsEmpty;
         }
 
-        public void InitializeCallbacks(Func<int> callbackToAskUserHowManyPointsHeWantsToGainForWarehouseScoring,
+        public void InitializeCallbacks(
+            Func<int> callbackToAskUserHowManyPointsHeWantsToGainForWarehouseScoring,
             Func<CardTypes> callbackToAskUserWhichDrawPileToUseForObservatory,
             Func<Card, PlayerAction> callbackToAskUserWhichActionToDoWithDrawnCard,
             Func<List<Card>, Card> callbackToAskUserWhichCardToUpgrade)

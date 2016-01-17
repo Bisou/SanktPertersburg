@@ -80,13 +80,16 @@ namespace SanktPetersburg.Core
             return maxCardsInHand;
         }
 
-        public void PlayCardFromHand(Card card)
+        public bool CanPlayCardFromHand(Card card)
+        {
+            return CardsInHand.Contains(card);
+        }
+        public void RemoveCardFromHand(Card card)
         {
             if (!CardsInHand.Contains(card))
             {
                 throw new ApplicationException("You do not have this card in your hand");
             }
-            BuyCard(card);
             CardsInHand.Remove(card);
         }
 
