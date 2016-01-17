@@ -10,7 +10,8 @@ namespace SanktPetersburg.WinFormPourrie
         public ChooseActionForDrawnCard(Card card, Game game)
         {
             InitializeComponent();
-            CardDescriptionLabel.Text = string.Format("You drew a {0}", card.NiceToString());
+            DrawnCardButton.Text = card.NiceToString();
+            DrawnCardButton.BackColor = card.GetCardColor();
             if ((game.CurrentPlayer.CardsInHand.Count == 3 && !game.CurrentPlayer.HasInn)
                 || game.CurrentPlayer.CardsInHand.Count == 4)
             {

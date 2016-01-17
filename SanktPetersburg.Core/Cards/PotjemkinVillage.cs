@@ -9,5 +9,10 @@ namespace SanktPetersburg.Core.Cards
         {
             return UpgradeValue;
         }
+        
+        public override string NiceToString()
+        {
+            return string.Format("{0}, is worth {1} for upgrade", base.NiceToString(), UpgradeValue);
+        }
     }
 }

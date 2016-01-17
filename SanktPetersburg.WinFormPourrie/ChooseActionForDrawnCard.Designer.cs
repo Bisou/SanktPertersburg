@@ -33,6 +33,7 @@
             this.BuyButton = new System.Windows.Forms.Button();
             this.DiscardButton = new System.Windows.Forms.Button();
             this.TakeButton = new System.Windows.Forms.Button();
+            this.DrawnCardButton = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // CardDescriptionLabel
@@ -40,14 +41,14 @@
             this.CardDescriptionLabel.AutoSize = true;
             this.CardDescriptionLabel.Location = new System.Drawing.Point(12, 9);
             this.CardDescriptionLabel.Name = "CardDescriptionLabel";
-            this.CardDescriptionLabel.Size = new System.Drawing.Size(83, 13);
+            this.CardDescriptionLabel.Size = new System.Drawing.Size(64, 13);
             this.CardDescriptionLabel.TabIndex = 2;
-            this.CardDescriptionLabel.Text = "Card description";
+            this.CardDescriptionLabel.Text = "You drew a ";
             // 
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(12, 34);
+            this.label2.Location = new System.Drawing.Point(12, 88);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(157, 13);
             this.label2.TabIndex = 3;
@@ -55,7 +56,7 @@
             // 
             // BuyButton
             // 
-            this.BuyButton.Location = new System.Drawing.Point(15, 61);
+            this.BuyButton.Location = new System.Drawing.Point(15, 111);
             this.BuyButton.Name = "BuyButton";
             this.BuyButton.Size = new System.Drawing.Size(107, 34);
             this.BuyButton.TabIndex = 4;
@@ -65,7 +66,7 @@
             // 
             // DiscardButton
             // 
-            this.DiscardButton.Location = new System.Drawing.Point(241, 61);
+            this.DiscardButton.Location = new System.Drawing.Point(241, 111);
             this.DiscardButton.Name = "DiscardButton";
             this.DiscardButton.Size = new System.Drawing.Size(107, 34);
             this.DiscardButton.TabIndex = 5;
@@ -75,7 +76,7 @@
             // 
             // TakeButton
             // 
-            this.TakeButton.Location = new System.Drawing.Point(128, 61);
+            this.TakeButton.Location = new System.Drawing.Point(128, 111);
             this.TakeButton.Name = "TakeButton";
             this.TakeButton.Size = new System.Drawing.Size(107, 34);
             this.TakeButton.TabIndex = 6;
@@ -83,11 +84,21 @@
             this.TakeButton.UseVisualStyleBackColor = true;
             this.TakeButton.Click += new System.EventHandler(this.TakeButton_Click);
             // 
+            // DrawnCardButton
+            // 
+            this.DrawnCardButton.Location = new System.Drawing.Point(72, 0);
+            this.DrawnCardButton.Name = "DrawnCardButton";
+            this.DrawnCardButton.Size = new System.Drawing.Size(134, 81);
+            this.DrawnCardButton.TabIndex = 7;
+            this.DrawnCardButton.Text = "Card 1";
+            this.DrawnCardButton.UseVisualStyleBackColor = true;
+            // 
             // ChooseActionForDrawnCard
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(368, 110);
+            this.ClientSize = new System.Drawing.Size(368, 153);
+            this.Controls.Add(this.DrawnCardButton);
             this.Controls.Add(this.TakeButton);
             this.Controls.Add(this.DiscardButton);
             this.Controls.Add(this.BuyButton);
@@ -107,5 +118,6 @@
         private System.Windows.Forms.Button BuyButton;
         private System.Windows.Forms.Button DiscardButton;
         private System.Windows.Forms.Button TakeButton;
+        private System.Windows.Forms.Button DrawnCardButton;
     }
 }

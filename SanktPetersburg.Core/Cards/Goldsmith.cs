@@ -23,5 +23,10 @@ namespace SanktPetersburg.Core.Cards
             return card.Name.Equals(Names.GoldMiner) 
                 || card.Name.Equals(Names.Tzar);
         }
+
+        public override string NiceToString()
+        {
+            return string.Format("{0}, gives a 1 coin discount for nobles", base.NiceToString());
+        }
     }
 }

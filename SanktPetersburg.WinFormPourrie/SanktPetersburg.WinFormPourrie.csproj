@@ -113,6 +113,9 @@
     <EmbeddedResource Include="DisplayCardsForm.resx">
       <DependentUpon>DisplayCardsForm.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="DisplayPlayer.resx">
+      <DependentUpon>DisplayPlayer.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="GameForm.resx">
       <DependentUpon>GameForm.cs</DependentUpon>
     </EmbeddedResource>

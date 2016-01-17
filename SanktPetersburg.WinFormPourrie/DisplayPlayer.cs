@@ -1,6 +1,7 @@
 ﻿using System.Linq;
 using System.Windows.Forms;
 using SanktPetersburg.Core;
+using SanktPetersburg.Core.Cards;
 
 namespace SanktPetersburg.WinFormPourrie
 {
@@ -13,8 +14,10 @@ namespace SanktPetersburg.WinFormPourrie
 
         public void Display(Player player)
         {
-            DescribePlayer(player);
-            Display(player.Cards);
+            DescribePlayer(player);           
+            Display(player.Cards.OfType<Craftsman>().Cast<Card>().ToList());
+            Display(player.Cards.OfType<Building>().Cast<Card>().ToList(), GetNextVerticalPosition());
+            Display(player.Cards.OfType<Noble>().Cast<Card>().ToList(), GetNextVerticalPosition());
             DisplayCardsInHand(player);
         }
 
@@ -25,11 +28,16 @@ namespace SanktPetersburg.WinFormPourrie
                 var label = new Label
                 {
                     Text = "Cards in hand",
-                    Location = new System.Drawing.Point(12, AllButtons.Max(button => button.Bottom) + 20)
+                    Location = new System.Drawing.Point(12, GetNextVerticalPosition())
                 };
                 Controls.Add(label);
                 Display(player.CardsInHand, label.Bottom + 20);
             }
+        }
+
+        private int GetNextVerticalPosition()
+        {
+            return AllButtons.Max(button => button.Bottom) + 20;
         }
 
         private void DescribePlayer(Player player)

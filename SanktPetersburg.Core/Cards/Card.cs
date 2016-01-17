@@ -16,12 +16,25 @@ namespace SanktPetersburg.Core.Cards
 
         public virtual string NiceToString()
         {
-            var discount = String.Empty;
+            var discount = string.Empty;
             if (IsDiscounted)
             {
                 discount = " (Discounted)";
             }
-            return String.Format("{0}: Price is {1}{2}, Gains are {3} coins and {4} points", Name, Price, discount, Coins, Points);
+            var gains = string.Empty;
+            if (Coins != 0 && Points != 0)
+            {
+                gains = string.Format(", Gains are {0} coins and {1} points", Coins, Points);            
+            }
+            else if (Coins != 0)
+            {
+                gains = string.Format(", Gains are {0} coins", Coins);     
+            }
+            else if (Points != 0)
+            {
+                gains = string.Format(", Gains are {0} points", Points);
+            }
+            return string.Format("{0}: Price is {1}{2}{3}", Name, Price, discount, gains);
         }
 
         public virtual int GetPoints()

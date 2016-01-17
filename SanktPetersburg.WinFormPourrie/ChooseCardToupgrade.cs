@@ -19,9 +19,9 @@ namespace SanktPetersburg.WinFormPourrie
             Display(cards);
         }
 
-        protected override Button CreateButtonToDisplayCard(Card card)
+        protected override Button CreateButtonToDisplayCard(int numberOfCards, Card card)
         {
-            var cardButton = base.CreateButtonToDisplayCard(card);
+            var cardButton = base.CreateButtonToDisplayCard(numberOfCards, card);
 
             cardButton.Click += (sender, args) =>
                                                 {

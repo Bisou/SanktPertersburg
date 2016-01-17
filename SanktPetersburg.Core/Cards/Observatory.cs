@@ -18,12 +18,14 @@ namespace SanktPetersburg.Core.Cards
 
         public override string NiceToString()
         {
-            var baseNiceToString = base.NiceToString();
+            var niceToString = base.NiceToString()
+                               + ", allows player to draw a card";
+            
             if (HasBeenUsed)
             {
-                baseNiceToString += " (already used)";
+                niceToString += " (already used)";
             }
-            return baseNiceToString;
+            return niceToString;
         }
     }
 }

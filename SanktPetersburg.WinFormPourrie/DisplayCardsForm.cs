@@ -18,20 +18,26 @@ namespace SanktPetersburg.WinFormPourrie
         public void Display(List<Card> cards, int cardsVerticalLocation = CardsVerticalLocation)
         {
             cards
-                .OrderBy(card => card.CardType)
-                .ThenBy(card => card.Coins)
+                .GroupBy(card => card.Name)
+                .OrderBy(group => group.First().Coins)
+                .ThenBy(group => group.First().Name)
                 .ToList()
-                .ForEach(card => Display(card, cardsVerticalLocation));
+                .ForEach(group => DisplayGroup(group, cardsVerticalLocation));
+        }
+
+        private void DisplayGroup(IGrouping<string, Card> group, int cardsVerticalLocation)
+        {
+            Display(group.Count(), group.First(), cardsVerticalLocation);
         }
 
         protected void SetTopDescription(string description)
         {
             topDescription.Text = description;
         }
-
-        public void Display(Card card, int cardsVerticalLocation = CardsVerticalLocation)
+        
+        public void Display(int numberOfCards, Card card, int cardsVerticalLocation = CardsVerticalLocation)
         {
-            var button = CreateButtonToDisplayCard(card);
+            var button = CreateButtonToDisplayCard(numberOfCards, card);
             var nextLocation = 0;
             if (AllButtons.Any(x => x.Top.Equals(cardsVerticalLocation)))
             {
@@ -45,7 +51,7 @@ namespace SanktPetersburg.WinFormPourrie
             //TODO: display cards on many lines
         }
 
-        protected virtual Button CreateButtonToDisplayCard(Card card)
+        protected virtual Button CreateButtonToDisplayCard(int numberOfCards, Card card)
         {
             var cardButton = new Button
             {
@@ -53,7 +59,10 @@ namespace SanktPetersburg.WinFormPourrie
                 UseVisualStyleBackColor = true
             };
             Tools.DisplayCardInButton(card, cardButton);
-            
+            if (numberOfCards > 1)
+            {
+                cardButton.Text = string.Format("{0} {1}", numberOfCards, cardButton.Text);
+            }
             //cardButton.Click += new System.EventHandler(cardButton_Click);
             return cardButton;
 
