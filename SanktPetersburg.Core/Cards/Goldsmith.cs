@@ -4,13 +4,8 @@ using System.Linq;
 namespace SanktPetersburg.Core.Cards
 {
     [Equals, ToString]
-    public class Goldsmith : Craftsman, IUpgradedCard
+    public class Goldsmith : UpgradedCraftsman
     {
-        public override CardTypes CardType
-        {
-            get { return CardTypes.Upgrades; }
-        }
-
         public override List<Card> GetUpgradableCards(List<Card> playerCards)
         {
             return playerCards

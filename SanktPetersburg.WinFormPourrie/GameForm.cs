@@ -103,6 +103,18 @@ namespace SanktPetersburg.WinFormPourrie
                     cardToDisplay = game.CardsToBuy.ElementAt(i);
                 }
                 Tools.DisplayCardInButton(cardToDisplay, cardsToBuyButtons.ElementAt(i));
+                if (cardToDisplay!=null)
+                {
+                    if (TakeButton.Checked)
+                    {
+                        cardsToBuyButtons.ElementAt(i).Enabled = true;
+                    }
+                    else
+                    {
+                        cardsToBuyButtons.ElementAt(i).Enabled = cardToDisplay.CanBeBoughtBy(game.CurrentPlayer);
+                    }
+                    
+                }                
             }
         }
 
@@ -116,6 +128,10 @@ namespace SanktPetersburg.WinFormPourrie
                     cardToDisplay = game.CurrentPlayer.CardsInHand.ElementAt(i);
                 }
                 Tools.DisplayCardInButton(cardToDisplay, cardsInHandButtons.ElementAt(i));
+                if (cardToDisplay != null)
+                {
+                    cardsInHandButtons.ElementAt(i).Enabled = cardToDisplay.CanBeBoughtBy(game.CurrentPlayer);
+                }  
             }
         }
 
@@ -301,6 +317,18 @@ namespace SanktPetersburg.WinFormPourrie
             var playerDescription = new DisplayPlayer();
             playerDescription.Display(game.CurrentPlayer);
             playerDescription.Show();
+        }
+
+        private void TakeButton_Click(object sender, EventArgs e)
+        {
+            DisplayGame();
+            TakeButton.Checked = true;
+        }
+
+        private void BuyButton_Click(object sender, EventArgs e)
+        {
+            DisplayGame();
+            BuyButton.Checked = true;
         }
     }
 }

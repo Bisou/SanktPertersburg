@@ -224,12 +224,12 @@ namespace SanktPetersburg.Core
             ChangePlayer();
         }
 
-        private void CurrentPlayerBuysUpgradedCard(Card upgradedCardToPlay)
+        private void CurrentPlayerBuysUpgradedCard(IUpgradedCard upgradedCardToPlay)
         {
             var possibleCardsToUpgrade = upgradedCardToPlay.GetUpgradableCards(CurrentPlayer.Cards);
             var cardToUpgrade = PlayerChoosesCardToUpgrade(possibleCardsToUpgrade);
-            CheckCardToUpgrade(upgradedCardToPlay, cardToUpgrade);
-            CurrentPlayer.UpgradeCard(cardToUpgrade, upgradedCardToPlay);
+            CheckCardToUpgrade((Card)upgradedCardToPlay, cardToUpgrade);
+            CurrentPlayer.UpgradeCard(cardToUpgrade, (Card)upgradedCardToPlay);
         }
 
         private void CheckCardToUpgrade(Card cardToPlay, Card cardToUpgrade)
@@ -256,9 +256,10 @@ namespace SanktPetersburg.Core
 
         private void CurrentPlayerBuysCard(Card boughtCard)
         {
-            if (boughtCard is IUpgradedCard)
+            var upgradedCard = boughtCard as IUpgradedCard;
+            if (upgradedCard != null)
             {
-                CurrentPlayerBuysUpgradedCard(boughtCard);
+                CurrentPlayerBuysUpgradedCard(upgradedCard);
             }
             else
             {

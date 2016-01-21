@@ -136,6 +136,72 @@ namespace SanktPetersburg.UnitTests
         }
 
         [TestMethod]
+        public void Player_have_a_discount_for_upgraded_nobles_with_a_goldsmith()
+        {
+            var admiral = CardFactory.CreateAdmiral();//18-4 = 14 sous - 1 goldsmith = 13
+            player.Coins = 15;
+            player.Cards = new List<Card> 
+            { 
+                CardFactory.CreateGoldsmith(),
+                CardFactory.CreateWriter()
+            };
+
+            player.UpgradeCard(CardFactory.CreateWriter(), admiral);
+
+            Check.That(player.Coins).IsEqualTo(2);
+        }
+
+        [TestMethod]
+        public void Player_can_combine_many_discounts_on_upgraded_nobles()
+        {
+            var admiral = CardFactory.CreateAdmiral();//18-4 = 14 sous - 1 goldsmith = 13 - 1 discount = 12
+            admiral.IsDiscounted = true;
+            player.Coins = 15;
+            player.Cards = new List<Card> 
+            { 
+                CardFactory.CreateGoldsmith(),
+                CardFactory.CreateWriter()
+            };
+
+            player.UpgradeCard(CardFactory.CreateWriter(), admiral);
+
+            Check.That(player.Coins).IsEqualTo(3);
+        }
+
+        [TestMethod]
+        public void Player_have_a_discount_for_upgraded_buildings_with_a_carpenter()
+        {
+            var bank = CardFactory.CreateBank();//13-5 = 8 sous - 1 goldsmith = 7
+            player.Coins = 8;
+            player.Cards = new List<Card> 
+            { 
+                CardFactory.CreateCarpenter(),
+                CardFactory.CreateMarket()
+            };
+
+            player.UpgradeCard(CardFactory.CreateMarket(), bank);
+
+            Check.That(player.Coins).IsEqualTo(1);
+        }
+
+        [TestMethod]
+        public void Player_can_combine_many_discounts_on_upgraded_buildings()
+        {
+            var bank = CardFactory.CreateBank();//13-5 = 8 sous - 1 carpenter = 7 -1 discount = 6
+            bank.IsDiscounted = true;
+            player.Coins = 8;
+            player.Cards = new List<Card> 
+            { 
+                CardFactory.CreateCarpenter(),
+                CardFactory.CreateMarket()
+            };
+
+            player.UpgradeCard(CardFactory.CreateMarket(), bank);
+
+            Check.That(player.Coins).IsEqualTo(2);
+        }
+
+        [TestMethod]
         public void Player_pays_less_to_buy_a_discounted_card()
         {
             var card = CardFactory.CreateLumberjack();
@@ -146,6 +212,19 @@ namespace SanktPetersburg.UnitTests
             player.BuyCard(card);
 
             Check.That(player.Coins).IsEqualTo(6);
+        }
+
+        [TestMethod]
+        public void A_discounted_card_is_no_more_discounted_once_bought()
+        {
+            var discountedCard = CardFactory.CreateLumberjack();
+            discountedCard.IsDiscounted = true;
+            player.Coins = 8;
+            player.Cards = new List<Card> ();
+
+            player.BuyCard(discountedCard);
+
+            Check.That(player.Cards.Count(card => card.IsDiscounted)).IsEqualTo(0);
         }
 
         [TestMethod]
@@ -212,7 +291,6 @@ namespace SanktPetersburg.UnitTests
 
             Check.That(player.CardsInHand).HasSize(4);
         }
-
         
         [TestMethod]
         public void A_discounted_card_taken_in_hand_is_not_discounted_any_more()

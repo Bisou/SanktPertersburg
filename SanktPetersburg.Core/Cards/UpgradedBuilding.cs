@@ -11,7 +11,7 @@ namespace SanktPetersburg.Core.Cards
             get { return CardTypes.Upgrades; }
         }
 
-        public override List<Card> GetUpgradableCards(List<Card> playerCards)
+        public List<Card> GetUpgradableCards(List<Card> playerCards)
         {
             return playerCards
                     .OfType<Building>()
@@ -24,6 +24,21 @@ namespace SanktPetersburg.Core.Cards
         private static bool IsNotAnUsedObservatory(Card card)
         {
             return !(card is Observatory && ((Observatory)card).HasBeenUsed);
+        }
+
+        public override bool CanBeBoughtBy(Player player)
+        {
+            var upgradableCards = GetUpgradableCards(player.Cards);
+            if (!upgradableCards.Any())
+            {
+                return false;
+            }
+            var bestUpgradeCard = upgradableCards.Aggregate((best, card) => card.GetDiscountForUpgrade() > best.GetDiscountForUpgrade() ? card : best);
+            if (player.Coins < GetRealPrice(player.Cards, bestUpgradeCard))
+            {
+                return false;
+            }
+            return true;
         }
     }
 }

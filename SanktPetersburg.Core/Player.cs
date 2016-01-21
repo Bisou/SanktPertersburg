@@ -32,6 +32,7 @@ namespace SanktPetersburg.Core
                 throw new ApplicationException("You do not have enough money to buy this card");
             }
             Coins -= price;
+            card.IsDiscounted = false;
             Cards.Add(card);
         }
 
@@ -84,6 +85,7 @@ namespace SanktPetersburg.Core
         {
             return CardsInHand.Contains(card);
         }
+
         public void RemoveCardFromHand(Card card)
         {
             if (!CardsInHand.Contains(card))

@@ -203,6 +203,7 @@
             this.BuyButton.TabStop = true;
             this.BuyButton.Text = "Buy";
             this.BuyButton.UseVisualStyleBackColor = true;
+            this.BuyButton.Click += new System.EventHandler(this.BuyButton_Click);
             // 
             // TakeButton
             // 
@@ -213,6 +214,7 @@
             this.TakeButton.TabIndex = 17;
             this.TakeButton.Text = "Take in hand";
             this.TakeButton.UseVisualStyleBackColor = true;
+            this.TakeButton.Click += new System.EventHandler(this.TakeButton_Click);
             // 
             // PlayerDescription
             // 

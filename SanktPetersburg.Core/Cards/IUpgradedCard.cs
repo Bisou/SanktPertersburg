@@ -2,7 +2,7 @@
 
 namespace SanktPetersburg.Core.Cards
 {
-    public interface IUpgradedCard
+    public interface IUpgradedCard : ICard
     {
         List<Card> GetUpgradableCards(List<Card> playerCards);
     }

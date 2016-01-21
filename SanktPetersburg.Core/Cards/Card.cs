@@ -6,7 +6,7 @@ using System.Linq;
 namespace SanktPetersburg.Core.Cards
 {
     [Equals, ToString]
-    public abstract class Card
+    public abstract class Card : ICard
     {
         public int Price { get; internal set; }
         public int Points { get; internal set; }
@@ -37,6 +37,15 @@ namespace SanktPetersburg.Core.Cards
             return string.Format("{0}: Price is {1}{2}{3}", Name, Price, discount, gains);
         }
 
+        public virtual bool CanBeBoughtBy(Player player)
+        {
+            if (player.Coins < GetRealPrice(player.Cards))
+            {
+                return false;
+            }
+            return true;
+        }
+
         public virtual int GetPoints()
         {
             return Points;
@@ -60,10 +69,10 @@ namespace SanktPetersburg.Core.Cards
             }
         }
 
-        public virtual List<Card> GetUpgradableCards(List<Card> playerCards)
-        {
-            throw new NotImplementedException();
-        }
+        //public virtual List<Card> GetUpgradableCards(List<Card> playerCards)
+        //{
+        //    throw new NotImplementedException();
+        //}
 
         public bool IsNotUpgraded
         {
