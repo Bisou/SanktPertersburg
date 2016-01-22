@@ -39,40 +39,14 @@ namespace SanktPetersburg.Core
 
         private Player ProcessScoringPhase<T>(Player player) where T : Card
         {
-            player.Coins += player.Cards.OfType<T>().Sum(card => card.GetCoins());
-            player.VictoryPoints += player.Cards.OfType<T>().Sum(card => card.GetPoints());
+            player.Coins += player.Cards.OfType<T>().Sum(card => card.GetCoins(player));
+            player.VictoryPoints += player.Cards.OfType<T>().Sum(card => card.GetPoints(player));
             //TODO: refactor this shit! why is it not in the Warehouse, theater and tax collector class?
+            //simply override GetCoins and GetPoints (+ Nicetostring)
             if (typeof(T) == typeof(Building))
             {
                 player = ProcessWarehouseScoring(player);
-                player = ProcessMariinskiyTheatreScoring(player);
             }
-            if (typeof(T) == typeof(Noble))
-            {
-                player = ProcessTaxCollectorScoring(player);
-            }
-            return player;
-        }
-
-        private Player ProcessTaxCollectorScoring(Player player)
-        {
-            if (!player.Cards.Any(card => card.Name.Equals(Names.TaxCollector)))
-            {
-                return player;
-            }
-            var coins = player.Cards.OfType<Craftsman>().Count();
-            player.Coins += coins;
-            return player;
-        }
-
-        private Player ProcessMariinskiyTheatreScoring(Player player)
-        {
-            if (!player.Cards.Any(card => card.Name.Equals(Names.MariinskiyTheatre)))
-            {
-                return player;
-            }
-            var coins = player.Cards.OfType<Noble>().Count();
-            player.Coins += coins;
             return player;
         }
 

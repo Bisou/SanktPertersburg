@@ -52,6 +52,8 @@
     <Compile Include="Cards\FurShop.cs" />
     <Compile Include="Cards\Dockyard.cs" />
     <Compile Include="Cards\ICard.cs" />
+    <Compile Include="Cards\MariinskiyTheatre.cs" />
+    <Compile Include="Cards\TaxCollector.cs" />
     <Compile Include="Cards\UpgradedCraftsman.cs" />
     <Compile Include="Cards\Weaver.cs" />
     <Compile Include="Cards\Goldsmith.cs" />

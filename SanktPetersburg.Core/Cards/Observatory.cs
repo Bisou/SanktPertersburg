@@ -7,13 +7,13 @@ namespace SanktPetersburg.Core.Cards
     {
         public bool HasBeenUsed { get; set; }
 
-        public override int GetPoints()
+        public override int GetPoints(Player player)
         {
             if (HasBeenUsed)
             {
                 return 0;
             }
-            return base.GetPoints();
+            return base.GetPoints(player);
         }
 
         public override string NiceToString()

@@ -447,7 +447,7 @@ namespace SanktPetersburg.Core
         #region Upgraded Buildings
         internal static Card CreateMariinskiyTheatre()
         {
-            return new UpgradedBuilding
+            return new MariinskiyTheatre
             {
                 Price = 10,
                 Points = 0,
@@ -625,7 +625,7 @@ namespace SanktPetersburg.Core
 
         internal static Card CreateTaxCollector()
         {
-            return new UpgradedNoble
+            return new TaxCollector
             {
                 Price = 17,
                 Points = 0,

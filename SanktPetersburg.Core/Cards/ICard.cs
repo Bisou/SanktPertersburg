@@ -14,8 +14,8 @@ namespace SanktPetersburg.Core.Cards
         bool IsNotUpgraded { get; }
         string NiceToString();
         bool CanBeBoughtBy(Player player);
-        int GetPoints();
-        int GetCoins();
+        int GetPoints(Player player);
+        int GetCoins(Player player);
         int GetDiscountForUpgrade();
         int GetRealPrice(List<Card> playerCards, Card cardToUpgrade = null);
         Color GetCardColor();

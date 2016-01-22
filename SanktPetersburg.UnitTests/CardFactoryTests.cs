@@ -477,7 +477,8 @@ namespace SanktPetersburg.UnitTests
         {
             var theatre = CardFactory.CreateMariinskiyTheatre();
 
-            Check.That(theatre).IsInstanceOf<UpgradedBuilding>();
+            Check.That(theatre).IsInstanceOf<MariinskiyTheatre>();
+            Check.That(theatre).InheritsFrom<UpgradedBuilding>();
             Check.That(theatre).InheritsFrom<IUpgradedCard>();
             Check.That(theatre).InheritsFrom<Building>();
             Check.That(theatre.Name).IsEqualTo(Names.MariinskiyTheatre);
@@ -719,7 +720,8 @@ namespace SanktPetersburg.UnitTests
         {
             var taxCollector = CardFactory.CreateTaxCollector();
 
-            Check.That(taxCollector).IsInstanceOf<UpgradedNoble>();
+            Check.That(taxCollector).IsInstanceOf<TaxCollector>();
+            Check.That(taxCollector).InheritsFrom<UpgradedNoble>();
             Check.That(taxCollector).InheritsFrom<IUpgradedCard>();
             Check.That(taxCollector).InheritsFrom<Noble>();
             Check.That(taxCollector.Name).IsEqualTo(Names.TaxCollector);

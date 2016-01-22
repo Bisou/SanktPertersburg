@@ -46,12 +46,12 @@ namespace SanktPetersburg.Core.Cards
             return true;
         }
 
-        public virtual int GetPoints()
+        public virtual int GetPoints(Player player)
         {
             return Points;
         }
 
-        public virtual int GetCoins()
+        public virtual int GetCoins(Player player)
         {
             return Coins;
         }
