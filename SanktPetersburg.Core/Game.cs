@@ -271,7 +271,7 @@ namespace SanktPetersburg.Core
         {
             return new List<string>
             {
-                "Does not contain the tokens for starting players yet",
+                "Does not contain the Tokens for starting players yet",
                 "Upgrade cards are not plugged in graphical version yet",
                 "Contains only the base game (no extension yet)"
             };
@@ -382,6 +382,7 @@ namespace SanktPetersburg.Core
             Func<Card, PlayerAction> callbackToAskUserWhichActionToDoWithDrawnCard,
             Func<List<Card>, Card> callbackToAskUserWhichCardToUpgrade)
         {
+            
             scoring.InitializeWarehouseScoring(callbackToAskUserHowManyPointsHeWantsToGainForWarehouseScoring);
             PlayerChoosesDrawPileForObservatory = callbackToAskUserWhichDrawPileToUseForObservatory;
             PlayerChoosesActionForDrawnCard = callbackToAskUserWhichActionToDoWithDrawnCard;

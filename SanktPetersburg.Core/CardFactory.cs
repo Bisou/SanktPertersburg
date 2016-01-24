@@ -212,7 +212,7 @@ namespace SanktPetersburg.Core
 
         internal static Card CreateWarehouse()
         {
-            return new Building
+            return new Warehouse
             {
                 Price = 1,
                 Points = 0,

@@ -82,19 +82,9 @@ namespace SanktPetersburg.Core.Cards
         public virtual int GetRealPrice(List<Card> playerCards, Card cardToUpgrade = null)
         {
             var priceToPay = Price;
-            priceToPay = AddDiscountForSimilarCardsAlreadyBought(playerCards, priceToPay);
+            priceToPay = AddDiscountForCardsAlreadyBought(playerCards, priceToPay);
             priceToPay = AddDiscountForUpgradedCard(cardToUpgrade, priceToPay);
             priceToPay = AddDiscountForDiscountedCard(priceToPay);
-            //TODO: override method in Building class and add this check only there
-            if (this is Building && playerCards.OfType<Carpenter>().Any())
-            {
-                priceToPay--;
-            }
-            //TODO: override method in Noble class and add this check only there
-            if (this is Noble && playerCards.OfType<Goldsmith>().Any())
-            {
-                priceToPay--;
-            }
             priceToPay = CheckMinimumPrice(priceToPay);
             return priceToPay;
         }
@@ -108,10 +98,15 @@ namespace SanktPetersburg.Core.Cards
             return priceToPay;
         }
 
-        private int AddDiscountForSimilarCardsAlreadyBought(List<Card> playerCards, int discount)
+        private int AddDiscountForCardsAlreadyBought(List<Card> playerCards, int discount)
         {
-            discount -= playerCards.Count(card => card.Name.Equals(Name));
+            discount -= playerCards.Sum(card => card.GetDiscountFor(this));
             return discount;
+        }
+
+        protected virtual int GetDiscountFor(Card cardToBuy)
+        {
+            return cardToBuy.Name.Equals(Name) ? 1 : 0;
         }
 
         private int AddDiscountForDiscountedCard(int discount)

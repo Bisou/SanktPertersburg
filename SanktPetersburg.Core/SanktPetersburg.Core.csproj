@@ -49,6 +49,7 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Cards\Warehouse.cs" />
     <Compile Include="Cards\FurShop.cs" />
     <Compile Include="Cards\Dockyard.cs" />
     <Compile Include="Cards\ICard.cs" />
@@ -79,6 +80,8 @@
     <Compile Include="Player.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Scoring.cs" />
+    <Compile Include="Token.cs" />
+    <Compile Include="TokenType.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="FodyWeavers.xml" />

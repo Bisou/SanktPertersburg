@@ -13,6 +13,7 @@ namespace SanktPetersburg.Core
         public int Coins { get; internal set; }
         public string Name { get; internal set; }
         public bool HasPassed { get; internal set; }
+        public List<Token> Tokens { get; internal set; } 
 
         public bool HasInn
         {

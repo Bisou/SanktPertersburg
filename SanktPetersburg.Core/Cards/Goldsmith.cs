@@ -23,5 +23,14 @@ namespace SanktPetersburg.Core.Cards
         {
             return string.Format("{0}, gives a 1 coin discount for nobles", base.NiceToString());
         }
+
+        protected override int GetDiscountFor(Card cardToBuy)
+        {
+            if (cardToBuy is Noble)
+            {
+                return 1;
+            }
+            return base.GetDiscountFor(cardToBuy);
+        }
     }
 }

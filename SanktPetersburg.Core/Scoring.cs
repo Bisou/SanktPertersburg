@@ -19,7 +19,7 @@ namespace SanktPetersburg.Core
 
         public void InitializeWarehouseScoring(Func<int> callbackToAskUserHowManyPointsHeWantsToGainForWarehouseScoring)
         {
-            this.askUserHowManyPointsHeWantsToGainForWarehouseScoring = callbackToAskUserHowManyPointsHeWantsToGainForWarehouseScoring;
+            askUserHowManyPointsHeWantsToGainForWarehouseScoring = callbackToAskUserHowManyPointsHeWantsToGainForWarehouseScoring;
         }
 
         public Player ProcessScoringPhase(Player player, GamePhases currentPhase)
@@ -41,8 +41,8 @@ namespace SanktPetersburg.Core
         {
             player.Coins += player.Cards.OfType<T>().Sum(card => card.GetCoins(player));
             player.VictoryPoints += player.Cards.OfType<T>().Sum(card => card.GetPoints(player));
-            //TODO: refactor this shit! why is it not in the Warehouse, theater and tax collector class?
-            //simply override GetCoins and GetPoints (+ Nicetostring)
+            //TODO: refactor this shit! why is it not in the Warehouse class?
+            //simply override GetPoints
             if (typeof(T) == typeof(Building))
             {
                 player = ProcessWarehouseScoring(player);
@@ -103,7 +103,7 @@ namespace SanktPetersburg.Core
 
         private Player CalculateFinalPointsForCoins(Player player)
         {
-            var numberOfPointsForCoins = (int)player.Coins / NumberOfCoinsNeededForOnePoint;
+            var numberOfPointsForCoins = player.Coins / NumberOfCoinsNeededForOnePoint;
             player.VictoryPoints += numberOfPointsForCoins;
             player.Coins -= NumberOfCoinsNeededForOnePoint * numberOfPointsForCoins;
             return player;

@@ -1,7 +1,9 @@
 A finir
-Jetons de début de tour (passent au joueur de gauche)
-add description for every special card warehouse
-carpenter & goldsmith... why is their discunt not in their card?
+Jetons de début de tour	
+	les distribuer au début
+	les passer au joueur de gauche en fin de manche
+	les utiliser pour savoir qui commence
+Warehouse: add its special scoring in its own class????? pas convaincu
 scanner cartes et plateau
 
 Extension

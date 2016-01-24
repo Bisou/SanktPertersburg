@@ -228,7 +228,8 @@ namespace SanktPetersburg.UnitTests
         {
             var warehouse = CardFactory.CreateWarehouse();
 
-            Check.That(warehouse).IsInstanceOf<Building>();
+            Check.That(warehouse).IsInstanceOf<Warehouse>();
+            Check.That(warehouse).InheritsFrom<Building>();
             Check.That(warehouse.Name).IsEqualTo(Names.Warehouse);
             Check.That(warehouse.Price).IsEqualTo(1);
             Check.That(warehouse.Points).IsEqualTo(0);
