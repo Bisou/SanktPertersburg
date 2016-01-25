@@ -913,6 +913,12 @@ namespace SanktPetersburg.UnitTests
         #region Craftsmen Phase
 
         [TestMethod]
+        public void First_player_of_the_craftsmen_phase_is_the_one_with_the_craftsman_token()
+        {
+            throw new NotImplementedException();
+        }
+
+        [TestMethod]
         public void Craftmen_scoring_happens_at_the_end_of_the_craftsmen_phase()
         {
             game.CurrentPhase = GamePhases.Craftsmen;
@@ -1031,6 +1037,12 @@ namespace SanktPetersburg.UnitTests
         #endregion
 
         #region Buildings Phase
+
+        [TestMethod]
+        public void First_player_of_the_buildings_phase_is_the_one_with_the_building_token()
+        {
+            throw new NotImplementedException();
+        }
 
         [TestMethod]
         public void Buildings_scoring_happens_at_the_end_of_the_buildings_phase()
@@ -1154,6 +1166,12 @@ namespace SanktPetersburg.UnitTests
         #region Nobles Phase
 
         [TestMethod]
+        public void First_player_of_the_nobles_phase_is_the_one_with_the_noble_token()
+        {
+            throw new NotImplementedException();
+        }
+
+        [TestMethod]
         public void Nobles_scoring_happens_at_the_end_of_the_nobles_phase()
         {
             game.CurrentPhase = GamePhases.Nobles;
@@ -1272,6 +1290,12 @@ namespace SanktPetersburg.UnitTests
         #endregion
 
         #region Upgrades Phase
+
+        [TestMethod]
+        public void First_player_of_the_ugrades_phase_is_the_one_with_the_upgrade_token()
+        {
+            throw new NotImplementedException();
+        }
 
         [TestMethod]
         public void Craftmen_scoring_does_not_happen_at_the_end_of_the_upgrades_phase()
@@ -1407,6 +1431,11 @@ namespace SanktPetersburg.UnitTests
             Check.That(game.CardsToBuy).HasSize(8);
         }
 
+        [TestMethod]
+        public void All_tokens_are_passed_to_the_next_player_at_the_end_of_the_turn()
+        {
+            throw new NotImplementedException();
+        }
 
         #endregion
 

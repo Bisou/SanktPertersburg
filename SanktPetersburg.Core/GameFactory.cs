@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using SanktPetersburg.Core.Cards;
 
 namespace SanktPetersburg.Core
@@ -56,6 +55,13 @@ namespace SanktPetersburg.Core
             {
                 game.Players.Add(PlayerFactory.CreatePlayer(i.ToString()));
             }
+            AddTokensToPlayers(game.Players);
+        }
+
+        private static void AddTokensToPlayers(List<Player> players)
+        {
+            
+
         }
     }
 }
