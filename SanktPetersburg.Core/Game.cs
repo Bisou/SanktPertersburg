@@ -60,6 +60,7 @@ namespace SanktPetersburg.Core
             RefillCardsToBuy();
             NoPlayerHasAlreadyPassedInTheNewPhase();
             NoObservatoryHasAlreadyBeenUsedInTheNewPhase();
+            SetStartingPlayer();
         }
 
         public string GetPhase()
@@ -177,16 +178,27 @@ namespace SanktPetersburg.Core
             CurrentPhase = GamePhases.Craftsmen;
         }
 
-        private void StartNewTurn()
+        internal void StartNewTurn()
         {
             GameTurn++;
             CardsToBuy.RemoveAll(card => card.IsDiscounted);
             CardsToBuy.ForEach(card => card.IsDiscounted = true);
+            GiveTokensToPlayerOnTheLeft();
+        }
+
+        private void GiveTokensToPlayerOnTheLeft()
+        {
+            var lastTokens = Players.First().Tokens;
+            for (int i = 0; i < Players.Count - 1; i++)
+            {
+                Players.ElementAt(i).Tokens = Players.ElementAt(i + 1).Tokens;
+            }
+            Players.Last().Tokens = lastTokens;
         }
 
         private void CalculateFinalScoring()
         {
-            Players = Players.Select(player => scoring.ProcessFinalScoringPhase(player)).ToList();
+            Players.ForEach(player => player.VictoryPoints = scoring.GetPointsForFinalScoring(player));
         }
 
         private void CalculateScoring()
@@ -272,7 +284,6 @@ namespace SanktPetersburg.Core
             return new List<string>
             {
                 "Does not contain the Tokens for starting players yet",
-                "Upgrade cards are not plugged in graphical version yet",
                 "Contains only the base game (no extension yet)"
             };
         }
@@ -400,11 +411,39 @@ namespace SanktPetersburg.Core
                 && CurrentPlayer.CanUseObservatory();
         }
 
-        public bool CurrentPlayerCanUpgrade<cardType>() where cardType : Card
-        {
-            throw new NotImplementedException();
-        }
 
         //TODO: extract an actionmanager class?
+        internal void SetStartingPlayer()
+        {
+            //TODO: return only exits the lambda so we do useless computing for 0.0001 seconds
+            var activeToken = GetActiveTokenForPhase();
+            var activePlayer = 0;
+            Players.ForEach(player =>
+            {
+                if (player.Tokens.Any(token => token.Equals(activeToken)))
+                {
+                    CurrentPlayerId = activePlayer;
+                    return;
+                }
+                activePlayer++;
+            });
+        }
+
+        private Token GetActiveTokenForPhase()
+        {
+            switch (CurrentPhase)
+            {
+                case GamePhases.Craftsmen:
+                    return new Token {Type = TokenType.Craftsmen};
+                case GamePhases.Buildings:
+                    return new Token { Type = TokenType.Buildings };
+                case GamePhases.Nobles:
+                    return new Token { Type = TokenType.Nobles };
+                case GamePhases.Upgrades:
+                    return new Token { Type = TokenType.Upgrades };
+                default:
+                    throw new ArgumentOutOfRangeException();
+            }
+        }
     }
 }

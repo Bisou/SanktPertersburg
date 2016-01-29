@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using SanktPetersburg.Core.Cards;
 
 namespace SanktPetersburg.Core
@@ -25,6 +26,7 @@ namespace SanktPetersburg.Core
             AddCards(game);
             DrawFirstCards(numberOfPlayers, game);
             game.InitializeEvents();
+            game.SetStartingPlayer();
             return game;
         }
 
@@ -35,7 +37,7 @@ namespace SanktPetersburg.Core
 
         private static void DrawFirstCards(int numberOfPlayers, Game game)
         {
-            for (var i = 0; i < numberOfPlayers*2; i++)
+            for (var i = 0; i < numberOfPlayers * 2; i++)
             {
                 game.DrawACardToBuy();
             }
@@ -60,8 +62,13 @@ namespace SanktPetersburg.Core
 
         private static void AddTokensToPlayers(List<Player> players)
         {
-            
-
+            var tokenList = TokenFactory.CreateRandomTokenList();
+            var playerCounter = 0;
+            tokenList.ForEach(token =>
+            {
+                players.ElementAt(playerCounter).Tokens.Add(token);
+                playerCounter = (playerCounter + 1) % players.Count();
+            });
         }
     }
 }

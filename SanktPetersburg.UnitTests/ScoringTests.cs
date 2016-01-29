@@ -659,10 +659,9 @@ namespace SanktPetersburg.UnitTests
                 CardsInHand = new List<Card>()
             };
 
-            playerWithCraftmen = scoring.ProcessFinalScoringPhase(playerWithCraftmen);
+            var finalVictoryPoints = scoring.GetPointsForFinalScoring(playerWithCraftmen);
 
-            Check.That(playerWithCraftmen.Coins).IsEqualTo(4);
-            Check.That(playerWithCraftmen.VictoryPoints).IsEqualTo(6);
+            Check.That(finalVictoryPoints).IsEqualTo(6);
         }
 
         [TestMethod]
@@ -676,10 +675,9 @@ namespace SanktPetersburg.UnitTests
                 CardsInHand = new List<Card>()
             };
 
-            playerWithBuildings = scoring.ProcessFinalScoringPhase(playerWithBuildings);
+            var finalVictoryPoints = scoring.GetPointsForFinalScoring(playerWithBuildings);
 
-            Check.That(playerWithBuildings.Coins).IsEqualTo(4);
-            Check.That(playerWithBuildings.VictoryPoints).IsEqualTo(6);
+            Check.That(finalVictoryPoints).IsEqualTo(6);
         }
 
         [TestMethod]
@@ -693,10 +691,9 @@ namespace SanktPetersburg.UnitTests
                 CardsInHand = new List<Card>()
             };
 
-            playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
+            var finalVictoryPoints = scoring.GetPointsForFinalScoring(playerWithNobles);
 
-            Check.That(playerWithNobles.Coins).IsEqualTo(4);
-            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(7);
+            Check.That(finalVictoryPoints).IsEqualTo(7);
         }
 
         [TestMethod]
@@ -710,10 +707,9 @@ namespace SanktPetersburg.UnitTests
                 CardsInHand = new List<Card>()
             };
 
-            playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
+            var finalVictoryPoints = scoring.GetPointsForFinalScoring(playerWithNobles);
 
-            Check.That(playerWithNobles.Coins).IsEqualTo(4);
-            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(7);
+            Check.That(finalVictoryPoints).IsEqualTo(7);
         }
         
         [TestMethod]
@@ -727,10 +723,9 @@ namespace SanktPetersburg.UnitTests
                 CardsInHand = new List<Card>()
             };
 
-            playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
+            var finalVictoryPoints = scoring.GetPointsForFinalScoring(playerWithNobles);
 
-            Check.That(playerWithNobles.Coins).IsEqualTo(4);
-            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(9);
+            Check.That(finalVictoryPoints).IsEqualTo(9);
         }
 
         [TestMethod]
@@ -744,10 +739,9 @@ namespace SanktPetersburg.UnitTests
                 CardsInHand = new List<Card>()
             };
 
-            playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
+            var finalVictoryPoints = scoring.GetPointsForFinalScoring(playerWithNobles);
 
-            Check.That(playerWithNobles.Coins).IsEqualTo(4);
-            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(12);
+            Check.That(finalVictoryPoints).IsEqualTo(12);
         }
 
         [TestMethod]
@@ -761,10 +755,9 @@ namespace SanktPetersburg.UnitTests
                 CardsInHand = new List<Card>()
             };
 
-            playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
+            var finalVictoryPoints = scoring.GetPointsForFinalScoring(playerWithNobles);
 
-            Check.That(playerWithNobles.Coins).IsEqualTo(4);
-            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(16);
+            Check.That(finalVictoryPoints).IsEqualTo(16);
         }
 
         [TestMethod]
@@ -778,10 +771,9 @@ namespace SanktPetersburg.UnitTests
                 CardsInHand = new List<Card>()
             };
 
-            playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
+            var finalVictoryPoints = scoring.GetPointsForFinalScoring(playerWithNobles);
 
-            Check.That(playerWithNobles.Coins).IsEqualTo(4);
-            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(21);
+            Check.That(finalVictoryPoints).IsEqualTo(21);
         }
 
         [TestMethod]
@@ -795,10 +787,9 @@ namespace SanktPetersburg.UnitTests
                 CardsInHand = new List<Card>()
             };
 
-            playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
+            var finalVictoryPoints = scoring.GetPointsForFinalScoring(playerWithNobles);
 
-            Check.That(playerWithNobles.Coins).IsEqualTo(4);
-            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(27);
+            Check.That(finalVictoryPoints).IsEqualTo(27);
         }
 
         [TestMethod]
@@ -812,10 +803,9 @@ namespace SanktPetersburg.UnitTests
                 CardsInHand = new List<Card>()
             };
 
-            playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
+            var finalVictoryPoints = scoring.GetPointsForFinalScoring(playerWithNobles);
 
-            Check.That(playerWithNobles.Coins).IsEqualTo(4);
-            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(34);
+            Check.That(finalVictoryPoints).IsEqualTo(34);
         }
 
         [TestMethod]
@@ -829,10 +819,9 @@ namespace SanktPetersburg.UnitTests
                 CardsInHand = new List<Card>()
             };
 
-            playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
+            var finalVictoryPoints = scoring.GetPointsForFinalScoring(playerWithNobles);
 
-            Check.That(playerWithNobles.Coins).IsEqualTo(4);
-            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(42);
+            Check.That(finalVictoryPoints).IsEqualTo(42);
         }
 
         [TestMethod]
@@ -846,10 +835,9 @@ namespace SanktPetersburg.UnitTests
                 CardsInHand = new List<Card>()
             };
 
-            playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
+            var finalVictoryPoints = scoring.GetPointsForFinalScoring(playerWithNobles);
 
-            Check.That(playerWithNobles.Coins).IsEqualTo(4);
-            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(51);
+            Check.That(finalVictoryPoints).IsEqualTo(51);
         }
 
         [TestMethod]
@@ -863,10 +851,9 @@ namespace SanktPetersburg.UnitTests
                 CardsInHand = new List<Card>()
             };
 
-            playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
+            var finalVictoryPoints = scoring.GetPointsForFinalScoring(playerWithNobles);
 
-            Check.That(playerWithNobles.Coins).IsEqualTo(4);
-            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(61);
+            Check.That(finalVictoryPoints).IsEqualTo(61);
         }
         
         [TestMethod]
@@ -880,13 +867,12 @@ namespace SanktPetersburg.UnitTests
                 CardsInHand = new List<Card>()
             };
 
-            playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
+            var finalVictoryPoints = scoring.GetPointsForFinalScoring(playerWithNobles);
 
-            Check.That(playerWithNobles.Coins).IsEqualTo(4);
-            Check.That(playerWithNobles.VictoryPoints).IsEqualTo(61);
+            Check.That(finalVictoryPoints).IsEqualTo(61);
         }
         
-        [TestMethod]
+        [TestMethod, Ignore]
         public void Final_scoring_earns_no_coins()
         {
             var playerWithNobles = new Player
@@ -897,8 +883,8 @@ namespace SanktPetersburg.UnitTests
                 CardsInHand = new List<Card>()
             };
 
-            playerWithNobles = scoring.ProcessFinalScoringPhase(playerWithNobles);
-
+            //playerWithNobles = scoring.GetPointsForFinalScoring(playerWithNobles);
+            //TODO: move it to game tests
             Check.That(playerWithNobles.Coins).IsEqualTo(4);
             Check.That(playerWithNobles.VictoryPoints).IsEqualTo(7);
         }
@@ -914,10 +900,9 @@ namespace SanktPetersburg.UnitTests
                 CardsInHand = new List<Card>()
             };
 
-            playerWithCoins = scoring.ProcessFinalScoringPhase(playerWithCoins);
+            var finalVictoryPoints = scoring.GetPointsForFinalScoring(playerWithCoins);
 
-            Check.That(playerWithCoins.Coins).IsEqualTo(4);
-            Check.That(playerWithCoins.VictoryPoints).IsEqualTo(8);
+            Check.That(finalVictoryPoints).IsEqualTo(8);
         }
 
         [TestMethod]
@@ -931,10 +916,9 @@ namespace SanktPetersburg.UnitTests
                 CardsInHand = new List<Card> { CardFactory.CreateLumberjack(), CardFactory.CreateMarket(), CardFactory.CreateSecretary() }
             };
 
-            playerWithCardsInHand = scoring.ProcessFinalScoringPhase(playerWithCardsInHand);
+            var finalVictoryPoints = scoring.GetPointsForFinalScoring(playerWithCardsInHand);
 
-            Check.That(playerWithCardsInHand.Coins).IsEqualTo(4);
-            Check.That(playerWithCardsInHand.VictoryPoints).IsEqualTo(10);
+            Check.That(finalVictoryPoints).IsEqualTo(10);
         }
 
         [TestMethod]
@@ -948,10 +932,9 @@ namespace SanktPetersburg.UnitTests
                 CardsInHand = new List<Card> { CardFactory.CreateLumberjack(), CardFactory.CreateMarket() }
             };
 
-            playerWithCardsInHand = scoring.ProcessFinalScoringPhase(playerWithCardsInHand);
+            var finalVictoryPoints = scoring.GetPointsForFinalScoring(playerWithCardsInHand);
 
-            Check.That(playerWithCardsInHand.Coins).IsEqualTo(4);
-            Check.That(playerWithCardsInHand.VictoryPoints).IsEqualTo(0);
+            Check.That(finalVictoryPoints).IsEqualTo(0);
         }
 
         #endregion

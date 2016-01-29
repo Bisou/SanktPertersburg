@@ -1,6 +1,5 @@
 A finir
 Jetons de début de tour	
-	les distribuer au début
 	les passer au joueur de gauche en fin de manche
 	les utiliser pour savoir qui commence
 Warehouse: add its special scoring in its own class????? pas convaincu

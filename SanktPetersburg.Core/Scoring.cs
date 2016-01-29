@@ -7,7 +7,7 @@ namespace SanktPetersburg.Core
     public interface IScoring
     {
         Player ProcessScoringPhase(Player player, GamePhases currentPhase);
-        Player ProcessFinalScoringPhase(Player player);
+        int GetPointsForFinalScoring(Player player);
         void InitializeWarehouseScoring(Func<int> callbackToAskUserHowManyPointsHeWantsToGainForWarehouseScoring);
     }
 
@@ -72,13 +72,14 @@ namespace SanktPetersburg.Core
             return player;
         }
 
-        public Player ProcessFinalScoringPhase(Player player)
+        public int GetPointsForFinalScoring(Player player)
         {
-            player.VictoryPoints += CalculateFinalPointsForDistinctNobles(player);
-            player = CalculateFinalPointsForCoins(player);
-            player.VictoryPoints -= CalculatePenaltyPointsForCardsInHand(player);
-            player.VictoryPoints = CheckThatScoreIsNotNegative(player);
-            return player;
+            var victoryPoints = player.VictoryPoints;
+            victoryPoints += CalculateFinalPointsForDistinctNobles(player);
+            victoryPoints += CalculateFinalPointsForCoins(player);
+            victoryPoints -= CalculatePenaltyPointsForCardsInHand(player);
+            victoryPoints = CheckThatScoreIsNotNegative(victoryPoints);
+            return victoryPoints;
         }
 
         private static int CalculateFinalPointsForDistinctNobles(Player player)
@@ -96,22 +97,19 @@ namespace SanktPetersburg.Core
             return points;
         }
 
-        private int CalculatePenaltyPointsForCardsInHand(Player player)
+        private static int CalculatePenaltyPointsForCardsInHand(Player player)
         {
             return PenaltyPointPerCardInHand * player.CardsInHand.Count;
         }
 
-        private Player CalculateFinalPointsForCoins(Player player)
+        private static int CalculateFinalPointsForCoins(Player player)
         {
-            var numberOfPointsForCoins = player.Coins / NumberOfCoinsNeededForOnePoint;
-            player.VictoryPoints += numberOfPointsForCoins;
-            player.Coins -= NumberOfCoinsNeededForOnePoint * numberOfPointsForCoins;
-            return player;
+            return player.Coins / NumberOfCoinsNeededForOnePoint;
         }
 
-        private static int CheckThatScoreIsNotNegative(Player player)
+        private static int CheckThatScoreIsNotNegative(int victoryPoints)
         {
-            return player.VictoryPoints < 0 ? 0 : player.VictoryPoints;
+            return victoryPoints < 0 ? 0 : victoryPoints;
         }
     }
 }

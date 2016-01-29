@@ -38,7 +38,7 @@ namespace SanktPetersburg.UnitTests
                 NoblesDrawPile = noblesDrawPile,
                 UpgradesDrawPile = upgradesDrawPile,
                 CardsToBuy = new List<Card>(),
-                Players = new List<Player> { new Player { Cards = new List<Card>(), CardsInHand = new List<Card>() } },
+                Players = new List<Player> { new Player { Cards = new List<Card>(), CardsInHand = new List<Card>(), Tokens = TokenFactory.CreateRandomTokenList() } },
                 CurrentPlayerId = 0
             };
         }
@@ -915,7 +915,24 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void First_player_of_the_craftsmen_phase_is_the_one_with_the_craftsman_token()
         {
-            throw new NotImplementedException();
+            var nobleToken = new Token { Type = TokenType.Nobles };
+            var craftsmanToken = new Token { Type = TokenType.Craftsmen };
+            var upgradeToken = new Token { Type = TokenType.Upgrades };
+            var buildingToken = new Token { Type = TokenType.Buildings };
+            game.Players = new List<Player>
+            {
+                new Player{Tokens = new List<Token>{nobleToken}},
+                new Player{Tokens = new List<Token>{upgradeToken}},
+                new Player{Tokens = new List<Token>{craftsmanToken}},
+                new Player{Tokens = new List<Token>{buildingToken}}
+            };
+
+            game.CurrentPhase = GamePhases.Craftsmen;
+            game.CurrentPlayerId = 0;
+
+            game.SetStartingPlayer();
+
+            Check.That(game.CurrentPlayerId).IsEqualTo(2);
         }
 
         [TestMethod]
@@ -932,7 +949,12 @@ namespace SanktPetersburg.UnitTests
         public void Craftmen_scoring_happens_once_per_player_at_the_end_of_the_craftsmen_phase()
         {
             game.CurrentPhase = GamePhases.Craftsmen;
-            game.Players = new List<Player> { new Player(), new Player(), new Player() };
+            game.Players = new List<Player>
+            {
+                PlayerFactory.CreatePlayer("alpha"), 
+                PlayerFactory.CreatePlayer("beta"), 
+                PlayerFactory.CreatePlayer("gamma")
+            };
             game.Players.ForEach(player => player.Cards = new List<Card>());
             game.EndCurrentPhase();
 
@@ -1009,7 +1031,12 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void Once_all_players_have_passed_we_end_the_craftsmen_phase()
         {
-            game.Players = fixture.CreateMany<Player>(3).ToList();
+            game.Players = new List<Player>
+            {
+                PlayerFactory.CreatePlayer("1"),
+                PlayerFactory.CreatePlayer("2"),
+                PlayerFactory.CreatePlayer("3")
+            };
             game.Players.Take(2).ToList().ForEach(player => player.HasPassed = true);
             game.Players.ForEach(player => player.Cards = new List<Card>());
             game.CurrentPlayerId = 2;
@@ -1039,9 +1066,47 @@ namespace SanktPetersburg.UnitTests
         #region Buildings Phase
 
         [TestMethod]
+        public void We_set_the_starting_player_at_the_beginning_of_the_phase()
+        {
+            var nobleToken = new Token { Type = TokenType.Nobles };
+            var craftsmanToken = new Token { Type = TokenType.Craftsmen };
+            var upgradeToken = new Token { Type = TokenType.Upgrades };
+            var buildingToken = new Token { Type = TokenType.Buildings };
+            game.Players = new List<Player>
+            {
+                new Player{Tokens = new List<Token>{nobleToken}, Cards = new List<Card>()},
+                new Player{Tokens = new List<Token>{upgradeToken}, Cards = new List<Card>()},
+                new Player{Tokens = new List<Token>{craftsmanToken}, Cards = new List<Card>()},
+                new Player{Tokens = new List<Token>{buildingToken}, Cards = new List<Card>()}
+            };
+            game.CurrentPhase = GamePhases.Craftsmen;
+            game.CurrentPlayerId = 0;
+
+            game.EndCurrentPhase();
+
+            Check.That(game.CurrentPlayerId).IsEqualTo(3);
+        }
+
+        [TestMethod]
         public void First_player_of_the_buildings_phase_is_the_one_with_the_building_token()
         {
-            throw new NotImplementedException();
+            var nobleToken = new Token { Type = TokenType.Nobles };
+            var craftsmanToken = new Token { Type = TokenType.Craftsmen };
+            var upgradeToken = new Token { Type = TokenType.Upgrades };
+            var buildingToken = new Token { Type = TokenType.Buildings };
+            game.Players = new List<Player>
+            {
+                new Player{Tokens = new List<Token>{nobleToken}},
+                new Player{Tokens = new List<Token>{upgradeToken}},
+                new Player{Tokens = new List<Token>{craftsmanToken}},
+                new Player{Tokens = new List<Token>{buildingToken}}
+            };
+            game.CurrentPhase = GamePhases.Buildings;
+            game.CurrentPlayerId = 0;
+
+            game.SetStartingPlayer();
+
+            Check.That(game.CurrentPlayerId).IsEqualTo(3);
         }
 
         [TestMethod]
@@ -1058,7 +1123,13 @@ namespace SanktPetersburg.UnitTests
         public void Buildings_scoring_happens_once_per_player_at_the_end_of_the_buildings_phase()
         {
             game.CurrentPhase = GamePhases.Buildings;
-            game.Players = new List<Player> { new Player(), new Player(), new Player(), new Player() };
+            game.Players = new List<Player>
+            {
+                PlayerFactory.CreatePlayer("One"),
+                PlayerFactory.CreatePlayer("Two"),
+                PlayerFactory.CreatePlayer("Three"),
+                PlayerFactory.CreatePlayer("Four")
+            };
             game.Players.ForEach(player => player.Cards = new List<Card>());
             game.EndCurrentPhase();
 
@@ -1136,7 +1207,12 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void Once_all_players_have_passed_we_end_the_buildings_phase()
         {
-            game.Players = fixture.CreateMany<Player>(3).ToList();
+            game.Players = new List<Player>
+            {
+                PlayerFactory.CreatePlayer("1"),
+                PlayerFactory.CreatePlayer("2"),
+                PlayerFactory.CreatePlayer("3")
+            };
             game.Players.Take(2).ToList().ForEach(player => player.HasPassed = true);
             game.Players.ForEach(player => player.Cards = new List<Card>());
             game.CurrentPlayerId = 2;
@@ -1168,7 +1244,23 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void First_player_of_the_nobles_phase_is_the_one_with_the_noble_token()
         {
-            throw new NotImplementedException();
+            var nobleToken = new Token { Type = TokenType.Nobles };
+            var craftsmanToken = new Token { Type = TokenType.Craftsmen };
+            var upgradeToken = new Token { Type = TokenType.Upgrades };
+            var buildingToken = new Token { Type = TokenType.Buildings };
+            game.Players = new List<Player>
+            {
+                new Player{Tokens = new List<Token>{nobleToken}},
+                new Player{Tokens = new List<Token>{upgradeToken}},
+                new Player{Tokens = new List<Token>{craftsmanToken}},
+                new Player{Tokens = new List<Token>{buildingToken}}
+            };
+            game.CurrentPhase = GamePhases.Nobles;
+            game.CurrentPlayerId = 1;
+
+            game.SetStartingPlayer();
+
+            Check.That(game.CurrentPlayerId).IsEqualTo(0);
         }
 
         [TestMethod]
@@ -1185,7 +1277,11 @@ namespace SanktPetersburg.UnitTests
         public void Nobles_scoring_happens_once_per_player_at_the_end_of_the_nobles_phase()
         {
             game.CurrentPhase = GamePhases.Nobles;
-            game.Players = new List<Player> { new Player(), new Player() };
+            game.Players = new List<Player>
+            {
+                PlayerFactory.CreatePlayer("Un"),
+                PlayerFactory.CreatePlayer("Deux")
+            };
             game.Players.ForEach(player => player.Cards = new List<Card>());
             game.EndCurrentPhase();
 
@@ -1262,7 +1358,12 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void Once_all_players_have_passed_we_end_the_nobles_phase()
         {
-            game.Players = fixture.CreateMany<Player>(3).ToList();
+            game.Players = new List<Player>
+            {
+                PlayerFactory.CreatePlayer("1"),
+                PlayerFactory.CreatePlayer("2"),
+                PlayerFactory.CreatePlayer("3")
+            };
             game.Players.Take(2).ToList().ForEach(player => player.HasPassed = true);
             game.Players.ForEach(player => player.Cards = new List<Card>());
             game.CurrentPlayerId = 2;
@@ -1292,9 +1393,25 @@ namespace SanktPetersburg.UnitTests
         #region Upgrades Phase
 
         [TestMethod]
-        public void First_player_of_the_ugrades_phase_is_the_one_with_the_upgrade_token()
+        public void First_player_of_the_upgrades_phase_is_the_one_with_the_upgrade_token()
         {
-            throw new NotImplementedException();
+            var nobleToken = new Token { Type = TokenType.Nobles };
+            var craftsmanToken = new Token { Type = TokenType.Craftsmen };
+            var upgradeToken = new Token { Type = TokenType.Upgrades };
+            var buildingToken = new Token { Type = TokenType.Buildings };
+            game.Players = new List<Player>
+            {
+                new Player{Tokens = new List<Token>{nobleToken}},
+                new Player{Tokens = new List<Token>{upgradeToken}},
+                new Player{Tokens = new List<Token>{craftsmanToken}},
+                new Player{Tokens = new List<Token>{buildingToken}}
+            };
+            game.CurrentPhase = GamePhases.Upgrades;
+            game.CurrentPlayerId = 3;
+
+            game.SetStartingPlayer();
+
+            Check.That(game.CurrentPlayerId).IsEqualTo(1);
         }
 
         [TestMethod]
@@ -1341,7 +1458,7 @@ namespace SanktPetersburg.UnitTests
         public void We_draw_only_craftmen_cards_to_get_back_to_8_cards_at_the_end_of_the_upgrades_phase()
         {
             game.CurrentPhase = GamePhases.Upgrades;
-            game.CardsToBuy = new List<Card>{CardFactory.CreateBank(), CardFactory.CreateMarket()};
+            game.CardsToBuy = new List<Card> { CardFactory.CreateBank(), CardFactory.CreateMarket() };
 
             game.EndCurrentPhase();
 
@@ -1366,7 +1483,12 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void Once_all_players_have_passed_we_end_the_upgrades_phase()
         {
-            game.Players = fixture.CreateMany<Player>(3).ToList();
+            game.Players = new List<Player>
+            {
+                PlayerFactory.CreatePlayer("1"),
+                PlayerFactory.CreatePlayer("2"),
+                PlayerFactory.CreatePlayer("3")
+            };
             game.Players.Take(2).ToList().ForEach(player => player.HasPassed = true);
             game.Players.ForEach(player => player.Cards = new List<Card>());
             game.CurrentPlayerId = 2;
@@ -1434,7 +1556,22 @@ namespace SanktPetersburg.UnitTests
         [TestMethod]
         public void All_tokens_are_passed_to_the_next_player_at_the_end_of_the_turn()
         {
-            throw new NotImplementedException();
+            var nobleToken = new Token { Type = TokenType.Nobles };
+            var craftsmanToken = new Token { Type = TokenType.Craftsmen };
+            var upgradeToken = new Token { Type = TokenType.Upgrades };
+            var buildingToken = new Token { Type = TokenType.Buildings };
+            game.Players = new List<Player>
+           {
+               new Player{Tokens = new List<Token>{nobleToken}},
+               new Player{Tokens = new List<Token>{craftsmanToken, upgradeToken}},
+               new Player{Tokens = new List<Token>{buildingToken}}
+           };
+
+            game.StartNewTurn();
+
+            Check.That(game.Players.ElementAt(0).Tokens).ContainsExactly(new List<Token> { craftsmanToken, upgradeToken });
+            Check.That(game.Players.ElementAt(1).Tokens).ContainsExactly(new List<Token> { buildingToken });
+            Check.That(game.Players.ElementAt(2).Tokens).ContainsExactly(new List<Token> { nobleToken });
         }
 
         #endregion
@@ -1446,15 +1583,13 @@ namespace SanktPetersburg.UnitTests
         {
             game.CurrentPhase = GamePhases.Upgrades;
             game.GameTurn = 3;
-            game.Players = fixture.CreateMany<Player>(2).ToList();
-            game.Players.ForEach(player => player.Cards = new List<Card>());
+            game.Players = new List<Player> { PlayerFactory.CreatePlayer("Ricky"), PlayerFactory.CreatePlayer("Martin") };
             game.LastTurn = true;
-            A.CallTo(() => scoring.ProcessFinalScoringPhase(A<Player>.Ignored)).Returns(new Player { Cards = new List<Card>() });
 
             game.EndCurrentPhase();
 
             Check.That(game.GameTurn).IsEqualTo(3);
-            A.CallTo(() => scoring.ProcessFinalScoringPhase(A<Player>.Ignored)).MustHaveHappened(Repeated.Exactly.Twice);
+            A.CallTo(() => scoring.GetPointsForFinalScoring(A<Player>.Ignored)).MustHaveHappened(Repeated.Exactly.Twice);
         }
 
         [TestMethod]
@@ -1519,7 +1654,6 @@ namespace SanktPetersburg.UnitTests
             game.GameIsEnded += CatchGameIsEndedEvent;
             game.CurrentPhase = GamePhases.Upgrades;
             game.LastTurn = true;
-            A.CallTo(() => scoring.ProcessFinalScoringPhase(A<Player>.Ignored)).Returns(new Player { Cards = new List<Card>() });
 
             game.EndCurrentPhase();
 

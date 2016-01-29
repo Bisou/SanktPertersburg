@@ -83,11 +83,11 @@ namespace SanktPetersburg.UnitTests
             CheckAllFourTokensAreThere(game);
         }
 
-        [TestMethod, Ignore]
+        [TestMethod]
         public void In_a_3_players_game_tokens_are_correctly_distributed()
         {
             var game = GameFactory.CreateGame(3);
-
+            //TODO: check the rules
             Check.That(game.Players[0].Tokens).HasSize(2);
             Check.That(game.Players[1].Tokens).HasSize(1);
             Check.That(game.Players[2].Tokens).HasSize(1);

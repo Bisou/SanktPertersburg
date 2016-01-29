@@ -14,7 +14,7 @@ namespace SanktPetersburg.Core
         public string Name { get; internal set; }
         public bool HasPassed { get; internal set; }
         public List<Token> Tokens { get; internal set; } 
-
+      
         public bool HasInn
         {
             get { return Cards.Any(card => card.Name.Equals(Names.Inn)); } 

@@ -14,7 +14,8 @@ namespace SanktPetersburg.Core
                 VictoryPoints = 0,
                 Coins = 25,
                 Cards = new List<Card>(),
-                CardsInHand = new List<Card>()
+                CardsInHand = new List<Card>(),
+                Tokens = new List<Token>()
             };
         }
     }
