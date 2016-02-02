@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SanktPetersburg.ConsoleAppl
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SanktPetersburg.WinFormPourrie", "SanktPetersburg.WinFormPourrie\SanktPetersburg.WinFormPourrie.csproj", "{9E50E5F5-B6E3-40E4-BC53-CF9ACAB1E67D}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SanktPetersburg.WinForm", "SanktPetersburg.WinForm\SanktPetersburg.WinForm.csproj", "{9A5C8D03-4AD4-41DD-985F-D444BC46FEE7}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -35,6 +37,10 @@ Global
 		{9E50E5F5-B6E3-40E4-BC53-CF9ACAB1E67D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9E50E5F5-B6E3-40E4-BC53-CF9ACAB1E67D}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{9E50E5F5-B6E3-40E4-BC53-CF9ACAB1E67D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9A5C8D03-4AD4-41DD-985F-D444BC46FEE7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9A5C8D03-4AD4-41DD-985F-D444BC46FEE7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9A5C8D03-4AD4-41DD-985F-D444BC46FEE7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9A5C8D03-4AD4-41DD-985F-D444BC46FEE7}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
