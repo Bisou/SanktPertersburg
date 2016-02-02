@@ -29,9 +29,7 @@
         private void InitializeComponent()
         {
             this.GameDescriptionLabel = new System.Windows.Forms.Label();
-            this.CraftsmenDrawPileButton = new System.Windows.Forms.Button();
             this.NoblesDrawPileButton = new System.Windows.Forms.Button();
-            this.BuildingsDrawPileButton = new System.Windows.Forms.Button();
             this.Card1Button = new System.Windows.Forms.Button();
             this.Card2Button = new System.Windows.Forms.Button();
             this.Card3Button = new System.Windows.Forms.Button();
@@ -50,6 +48,8 @@
             this.CardInHand3Button = new System.Windows.Forms.Button();
             this.CardInHand4Button = new System.Windows.Forms.Button();
             this.UpgradesDrawPileButton = new System.Windows.Forms.Button();
+            this.BuildingsDrawPileButton = new System.Windows.Forms.Button();
+            this.CraftsmenDrawPileButton = new System.Windows.Forms.Button();
             this.SuspendLayout();
             // 
             // GameDescriptionLabel
@@ -61,35 +61,16 @@
             this.GameDescriptionLabel.TabIndex = 2;
             this.GameDescriptionLabel.Text = "Game Description";
             // 
-            // CraftsmenDrawPileButton
-            // 
-            this.CraftsmenDrawPileButton.Enabled = false;
-            this.CraftsmenDrawPileButton.Location = new System.Drawing.Point(15, 84);
-            this.CraftsmenDrawPileButton.Name = "CraftsmenDrawPileButton";
-            this.CraftsmenDrawPileButton.Size = new System.Drawing.Size(106, 38);
-            this.CraftsmenDrawPileButton.TabIndex = 3;
-            this.CraftsmenDrawPileButton.Text = "Craftsmen (#)";
-            this.CraftsmenDrawPileButton.UseVisualStyleBackColor = true;
-            // 
             // NoblesDrawPileButton
             // 
+            this.NoblesDrawPileButton.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.NoblesDrawPileButton.Enabled = false;
-            this.NoblesDrawPileButton.Location = new System.Drawing.Point(239, 84);
+            this.NoblesDrawPileButton.Location = new System.Drawing.Point(239, 52);
             this.NoblesDrawPileButton.Name = "NoblesDrawPileButton";
-            this.NoblesDrawPileButton.Size = new System.Drawing.Size(106, 38);
+            this.NoblesDrawPileButton.Size = new System.Drawing.Size(106, 70);
             this.NoblesDrawPileButton.TabIndex = 4;
             this.NoblesDrawPileButton.Text = "Nobles (#)";
             this.NoblesDrawPileButton.UseVisualStyleBackColor = true;
-            // 
-            // BuildingsDrawPileButton
-            // 
-            this.BuildingsDrawPileButton.Enabled = false;
-            this.BuildingsDrawPileButton.Location = new System.Drawing.Point(127, 84);
-            this.BuildingsDrawPileButton.Name = "BuildingsDrawPileButton";
-            this.BuildingsDrawPileButton.Size = new System.Drawing.Size(106, 38);
-            this.BuildingsDrawPileButton.TabIndex = 5;
-            this.BuildingsDrawPileButton.Text = "Buildings (#)";
-            this.BuildingsDrawPileButton.UseVisualStyleBackColor = true;
             // 
             // Card1Button
             // 
@@ -268,13 +249,36 @@
             // 
             // UpgradesDrawPileButton
             // 
+            this.UpgradesDrawPileButton.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.UpgradesDrawPileButton.Enabled = false;
-            this.UpgradesDrawPileButton.Location = new System.Drawing.Point(351, 84);
+            this.UpgradesDrawPileButton.Location = new System.Drawing.Point(351, 52);
             this.UpgradesDrawPileButton.Name = "UpgradesDrawPileButton";
-            this.UpgradesDrawPileButton.Size = new System.Drawing.Size(106, 38);
+            this.UpgradesDrawPileButton.Size = new System.Drawing.Size(106, 70);
             this.UpgradesDrawPileButton.TabIndex = 23;
             this.UpgradesDrawPileButton.Text = "Upgrades (#)";
             this.UpgradesDrawPileButton.UseVisualStyleBackColor = true;
+            // 
+            // BuildingsDrawPileButton
+            // 
+            this.BuildingsDrawPileButton.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.BuildingsDrawPileButton.Enabled = false;
+            this.BuildingsDrawPileButton.Location = new System.Drawing.Point(127, 52);
+            this.BuildingsDrawPileButton.Name = "BuildingsDrawPileButton";
+            this.BuildingsDrawPileButton.Size = new System.Drawing.Size(106, 70);
+            this.BuildingsDrawPileButton.TabIndex = 5;
+            this.BuildingsDrawPileButton.Text = "Buildings (#)";
+            this.BuildingsDrawPileButton.UseVisualStyleBackColor = true;
+            // 
+            // CraftsmenDrawPileButton
+            // 
+            this.CraftsmenDrawPileButton.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.CraftsmenDrawPileButton.Enabled = false;
+            this.CraftsmenDrawPileButton.Location = new System.Drawing.Point(15, 52);
+            this.CraftsmenDrawPileButton.Name = "CraftsmenDrawPileButton";
+            this.CraftsmenDrawPileButton.Size = new System.Drawing.Size(106, 70);
+            this.CraftsmenDrawPileButton.TabIndex = 3;
+            this.CraftsmenDrawPileButton.Text = "Craftsmen (#)";
+            this.CraftsmenDrawPileButton.UseVisualStyleBackColor = true;
             // 
             // GameForm
             // 

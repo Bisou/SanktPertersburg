@@ -1,9 +1,9 @@
 A finir
-Jetons de début de tour	
-	les passer au joueur de gauche en fin de manche
-	les utiliser pour savoir qui commence
+
 Warehouse: add its special scoring in its own class????? pas convaincu
-scanner cartes et plateau
+réduire taille des scans
+garder place pour afficher joueurs
+fair emon propre resize pour placer les buttons
 
 Extension
 remplace Tzar, Mistress, Academie Observatoire, Tzar et le Mariinskij-Theater
