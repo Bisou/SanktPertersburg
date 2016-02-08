@@ -58,7 +58,7 @@ namespace SanktPetersburg.WinForm
                 Size = new System.Drawing.Size(130, 80),
                 UseVisualStyleBackColor = true
             };
-            Tools.DisplayCardInButton(card, cardButton);
+            Tools.DisplayCardInButton(card, cardButton, null);
             if (numberOfCards > 1)
             {
                 cardButton.Text = string.Format("{0} {1}", numberOfCards, cardButton.Text);

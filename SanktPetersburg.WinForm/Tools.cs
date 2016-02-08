@@ -1,4 +1,4 @@
-using System.Drawing;
+using System;
 using System.Windows.Forms;
 using SanktPetersburg.Core.Cards;
 
@@ -6,20 +6,46 @@ namespace SanktPetersburg.WinForm
 {
     public static class Tools
     {
-        public static void DisplayCardInButton(Card card, Button button)
+        public static void DisplayCardInButton(Card cardToDisplay, Button buttonForNormalCard, ToolTip tooltip, Button buttonForDiscountedCard)
         {
-            if (card == null)
+            if (cardToDisplay == null)
             {
-                button.Text = "No Card";
-                button.BackColor = Color.Gray;
-                button.Enabled = false;
+                buttonForNormalCard.Visible = false;
+                buttonForDiscountedCard.Visible = false;
+                return;
+            }
+            if (cardToDisplay.IsDiscounted)
+            {
+                buttonForNormalCard.Visible = false;
+                DisplayCardInButton(cardToDisplay, buttonForDiscountedCard, tooltip);
             }
             else
             {
-                button.Text = card.NiceToString();
-                button.BackColor = card.GetCardColor();
-                button.Enabled = true;
+                buttonForDiscountedCard.Visible = false;
+                DisplayCardInButton(cardToDisplay, buttonForNormalCard, tooltip);
             }
+        }
+
+        public static void DisplayCardInButton(Card cardToDisplay, Button buttonForDisplay, ToolTip tooltip)
+        {
+            if (cardToDisplay == null)
+            {
+                buttonForDisplay.Visible = false;
+                return;
+            }
+            buttonForDisplay.Visible = true;
+            tooltip.SetToolTip(buttonForDisplay, cardToDisplay.NiceToString());
+            try
+            {
+                buttonForDisplay.BackgroundImage = cardToDisplay.GetCardImage();
+                buttonForDisplay.Text = "";
+            }
+            catch (Exception)
+            {
+                buttonForDisplay.BackColor = cardToDisplay.GetCardColor();
+                buttonForDisplay.Text = cardToDisplay.Name;
+            }
+            //TODO: add image & remove text
         }
     }
 }

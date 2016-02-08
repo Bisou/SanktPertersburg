@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
+using SanktPetersburg.Core.Images;
 
 namespace SanktPetersburg.Core.Cards
 {
@@ -145,6 +146,13 @@ namespace SanktPetersburg.Core.Cards
                 default:
                     throw new ArgumentOutOfRangeException();
             }
+        }
+
+        public Image GetCardImage()
+        {
+            //TODO: add trim
+            var cardImage = ImagesFactory.CreateImage(Name.Replace(" ", ""));
+            return cardImage;
         }
     }
 }

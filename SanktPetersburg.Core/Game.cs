@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
 using SanktPetersburg.Core.Cards;
+using SanktPetersburg.Core.Images;
 
 namespace SanktPetersburg.Core
 {
@@ -30,6 +32,31 @@ namespace SanktPetersburg.Core
             {
                 GameIsEnded(this, EventArgs.Empty);
             }
+        }
+
+        public Image GetBoardImage()
+        {
+            return ImagesFactory.CreateImage("Board");
+        }
+
+        public Image GetCraftsmanDrawpileImage()
+        {
+            return ImagesFactory.CreateImage("Back-Craftsman");
+        }
+
+        public Image GetBuildingDrawpileImage()
+        {
+            return ImagesFactory.CreateImage("Back-Building");
+        }
+
+        public Image GetNobleDrawpileImage()
+        {
+            return ImagesFactory.CreateImage("Back-Noble");
+        }
+
+        public Image GetUpgradeDrawpileImage()
+        {
+            return ImagesFactory.CreateImage("Back-Upgrade");
         }
 
         public int NumberOfPlayers

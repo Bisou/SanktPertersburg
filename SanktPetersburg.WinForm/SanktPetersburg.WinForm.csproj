@@ -116,16 +116,6 @@
     <EmbeddedResource Include="GameForm.resx">
       <DependentUpon>GameForm.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Properties\Resources.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
-      <SubType>Designer</SubType>
-    </EmbeddedResource>
-    <Compile Include="Properties\Resources.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DependentUpon>Resources.resx</DependentUpon>
-      <DesignTime>True</DesignTime>
-    </Compile>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -138,21 +128,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\Back-Building.jpg" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\Back-Craftsman.jpg" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\Back-Noble.jpg" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\Back-Upgrade.jpg" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Resources\Board.jpg" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\SanktPetersburg.Core\SanktPetersburg.Core.csproj">

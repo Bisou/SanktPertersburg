@@ -2,6 +2,10 @@ A finir
 
 Warehouse: add its special scoring in its own class????? pas convaincu
 garder place pour afficher joueurs
+add tooltips => always enable all buttons so checks must be don in the click event
+afficher score autour du plateau
+display cards
+other screens
 faire mon propre resize pour placer les buttons
 board ratio 1.441. Le mettre aux 2/3 hauteur et 2/3 largeur
 card ratio 1.596
@@ -15,6 +19,8 @@ CardToBuy (50*77) et placés à
 46,202 | 112,202 | 177,202 | 242,202 | 304,202 | 372,202 | 436,202 | 502,202
 DiscountedCardToBuy (50*77) et placés à
 46,288 | 112,288 | 177,288 | 242,288 | 304,288 | 372,288 | 436,288 | 502,288
+
+xaml => tooltipservice can show on disabled
 
 Extension
 remplace Tzar, Mistress, Academie Observatoire, Tzar et le Mariinskij-Theater
