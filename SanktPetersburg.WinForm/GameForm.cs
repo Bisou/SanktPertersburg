@@ -22,9 +22,17 @@ namespace SanktPetersburg.WinForm
             this.game = game;
             InitializeComponent();
             InitializeButtons();
+            InitializePlayerDescription();
             game.InitializeCallbacks(ChoosePointsForWarehouse, ChooseDrawPile, ChooseActionForDrawnCard, ChooseCardToUpgrade);
             game.GameIsEnded += EndGame;
             DisplayGame();
+        }
+
+        private void InitializePlayerDescription()
+        {
+            //TODO: add players
+            //PlayerDescriptionTab.TabPages.Clear();
+            //game.GetAllPlayers().ForEach(player => PlayerDescriptionTab.TabPages.Add(string.Format("Player {0}", player.Name)));
         }
 
         private void InitializeButtons()
@@ -54,7 +62,7 @@ namespace SanktPetersburg.WinForm
             var text = string.Format("We have {0} players", game.NumberOfPlayers);
             text += Environment.NewLine + string.Format("We are in the {0} phase", game.GetPhase());
             DescribeGame(text);
-            PlayerDescription.Text = string.Format("CurrentPlayer is {0}", game.CurrentPlayer);
+            PlayerDescriptionOld.Text = string.Format("CurrentPlayer is {0}", game.CurrentPlayer);
             DisplayDrawPiles();
 
             DisplayCardsToBuy();
@@ -68,12 +76,13 @@ namespace SanktPetersburg.WinForm
         {
             DrawButton.Visible = game.CurrentPlayerCanUseObservatory();
             BuyButton.Checked = true;
-            TakeButton.Enabled = true;
+            TakeButton.Visible = true;
+            //TODO: move condition to Player class
             if (game.CurrentPlayer.CardsInHand.Count >= 4
                 || (game.CurrentPlayer.CardsInHand.Count == 3
                     && !game.CurrentPlayer.HasInn))
             {
-                TakeButton.Enabled = false;
+                TakeButton.Visible = false;
             }
         }
 
@@ -99,20 +108,29 @@ namespace SanktPetersburg.WinForm
                     cardToDisplay = game.CardsToBuy.ElementAt(i);
                 }
                 Tools.DisplayCardInButton(cardToDisplay, cardsToBuyButtons.ElementAt(i), ToolTips, discountedCardsToBuyButtons.ElementAt(i));
-                //TODO: move it to the click action
                 if (cardToDisplay != null)
                 {
-                    if (TakeButton.Checked)
+                    if (TakeButton.Checked || cardToDisplay.CanBeBoughtBy(game.CurrentPlayer))
                     {
-                        cardsToBuyButtons.ElementAt(i).Enabled = true;
+                        EnableButton(cardsToBuyButtons.ElementAt(i));
                     }
                     else
                     {
-                        cardsToBuyButtons.ElementAt(i).Enabled = cardToDisplay.CanBeBoughtBy(game.CurrentPlayer);
+                        DisableButton(cardsToBuyButtons.ElementAt(i));
                     }
-
                 }
             }
+        }
+
+        private void EnableButton(Button button)
+        {
+            button.FlatAppearance.BorderSize = 3;
+            button.FlatAppearance.BorderColor = Color.Chartreuse;
+        }
+
+        private void DisableButton(Button button)
+        {
+            button.FlatAppearance.BorderSize = 0;
         }
 
         private void DisplayCardsInHand()
@@ -125,10 +143,6 @@ namespace SanktPetersburg.WinForm
                     cardToDisplay = game.CurrentPlayer.CardsInHand.ElementAt(i);
                 }
                 Tools.DisplayCardInButton(cardToDisplay, cardsInHandButtons.ElementAt(i), ToolTips);
-                if (cardToDisplay != null)
-                {
-                    cardsInHandButtons.ElementAt(i).Enabled = cardToDisplay.CanBeBoughtBy(game.CurrentPlayer);
-                }
             }
         }
 
@@ -199,7 +213,7 @@ namespace SanktPetersburg.WinForm
         {
             try
             {
-                if (BuyButton.Checked)
+                if (BuyButton.Checked && game.CardsToBuy.ElementAt(cardId).CanBeBoughtBy(game.CurrentPlayer))
                 {
                     game.CurrentPlayerBuysCard(cardId);
                 }
@@ -331,6 +345,29 @@ namespace SanktPetersburg.WinForm
             RedrawBoard();
             RedrawDrawPiles();
             RedrawCardsToBuy();
+            RedrawPlayerDescription();
+            RedrawActionButtons();
+            RedrawGameSummary();
+        }
+
+        private void RedrawActionButtons()
+        {
+            GameSummaryPanel.Location = new Point(GameSummaryPanel.Left, GameSummaryPanel.Bottom + 1);
+            GameSummaryPanel.Width = GameSummaryPanel.Width;
+            GameSummaryPanel.Height = BoardPanel.Height / 3;
+        }
+
+        private void RedrawGameSummary()
+        {
+            GameSummaryPanel.Location = new Point(BoardPanel.Width + 1, 0);
+            GameSummaryPanel.Width = Width - BoardPanel.Width;
+            GameSummaryPanel.Height = BoardPanel.Height * 2 / 3;
+        }
+
+        private void RedrawPlayerDescription()
+        {
+            PlayerDescriptionTab.Height = Height - BoardPanel.Height;
+            //PlayerDescriptionTab.Width = Width;
         }
 
         private void RedrawCardsToBuy()

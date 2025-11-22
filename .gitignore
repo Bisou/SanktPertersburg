@@ -1,6 +1,7 @@
 #Ignore files build by Visual Studio
 *.suo
 packages/
+Scan/
 */bin/
 */obj/
 #ignore thumbnails created by windows

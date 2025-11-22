@@ -80,6 +80,11 @@ namespace SanktPetersburg.Core
             return Players.ElementAt(playerId);
         }
 
+        public List<Player> GetAllPlayers()
+        {
+            return Players;
+        }
+
         internal void EndCurrentPhase()
         {
             CalculateScoring();

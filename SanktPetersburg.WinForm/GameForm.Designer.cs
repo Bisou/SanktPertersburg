@@ -50,18 +50,26 @@
             this.NoblesDrawPileButton = new System.Windows.Forms.Button();
             this.BuildingsDrawPileButton = new System.Windows.Forms.Button();
             this.CraftsmenDrawPileButton = new System.Windows.Forms.Button();
-            this.PlayersSummary = new System.Windows.Forms.Button();
-            this.PlayerDescription = new System.Windows.Forms.Button();
-            this.CardInHand1Button = new System.Windows.Forms.Button();
-            this.CardInHand2Button = new System.Windows.Forms.Button();
-            this.CardInHand3Button = new System.Windows.Forms.Button();
-            this.CardInHand4Button = new System.Windows.Forms.Button();
-            this.DrawButton = new System.Windows.Forms.Button();
-            this.PassButton = new System.Windows.Forms.Button();
+            this.ToolTips = new System.Windows.Forms.ToolTip(this.components);
+            this.ActionsPanel = new System.Windows.Forms.Panel();
             this.TakeButton = new System.Windows.Forms.RadioButton();
             this.BuyButton = new System.Windows.Forms.RadioButton();
-            this.ToolTips = new System.Windows.Forms.ToolTip(this.components);
+            this.PassButton = new System.Windows.Forms.Button();
+            this.DrawButton = new System.Windows.Forms.Button();
+            this.GameSummaryPanel = new System.Windows.Forms.Panel();
+            this.PlayersSummary = new System.Windows.Forms.Button();
+            this.PlayerDescriptionTab = new System.Windows.Forms.TabControl();
+            this.PlayerDescription = new System.Windows.Forms.TabPage();
+            this.PlayerDescriptionOld = new System.Windows.Forms.Button();
+            this.CardInHand4Button = new System.Windows.Forms.Button();
+            this.CardInHand3Button = new System.Windows.Forms.Button();
+            this.CardInHand2Button = new System.Windows.Forms.Button();
+            this.CardInHand1Button = new System.Windows.Forms.Button();
             this.BoardPanel.SuspendLayout();
+            this.ActionsPanel.SuspendLayout();
+            this.GameSummaryPanel.SuspendLayout();
+            this.PlayerDescriptionTab.SuspendLayout();
+            this.PlayerDescription.SuspendLayout();
             this.SuspendLayout();
             // 
             // BoardPanel
@@ -328,112 +336,32 @@
             this.CraftsmenDrawPileButton.TabIndex = 1;
             this.CraftsmenDrawPileButton.UseVisualStyleBackColor = true;
             // 
-            // PlayersSummary
+            // ToolTips
             // 
-            this.PlayersSummary.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.PlayersSummary.Location = new System.Drawing.Point(618, 9);
-            this.PlayersSummary.Name = "PlayersSummary";
-            this.PlayersSummary.Size = new System.Drawing.Size(322, 270);
-            this.PlayersSummary.TabIndex = 1;
-            this.PlayersSummary.Text = "players summary";
-            this.PlayersSummary.UseVisualStyleBackColor = true;
+            this.ToolTips.IsBalloon = true;
+            this.ToolTips.OwnerDraw = true;
+            this.ToolTips.ShowAlways = true;
             // 
-            // PlayerDescription
+            // ActionsPanel
             // 
-            this.PlayerDescription.Location = new System.Drawing.Point(809, 441);
-            this.PlayerDescription.Name = "PlayerDescription";
-            this.PlayerDescription.Size = new System.Drawing.Size(145, 137);
-            this.PlayerDescription.TabIndex = 2;
-            this.PlayerDescription.Text = "cards display with tabs";
-            this.PlayerDescription.UseVisualStyleBackColor = true;
-            this.PlayerDescription.Click += new System.EventHandler(this.PlayerDescription_Click);
-            // 
-            // CardInHand1Button
-            // 
-            this.CardInHand1Button.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.CardInHand1Button.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.CardInHand1Button.FlatAppearance.BorderSize = 0;
-            this.CardInHand1Button.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.CardInHand1Button.Location = new System.Drawing.Point(12, 490);
-            this.CardInHand1Button.Name = "CardInHand1Button";
-            this.CardInHand1Button.Size = new System.Drawing.Size(50, 77);
-            this.CardInHand1Button.TabIndex = 6;
-            this.CardInHand1Button.Text = "card in hand 1";
-            this.CardInHand1Button.UseVisualStyleBackColor = true;
-            this.CardInHand1Button.Click += new System.EventHandler(this.CardInHand1Button_Click);
-            // 
-            // CardInHand2Button
-            // 
-            this.CardInHand2Button.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.CardInHand2Button.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.CardInHand2Button.FlatAppearance.BorderSize = 0;
-            this.CardInHand2Button.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.CardInHand2Button.Location = new System.Drawing.Point(68, 490);
-            this.CardInHand2Button.Name = "CardInHand2Button";
-            this.CardInHand2Button.Size = new System.Drawing.Size(50, 77);
-            this.CardInHand2Button.TabIndex = 7;
-            this.CardInHand2Button.Text = "card in hand 2";
-            this.CardInHand2Button.UseVisualStyleBackColor = true;
-            this.CardInHand2Button.Click += new System.EventHandler(this.CardInHand2Button_Click);
-            // 
-            // CardInHand3Button
-            // 
-            this.CardInHand3Button.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.CardInHand3Button.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.CardInHand3Button.FlatAppearance.BorderSize = 0;
-            this.CardInHand3Button.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.CardInHand3Button.Location = new System.Drawing.Point(124, 490);
-            this.CardInHand3Button.Name = "CardInHand3Button";
-            this.CardInHand3Button.Size = new System.Drawing.Size(50, 77);
-            this.CardInHand3Button.TabIndex = 8;
-            this.CardInHand3Button.Text = "card in hand 3";
-            this.CardInHand3Button.UseVisualStyleBackColor = true;
-            this.CardInHand3Button.Click += new System.EventHandler(this.CardInHand3Button_Click);
-            // 
-            // CardInHand4Button
-            // 
-            this.CardInHand4Button.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.CardInHand4Button.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.CardInHand4Button.FlatAppearance.BorderSize = 0;
-            this.CardInHand4Button.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.CardInHand4Button.Location = new System.Drawing.Point(177, 490);
-            this.CardInHand4Button.Name = "CardInHand4Button";
-            this.CardInHand4Button.Size = new System.Drawing.Size(50, 77);
-            this.CardInHand4Button.TabIndex = 9;
-            this.CardInHand4Button.Text = "card in hand 4";
-            this.CardInHand4Button.UseVisualStyleBackColor = true;
-            this.CardInHand4Button.Click += new System.EventHandler(this.CardInHand4Button_Click);
-            // 
-            // DrawButton
-            // 
-            this.DrawButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.DrawButton.Location = new System.Drawing.Point(850, 354);
-            this.DrawButton.Name = "DrawButton";
-            this.DrawButton.Size = new System.Drawing.Size(78, 62);
-            this.DrawButton.TabIndex = 10;
-            this.DrawButton.Text = "Draw (Observatory)";
-            this.DrawButton.UseVisualStyleBackColor = true;
-            this.DrawButton.Click += new System.EventHandler(this.DrawButton_Click);
-            // 
-            // PassButton
-            // 
-            this.PassButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
-            this.PassButton.Location = new System.Drawing.Point(766, 354);
-            this.PassButton.Name = "PassButton";
-            this.PassButton.Size = new System.Drawing.Size(78, 62);
-            this.PassButton.TabIndex = 11;
-            this.PassButton.Text = "Pass";
-            this.PassButton.UseVisualStyleBackColor = true;
-            this.PassButton.Click += new System.EventHandler(this.PassButton_Click);
+            this.ActionsPanel.Anchor = System.Windows.Forms.AnchorStyles.Right;
+            this.ActionsPanel.Controls.Add(this.TakeButton);
+            this.ActionsPanel.Controls.Add(this.BuyButton);
+            this.ActionsPanel.Controls.Add(this.PassButton);
+            this.ActionsPanel.Controls.Add(this.DrawButton);
+            this.ActionsPanel.Location = new System.Drawing.Point(626, 288);
+            this.ActionsPanel.Name = "ActionsPanel";
+            this.ActionsPanel.Size = new System.Drawing.Size(322, 107);
+            this.ActionsPanel.TabIndex = 21;
             // 
             // TakeButton
             // 
             this.TakeButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.TakeButton.AutoSize = true;
-            this.TakeButton.Location = new System.Drawing.Point(647, 388);
+            this.TakeButton.Location = new System.Drawing.Point(21, 56);
             this.TakeButton.Name = "TakeButton";
             this.TakeButton.Size = new System.Drawing.Size(88, 17);
-            this.TakeButton.TabIndex = 19;
+            this.TakeButton.TabIndex = 23;
             this.TakeButton.Text = "Take in hand";
             this.TakeButton.UseVisualStyleBackColor = true;
             this.TakeButton.Click += new System.EventHandler(this.TakeButton_Click);
@@ -443,44 +371,167 @@
             this.BuyButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
             this.BuyButton.AutoSize = true;
             this.BuyButton.Checked = true;
-            this.BuyButton.Location = new System.Drawing.Point(647, 365);
+            this.BuyButton.Location = new System.Drawing.Point(21, 33);
             this.BuyButton.Name = "BuyButton";
             this.BuyButton.Size = new System.Drawing.Size(43, 17);
-            this.BuyButton.TabIndex = 18;
+            this.BuyButton.TabIndex = 22;
             this.BuyButton.TabStop = true;
             this.BuyButton.Text = "Buy";
             this.BuyButton.UseVisualStyleBackColor = true;
             this.BuyButton.Click += new System.EventHandler(this.BuyButton_Click);
             // 
-            // ToolTips
+            // PassButton
             // 
-            this.ToolTips.IsBalloon = true;
-            this.ToolTips.OwnerDraw = true;
-            this.ToolTips.ShowAlways = true;
+            this.PassButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.PassButton.Location = new System.Drawing.Point(140, 22);
+            this.PassButton.Name = "PassButton";
+            this.PassButton.Size = new System.Drawing.Size(78, 62);
+            this.PassButton.TabIndex = 21;
+            this.PassButton.Text = "Pass";
+            this.PassButton.UseVisualStyleBackColor = true;
+            this.PassButton.Click += new System.EventHandler(this.PassButton_Click);
+            // 
+            // DrawButton
+            // 
+            this.DrawButton.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Right)));
+            this.DrawButton.Location = new System.Drawing.Point(224, 22);
+            this.DrawButton.Name = "DrawButton";
+            this.DrawButton.Size = new System.Drawing.Size(78, 62);
+            this.DrawButton.TabIndex = 20;
+            this.DrawButton.Text = "Draw (Observatory)";
+            this.DrawButton.UseVisualStyleBackColor = true;
+            this.DrawButton.Click += new System.EventHandler(this.DrawButton_Click);
+            // 
+            // GameSummaryPanel
+            // 
+            this.GameSummaryPanel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.GameSummaryPanel.Controls.Add(this.PlayersSummary);
+            this.GameSummaryPanel.Location = new System.Drawing.Point(626, 0);
+            this.GameSummaryPanel.Name = "GameSummaryPanel";
+            this.GameSummaryPanel.Size = new System.Drawing.Size(326, 261);
+            this.GameSummaryPanel.TabIndex = 22;
+            // 
+            // PlayersSummary
+            // 
+            this.PlayersSummary.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.PlayersSummary.Location = new System.Drawing.Point(118, 40);
+            this.PlayersSummary.Name = "PlayersSummary";
+            this.PlayersSummary.Size = new System.Drawing.Size(151, 77);
+            this.PlayersSummary.TabIndex = 2;
+            this.PlayersSummary.Text = "players summary";
+            this.PlayersSummary.UseVisualStyleBackColor = true;
+            // 
+            // PlayerDescriptionTab
+            // 
+            this.PlayerDescriptionTab.Controls.Add(this.PlayerDescription);
+            this.PlayerDescriptionTab.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.PlayerDescriptionTab.Location = new System.Drawing.Point(0, 413);
+            this.PlayerDescriptionTab.Name = "PlayerDescriptionTab";
+            this.PlayerDescriptionTab.SelectedIndex = 0;
+            this.PlayerDescriptionTab.Size = new System.Drawing.Size(952, 166);
+            this.PlayerDescriptionTab.TabIndex = 23;
+            // 
+            // PlayerDescription
+            // 
+            this.PlayerDescription.Controls.Add(this.PlayerDescriptionOld);
+            this.PlayerDescription.Controls.Add(this.CardInHand4Button);
+            this.PlayerDescription.Controls.Add(this.CardInHand3Button);
+            this.PlayerDescription.Controls.Add(this.CardInHand2Button);
+            this.PlayerDescription.Controls.Add(this.CardInHand1Button);
+            this.PlayerDescription.Location = new System.Drawing.Point(4, 22);
+            this.PlayerDescription.Name = "PlayerDescription";
+            this.PlayerDescription.Padding = new System.Windows.Forms.Padding(3);
+            this.PlayerDescription.Size = new System.Drawing.Size(944, 140);
+            this.PlayerDescription.TabIndex = 0;
+            this.PlayerDescription.Text = "tabPage1";
+            this.PlayerDescription.UseVisualStyleBackColor = true;
+            // 
+            // PlayerDescriptionOld
+            // 
+            this.PlayerDescriptionOld.Location = new System.Drawing.Point(244, 24);
+            this.PlayerDescriptionOld.Name = "PlayerDescriptionOld";
+            this.PlayerDescriptionOld.Size = new System.Drawing.Size(145, 85);
+            this.PlayerDescriptionOld.TabIndex = 19;
+            this.PlayerDescriptionOld.Text = "cards display with tabs";
+            this.PlayerDescriptionOld.UseVisualStyleBackColor = true;
+            this.PlayerDescriptionOld.Click += new System.EventHandler(this.PlayerDescription_Click);
+            // 
+            // CardInHand4Button
+            // 
+            this.CardInHand4Button.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.CardInHand4Button.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.CardInHand4Button.FlatAppearance.BorderSize = 0;
+            this.CardInHand4Button.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.CardInHand4Button.Location = new System.Drawing.Point(651, 39);
+            this.CardInHand4Button.Name = "CardInHand4Button";
+            this.CardInHand4Button.Size = new System.Drawing.Size(50, 77);
+            this.CardInHand4Button.TabIndex = 18;
+            this.CardInHand4Button.Text = "card in hand 4";
+            this.CardInHand4Button.UseVisualStyleBackColor = true;
+            this.CardInHand4Button.Click += new System.EventHandler(this.CardInHand4Button_Click);
+            // 
+            // CardInHand3Button
+            // 
+            this.CardInHand3Button.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.CardInHand3Button.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.CardInHand3Button.FlatAppearance.BorderSize = 0;
+            this.CardInHand3Button.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.CardInHand3Button.Location = new System.Drawing.Point(598, 39);
+            this.CardInHand3Button.Name = "CardInHand3Button";
+            this.CardInHand3Button.Size = new System.Drawing.Size(50, 77);
+            this.CardInHand3Button.TabIndex = 17;
+            this.CardInHand3Button.Text = "card in hand 3";
+            this.CardInHand3Button.UseVisualStyleBackColor = true;
+            this.CardInHand3Button.Click += new System.EventHandler(this.CardInHand3Button_Click);
+            // 
+            // CardInHand2Button
+            // 
+            this.CardInHand2Button.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.CardInHand2Button.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.CardInHand2Button.FlatAppearance.BorderSize = 0;
+            this.CardInHand2Button.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.CardInHand2Button.Location = new System.Drawing.Point(542, 39);
+            this.CardInHand2Button.Name = "CardInHand2Button";
+            this.CardInHand2Button.Size = new System.Drawing.Size(50, 77);
+            this.CardInHand2Button.TabIndex = 16;
+            this.CardInHand2Button.Text = "card in hand 2";
+            this.CardInHand2Button.UseVisualStyleBackColor = true;
+            this.CardInHand2Button.Click += new System.EventHandler(this.CardInHand2Button_Click);
+            // 
+            // CardInHand1Button
+            // 
+            this.CardInHand1Button.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
+            this.CardInHand1Button.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.CardInHand1Button.FlatAppearance.BorderSize = 0;
+            this.CardInHand1Button.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.CardInHand1Button.Location = new System.Drawing.Point(486, 39);
+            this.CardInHand1Button.Name = "CardInHand1Button";
+            this.CardInHand1Button.Size = new System.Drawing.Size(50, 77);
+            this.CardInHand1Button.TabIndex = 15;
+            this.CardInHand1Button.Text = "card in hand 1";
+            this.CardInHand1Button.UseVisualStyleBackColor = true;
+            this.CardInHand1Button.Click += new System.EventHandler(this.CardInHand1Button_Click);
             // 
             // GameForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(952, 579);
-            this.Controls.Add(this.TakeButton);
-            this.Controls.Add(this.BuyButton);
-            this.Controls.Add(this.PassButton);
-            this.Controls.Add(this.DrawButton);
-            this.Controls.Add(this.CardInHand4Button);
-            this.Controls.Add(this.CardInHand3Button);
-            this.Controls.Add(this.CardInHand2Button);
-            this.Controls.Add(this.CardInHand1Button);
-            this.Controls.Add(this.PlayerDescription);
-            this.Controls.Add(this.PlayersSummary);
+            this.Controls.Add(this.PlayerDescriptionTab);
+            this.Controls.Add(this.GameSummaryPanel);
+            this.Controls.Add(this.ActionsPanel);
             this.Controls.Add(this.BoardPanel);
             this.Name = "GameForm";
             this.Text = "Sankt Petersburg V2";
             this.FormClosed += new System.Windows.Forms.FormClosedEventHandler(this.GameForm_FormClosed);
             this.SizeChanged += new System.EventHandler(this.GameForm_SizeChanged);
             this.BoardPanel.ResumeLayout(false);
+            this.ActionsPanel.ResumeLayout(false);
+            this.ActionsPanel.PerformLayout();
+            this.GameSummaryPanel.ResumeLayout(false);
+            this.PlayerDescriptionTab.ResumeLayout(false);
+            this.PlayerDescription.ResumeLayout(false);
             this.ResumeLayout(false);
-            this.PerformLayout();
 
         }
 
@@ -492,8 +543,6 @@
         private System.Windows.Forms.Button BuildingsDrawPileButton;
         private System.Windows.Forms.Button CraftsmenDrawPileButton;
         private System.Windows.Forms.Button CardToBuy1Button;
-        private System.Windows.Forms.Button PlayersSummary;
-        private System.Windows.Forms.Button PlayerDescription;
         private System.Windows.Forms.Button CardToBuy2Button;
         private System.Windows.Forms.Button CardToBuy5Button;
         private System.Windows.Forms.Button CardToBuy4Button;
@@ -509,14 +558,20 @@
         private System.Windows.Forms.Button CardToBuy6Button;
         private System.Windows.Forms.Button CardToBuy3Button;
         private System.Windows.Forms.Button CardToBuy8Button;
-        private System.Windows.Forms.Button CardInHand1Button;
-        private System.Windows.Forms.Button CardInHand2Button;
-        private System.Windows.Forms.Button CardInHand3Button;
-        private System.Windows.Forms.Button CardInHand4Button;
-        private System.Windows.Forms.Button DrawButton;
-        private System.Windows.Forms.Button PassButton;
+        private System.Windows.Forms.ToolTip ToolTips;
+        private System.Windows.Forms.Panel ActionsPanel;
         private System.Windows.Forms.RadioButton TakeButton;
         private System.Windows.Forms.RadioButton BuyButton;
-        private System.Windows.Forms.ToolTip ToolTips;
+        private System.Windows.Forms.Button PassButton;
+        private System.Windows.Forms.Button DrawButton;
+        private System.Windows.Forms.Panel GameSummaryPanel;
+        private System.Windows.Forms.Button PlayersSummary;
+        private System.Windows.Forms.TabControl PlayerDescriptionTab;
+        private System.Windows.Forms.TabPage PlayerDescription;
+        private System.Windows.Forms.Button PlayerDescriptionOld;
+        private System.Windows.Forms.Button CardInHand4Button;
+        private System.Windows.Forms.Button CardInHand3Button;
+        private System.Windows.Forms.Button CardInHand2Button;
+        private System.Windows.Forms.Button CardInHand1Button;
     }
 }
